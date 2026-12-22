@@ -1,0 +1,93 @@
+export const swings = [
+  {
+    id: "nov-22-pm",
+    month: "November",
+    date: "Nov 22, 3:11 PM",
+    meta: "Closest to Pin · AI Coach",
+    status: "ready" as const,
+    statusLabel: "Coaching ready",
+    image: "/assets/swing-a-sm.jpg",
+    duration: "0:08",
+    filters: ["all", "coach", "ctp"],
+  },
+  {
+    id: "nov-22-noon",
+    month: "November",
+    date: "Nov 22, 12:13 PM",
+    meta: "Closest to Pin · AI Coach",
+    status: "processing" as const,
+    statusLabel: "Processing…",
+    image: null,
+    duration: null,
+    filters: ["all", "coach", "ctp"],
+  },
+  {
+    id: "nov-21",
+    month: "November",
+    date: "Nov 21, 2:38 PM",
+    meta: "Hole in One · Closest to Pin",
+    status: "money" as const,
+    statusLabel: "Won $250",
+    image: "/assets/swing-c-sm.jpg",
+    duration: "0:10",
+    filters: ["all", "won", "ctp"],
+  },
+  {
+    id: "nov-20",
+    month: "November",
+    date: "Nov 20, 2:37 PM",
+    meta: "Closest to Pin · AI Coach",
+    status: "ready" as const,
+    statusLabel: "Coaching ready",
+    image: "/assets/swing-d-sm.jpg",
+    duration: "0:10",
+    filters: ["all", "coach", "ctp"],
+  },
+  {
+    id: "nov-19",
+    month: "November",
+    date: "Nov 19, 11:41 AM",
+    meta: "Hole in One",
+    status: "muted" as const,
+    statusLabel: "Measured",
+    image: "/assets/swing-e-sm.jpg",
+    duration: "0:09",
+    filters: ["all"],
+  },
+  {
+    id: "oct-18",
+    month: "October",
+    date: "Oct 18, 5:44 PM",
+    meta: "Closest to Pin",
+    status: "muted" as const,
+    statusLabel: "Measured",
+    image: "/assets/swing-f-sm.jpg",
+    duration: "0:10",
+    filters: ["all", "ctp"],
+  },
+];
+
+export const leaderboardDates = [
+  { id: "dec-3", d: "Latest", n: "3", mo: "Dec", played: false },
+  { id: "nov-22", d: "Sun", n: "22", mo: "Nov", played: true },
+  { id: "nov-21", d: "Sat", n: "21", mo: "Nov", played: true },
+  { id: "nov-20", d: "Fri", n: "20", mo: "Nov", played: true },
+  { id: "nov-18", d: "Wed", n: "18", mo: "Nov", played: false },
+  { id: "nov-17", d: "Tue", n: "17", mo: "Nov", played: false },
+];
+
+export const leaderboardRows = [
+  { pos: "2", initials: "SO", name: "Sean O.", value: "14.3" },
+  { pos: "3", initials: "BH", name: "Ben H.", value: "16.9" },
+  { pos: "4", initials: "SR", name: "Sam R.", value: "18.0" },
+  { pos: "5", initials: "JP", name: "Jordan P.", value: "18.2" },
+];
+
+export const supportTopics = [
+  { id: "payment", label: "Payment or billing", icon: "card" as const },
+  { id: "contest", label: "Contest or entry", icon: "trophy" as const },
+  { id: "video", label: "Shot or video not showing", icon: "video" as const },
+  { id: "account", label: "Account or login", icon: "user" as const },
+  { id: "course", label: "Course or device", icon: "flag" as const },
+  { id: "other", label: "Other", icon: "more" as const },
+];
