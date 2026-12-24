@@ -159,6 +159,7 @@
   /* ===== v7: one constant right-side menu (the Home menu) on every /m/ and /web/ page ===== */
   const X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
   const unifyDrawer = () => {
+    if (document.documentElement.dataset.teeshotNext === '1') return;
     const sec = document.body.dataset.section;
     if (sec !== 'mobile' && sec !== 'web') return;
     const drawer = document.getElementById('drawer');

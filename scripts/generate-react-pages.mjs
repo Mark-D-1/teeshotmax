@@ -233,11 +233,16 @@ ${scriptsLit}
 `;
   writeFileSync(path.join(dir, "page-data.ts"), pageDataTs);
 
+  const pageSlug = slug.replace(/\.html$/, "");
   const appDir =
     slug === "index"
       ? path.join(appRoot, section)
-      : path.join(appRoot, section, slug.replace(/\.html$/, ""));
+      : path.join(appRoot, section, pageSlug);
   mkdirSync(appDir, { recursive: true });
+
+  if (pageSlug === "my-swings") {
+    return { key, appDir };
+  }
 
   const importSlug =
     slug === "index" ? "home" : slug.replace(/\.html$/, "");

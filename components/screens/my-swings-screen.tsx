@@ -57,8 +57,18 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
   }, [b]);
 
   useEffect(() => {
+    const uid = getUserId();
+    if (!uid) {
+      const next = encodeURIComponent(
+        typeof window !== "undefined"
+          ? window.location.pathname + window.location.search
+          : `${b}/my-swings`,
+      );
+      window.location.assign(`${b}/login?next=${next}`);
+      return;
+    }
     void load();
-  }, [load]);
+  }, [load, b]);
 
   const subtitle = useMemo(() => {
     if (state.status !== "ready" || !state.shots[0]) {

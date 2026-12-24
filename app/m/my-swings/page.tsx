@@ -1,34 +1,17 @@
-/* Auto-generated Next.js page. Run npm run generate after HTML changes. */
 import type { Metadata } from "next";
-import { TeeshotBodySetup } from "@/components/teeshot/TeeshotBodySetup";
-import { TeeshotPageHead } from "@/components/teeshot/TeeshotPageHead";
-import { TeeshotPageScripts } from "@/components/teeshot/TeeshotPageScripts";
-import Content from "@/generated/content/m/my-swings/content";
-import * as page from "@/generated/content/m/my-swings/page-data";
+import { MySwingsScreen } from "@/components/screens/my-swings-screen";
+import { TpPlayStyles } from "@/components/tp-play/tp-play-styles";
 
 export const metadata: Metadata = {
-  title: page.title,
-  description: page.description || undefined,
+  title: "My Swings · TeeShot.ai",
+  description: "Your swings, wins, and AI coaching.",
 };
 
 export default function Page() {
   return (
     <>
-      <TeeshotPageHead
-        inlineStyles={page.inlineStyles}
-        stylesheetHrefs={[...page.stylesheetHrefs]}
-      />
-      <TeeshotBodySetup
-        className={page.bodyClass}
-        section={page.section}
-        page={page.pageId}
-      />
-      <Content />
-      <TeeshotPageScripts
-        pageId={page.pageId}
-        inlineBlocks={page.inlineScripts}
-        externalSrcs={[...page.externalScripts]}
-      />
+      <TpPlayStyles />
+      <MySwingsScreen variant="m" />
     </>
   );
 }

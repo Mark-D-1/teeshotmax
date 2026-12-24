@@ -11,7 +11,7 @@ type Props = {
 
 function normalizeScriptSrc(src: string): string {
   if (src.includes("teeshot-theme.js")) {
-    return src.replace(/teeshot-theme\.js(?:\?v=\d+)?/, "teeshot-theme.js?v=14");
+    return src.replace(/teeshot-theme\.js(?:\?v=\d+)?/, "teeshot-theme.js?v=15");
   }
   return src;
 }

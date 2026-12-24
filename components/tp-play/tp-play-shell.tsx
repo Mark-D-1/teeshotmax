@@ -36,7 +36,8 @@ export function TpPlayShell({
 }: Props) {
   const b = basePath(variant);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [displayName, setDisplayName] = useState("Signed in");
+  const [displayName, setDisplayName] = useState("Guest");
+  const [signedIn, setSignedIn] = useState(false);
 
   useLayoutEffect(() => {
     const prev = document.body.className;
@@ -69,16 +70,21 @@ export function TpPlayShell({
     let cancelled = false;
     void import("@/lib/storage").then(({ getUserId }) => {
       const uid = getUserId();
-      if (!uid) return;
+      if (!uid) {
+        setSignedIn(false);
+        setDisplayName("Guest");
+        return;
+      }
+      setSignedIn(true);
       return import("@/lib/api").then(({ api }) =>
         api.auth.me(uid).then((me) => {
           if (cancelled) return;
           const name =
             me.firstName && me.lastName
               ? `${me.firstName} ${me.lastName}`
-              : me.name || me.firstName || "Signed in";
+              : me.name || me.firstName || "Player";
           setDisplayName(name);
-        })
+        }),
       );
     });
     return () => {
@@ -204,11 +210,13 @@ export function TpPlayShell({
           </div>
           <div className="who">
             <span className="av" aria-hidden="true">
-              {displayName.charAt(0).toUpperCase() || "T"}
+              {signedIn
+                ? displayName.charAt(0).toUpperCase() || "T"
+                : "G"}
             </span>
             <span>
               <b>{displayName}</b>
-              <small>Signed in</small>
+              <small>{signedIn ? "Signed in" : "Log in to play"}</small>
             </span>
           </div>
           <nav aria-label="Menu">
@@ -265,9 +273,26 @@ export function TpPlayShell({
             >
               Support
             </Link>
-            <Link className="out" href={`${b}/login`} onClick={closeMenu}>
-              Log out
-            </Link>
+            {signedIn ? (
+              <Link
+                className="out"
+                href={`${b}/login`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  closeMenu();
+                  void import("@/lib/storage").then(({ clearSession }) => {
+                    clearSession();
+                    window.location.assign(`${b}/login`);
+                  });
+                }}
+              >
+                Log out
+              </Link>
+            ) : (
+              <Link href={`${b}/login`} onClick={closeMenu}>
+                Log in
+              </Link>
+            )}
           </nav>
         </div>
       </div>

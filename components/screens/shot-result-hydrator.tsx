@@ -111,13 +111,6 @@ export function ShotResultHydrator({
           back.href = `${b}/my-swings`;
         }
 
-        const share = document.getElementById("share");
-        if (share && !share.dataset.wired) {
-          share.dataset.wired = "1";
-          share.addEventListener("click", () => {
-            void api.shots.share(uid, shotId).catch(() => {});
-          });
-        }
       })
       .catch(() => {
         const meta = document.querySelector(".meta");

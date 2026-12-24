@@ -59,6 +59,53 @@ html.teeshot-shot-pending main > .stats {
   animation: teeshot-shimmer 1.2s ease-in-out infinite;
   border-radius: 12px;
 }
+.share-video-slot--bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: min(100%, 720px);
+}
+.share-video-slot--below-reel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.share-video {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
+}
+.share-video__btn--secondary {
+  opacity: 0.92;
+}
+.share-video__link {
+  font-weight: 800;
+  font-size: 0.8125rem;
+  color: var(--sage, #8eaa98);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.share-video__link:hover {
+  color: var(--white, #fff);
+}
+@media (max-width: 600px) {
+  .sr-bar {
+    flex-wrap: wrap;
+  }
+  .share-video {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+  }
+}
+
 .tp-play button.chip {
   margin: 0;
   background: transparent;

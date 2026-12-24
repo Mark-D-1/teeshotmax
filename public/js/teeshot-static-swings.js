@@ -188,7 +188,7 @@
   }
 
   function renderGroupedList(shots, rows, base) {
-    var group = document.querySelector("[data-teeshot-swings-group]");
+    var group = swingsGroupEl();
     if (!group) return;
     var paired = shots
       .map(function (shot, i) {
@@ -218,11 +218,37 @@
     });
   }
 
+  function swingsGroupEl() {
+    return (
+      document.querySelector("[data-teeshot-swings-group]") ||
+      document.querySelector(".tp-play .group") ||
+      document.querySelector(".tp-play .px.mt4 .group")
+    );
+  }
+
+  function clearDemoUi() {
+    var chips =
+      document.querySelector("[data-teeshot-swings-chips]") ||
+      document.querySelector(".tp-play .chips");
+    if (chips) chips.innerHTML = "";
+    var amt = document.querySelector("[data-teeshot-wins-amt]");
+    var meta = document.querySelector("[data-teeshot-wins-meta]");
+    if (amt) amt.textContent = "";
+    if (meta) meta.textContent = "";
+    var winsCard = document.querySelector(".tp-play .card.wins");
+    if (winsCard) winsCard.hidden = true;
+  }
+
   function load() {
     var uid = window.teeshotStorage && window.teeshotStorage.getUserId();
-    var group = document.querySelector("[data-teeshot-swings-group]");
+    var group = swingsGroupEl();
     if (!group) return;
+    clearDemoUi();
     if (!uid || !window.teeshotApi) {
+      if (window.teeshotRequireAuthForRoute) {
+        window.teeshotRequireAuthForRoute("swings");
+        return;
+      }
       group.innerHTML = '<p class="small muted">Sign in to see your swings.</p>';
       return;
     }

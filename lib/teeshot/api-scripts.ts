@@ -64,6 +64,17 @@ export function stripDemoOnlyScripts(inlineScripts: string[]): string[] {
         if (idx > -1) return block.slice(0, idx);
         return "";
       }
+      if (block.includes("/* share */")) {
+        const shareStart = block.indexOf("\n  /* share */");
+        if (shareStart > -1) {
+          const before = block.slice(0, shareStart);
+          const afterClose = block.lastIndexOf("\n})();");
+          if (afterClose > shareStart) {
+            return before + block.slice(afterClose);
+          }
+          return before;
+        }
+      }
       if (block.includes("the 5 coaching steps and their cues")) {
         const idx = block.indexOf("\n(() => {\n  const $ = id");
         if (idx > -1) return block.slice(0, idx);

@@ -1,5 +1,8 @@
 (function () {
   if (document.body.dataset.page !== "play") return;
+  if (window.teeshotRequireAuthForRoute && !window.teeshotRequireAuthForRoute("play")) {
+    return;
+  }
 
   function readSelection() {
     var on = function (label) {

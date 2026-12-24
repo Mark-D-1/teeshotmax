@@ -91,19 +91,41 @@
       shareBtn.dataset.wired = "1";
       shareBtn.addEventListener("click", function () {
         var uid = window.teeshotStorage && window.teeshotStorage.getUserId();
-        if (!uid || !shotId || !window.teeshotApi.shots.share) {
+        if (!uid || !shotId) {
           window.teeshotToast("Sign in to share");
           return;
         }
-        window.teeshotApi.shots
-          .share(uid, shotId)
-          .then(function () {
-            window.teeshotToast("Share link ready");
-          })
-          .catch(function (err) {
-            window.teeshotToast((err && err.message) || "Could not share");
-          });
+        if (window.teeshotApi.shots.share) {
+          window.teeshotApi.shots.share(uid, shotId).catch(function () {});
+        }
+        var url = location.href;
+        var title = document.title || "TeeShot.ai";
+        if (navigator.share) {
+          navigator
+            .share({ title: title, url: url })
+            .catch(function (e) {
+              if (e && e.name === "AbortError") return;
+              fallbackCopy(url);
+            });
+          return;
+        }
+        fallbackCopy(url);
       });
+    }
+
+    function fallbackCopy(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(url)
+          .then(function () {
+            window.teeshotToast("Link copied");
+          })
+          .catch(function () {
+            window.teeshotToast("Copy the link from your browser.");
+          });
+        return;
+      }
+      window.teeshotToast("Copy the link from your browser.");
     }
   }
 
