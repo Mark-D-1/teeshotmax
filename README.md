@@ -1,21 +1,30 @@
-# TeeShot Pulse · Next.js
+# TeeShot Next.js site
 
-Clubhouse Light and Augusta Gold share one UI. This app keeps that layout, copy, and page flow, with Clubhouse Light as the light theme and Augusta Gold (green, not black) as the dark theme.
+Same pages, colors, fonts, and buttons as the HTML site in `/Users/nooralam/Downloads/site`.
 
-## Run
+## Run it on your computer
 
 ```bash
+cd /Users/nooralam/Downloads/site/next-ui
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open **http://localhost:3000** in the browser.
 
-## Theme
+- On a **wide screen** → desktop site (`/web`)
+- On a **narrow screen** or phone → mobile site (`/m`)
+- Course staff portal → **http://localhost:3000/portal**
 
-- First visit follows the system setting (`prefers-color-scheme`).
-- Open the menu and use **Light** / **Dark** to lock a theme. The choice is stored in `localStorage`.
+## URLs (same as the old HTML site)
 
-## Routes
+| Old HTML | Next.js |
+|----------|---------|
+| `/web/` | http://localhost:3000/web |
+| `/web/play.html` | http://localhost:3000/web/play |
+| `/m/play.html` | http://localhost:3000/m/play |
+| `/portal/` | http://localhost:3000/portal |
 
-`/`, `/play`, `/play-empty`, `/play-course`, `/checkout`, `/my-swings`, `/swing`, `/my-wins`, `/leaderboard`, `/find`, `/how-to-play`, `/account`, `/support`, `/support-tickets`, `/menu`
+Every `.html` link still works too (e.g. `/web/play.html` opens the same page).
+
+All images, CSS, and JS live in `public/media` and `public/shared` — same files as before.

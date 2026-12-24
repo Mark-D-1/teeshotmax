@@ -1,0 +1,39 @@
+import { TeeshotBodySetup } from "@/components/teeshot/TeeshotBodySetup";
+import { TeeshotPageHead } from "@/components/teeshot/TeeshotPageHead";
+import { TeeshotPageScripts } from "@/components/teeshot/TeeshotPageScripts";
+import type { Section } from "@/lib/section-paths";
+import WebContent from "@/generated/content/web/coaching/content";
+import * as webPage from "@/generated/content/web/coaching/page-data";
+import MContent from "@/generated/content/m/coaching/content";
+import * as mPage from "@/generated/content/m/coaching/page-data";
+
+export function LegacyCoachingPage({
+  variant,
+  shotId: _shotId,
+}: {
+  variant: Section;
+  shotId: string;
+}) {
+  const page = variant === "m" ? mPage : webPage;
+  const Content = variant === "m" ? MContent : WebContent;
+
+  return (
+    <>
+      <TeeshotPageHead
+        inlineStyles={page.inlineStyles}
+        stylesheetHrefs={[...page.stylesheetHrefs]}
+      />
+      <TeeshotBodySetup
+        className={page.bodyClass}
+        section={page.section}
+        page={page.pageId}
+      />
+      <Content />
+      <TeeshotPageScripts
+        pageId={page.pageId}
+        inlineBlocks={page.inlineScripts}
+        externalSrcs={[...page.externalScripts]}
+      />
+    </>
+  );
+}

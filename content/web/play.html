@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play · TeeShot.ai</title>
+<script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
+<link rel="stylesheet" href="/shared/tp-play.css?v=11">
+<link rel="stylesheet" href="/shared/teeshot-theme.css?v=13">
+</head>
+<body class="tp-play-body" data-section="web" data-page="play">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol></svg>
+<div class="tp-play play-screen" id="tp-play"><header class="top"><a href="/web/" aria-label="TeeShot home"><img class="logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai"><img class="logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai"></a><div class="right"><button class="burger" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header><main class="scroll"><div class="course"><span class="flag"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg></span><div style="flex:1;min-width:0"><div class="label" style="color:var(--brand-hi)">Playing at · Hole 7 · Par 3</div><div style="font:700 17px/1.3 var(--body);margin-top:2px">Glen Eagle Golf Club</div></div><button class="btn btn-2 btn-sm" type="button" id="open-course" aria-haspopup="dialog" style="padding:0 14px">Change</button></div><div class="ph" style="padding:20px var(--gutter) 6px"><div class="steps"><i class="on"></i><i></i><span>Step 1 of 2</span></div><h1>Select your<br><span class="ac">games</span></h1><p>One swing counts for every game you play.</p></div><div class="px" style="margin-top:6px"><div class="game" role="checkbox" aria-checked="false" aria-label="Hole in One" tabindex="0"><div class="row hio"><img class="th" src="/media/hero-greentheme.jpg" alt=""><div style="flex:1;min-width:0"><span class="badge b-money">Jackpot · up to $1M</span><div class="t big">Hole in One</div><div class="m">An ace pays <b style="color:var(--text)">400×</b> your entry. $20 to $2,500.</div></div><span class="add" aria-hidden="true"><svg class="ic-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ic-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="gx" aria-hidden="true"><div><div class="gx-in"><div class="payout"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg> Potential payout</span><b class="num">$8,000</b></div><div class="entryrow"><span class="el">Entry</span><button type="button" data-step="-1" aria-label="Decrease entry"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><div class="amt num" aria-live="polite"><i>$</i>20</div><button type="button" data-step="1" aria-label="Increase entry"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="minmax"><span>Min $20</span><span>Max $2,500</span></div></div></div></div></div><div class="game" role="checkbox" aria-checked="false" aria-label="Closest to Pin" tabindex="0"><div class="row"><img class="th" src="/media/game-closest-to-pin.jpg" alt=""><div style="flex:1;min-width:0"><div class="flex gap2"><span class="t">Closest to Pin</span><span class="badge b-price">$10</span></div><div class="m">Closest ball to the pin wins the daily pool.</div><div class="label lbl">Daily pool</div></div><span class="add" aria-hidden="true"><svg class="ic-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ic-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="gx" aria-hidden="true"><div><div class="gx-in"><div class="gsel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Selected · $10 · closest ball to the pin wins the daily pool.</span></div></div></div></div></div><div class="game" role="checkbox" aria-checked="false" aria-label="Longest Putt" tabindex="0"><div class="row"><img class="th" src="/media/game-longest-putt.jpg" alt=""><div style="flex:1;min-width:0"><div class="flex gap2"><span class="t">Longest Putt</span><span class="badge b-price">$10</span></div><div class="m">Longest putt wins the daily pool.</div><div class="label lbl">Daily pool</div></div><span class="add" aria-hidden="true"><svg class="ic-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ic-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="gx" aria-hidden="true"><div><div class="gx-in"><div class="gsel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Selected · $10 · longest putt wins the daily pool.</span></div></div></div></div></div><div class="game" role="checkbox" aria-checked="false" aria-label="AI Coaching" tabindex="0"><div class="row"><img class="th" src="/media/game-ai-coaching.jpg" alt=""><div style="flex:1;min-width:0"><div class="flex gap2"><span class="t">AI Coaching</span><span class="badge b-price">+$2</span></div><div class="m">Swing score, tips & drills for each swing.</div></div><span class="add" aria-hidden="true"><svg class="ic-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><svg class="ic-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div><div class="gx" aria-hidden="true"><div><div class="gx-in"><div class="gsel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Selected · +$2 · swing score, tips & drills for each swing.</span></div></div></div></div></div></div></main><div class="action totalbar"><div class="sum"><div class="l">No games selected</div><div class="v num">$0</div></div><span class="btn" aria-disabled="true" style="width:auto;padding:0 22px;min-width:168px">Enter Contest</span></div>
+<div class="tp-sheet" id="course-sheet" role="dialog" aria-modal="true" aria-labelledby="course-title">
+  <div class="scrim" data-close-sheet></div>
+  <div class="panel">
+    <div class="grab" aria-hidden="true"></div>
+    <h2 id="course-title">Choose your course</h2>
+    <button class="opt" type="button" data-close-sheet><span><b>Glen Eagle Golf Club</b><small>Bolton, Ontario</small></span><span class="def">Default</span></button>
+    <p class="soon">Others coming soon</p>
+    <button class="btn btn-2" type="button" data-close-sheet>Close</button>
+  </div>
+</div>
+<div class="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="top"><button class="icon-btn" type="button" aria-label="Close menu" data-close><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="who"><span class="av" aria-hidden="true">A</span><span><b>Alex M</b><small>Signed in</small></span></div>
+    <nav aria-label="Menu">
+      <a href="/web/play.html">Play</a><a href="/web/my-swings.html" aria-current="page">My Swings</a><a href="/web/my-wins.html">My Wins</a><a href="/web/how-to-play.html">How to play</a><a href="/web/find-course.html">Find a Course</a><a href="/web/leaderboard.html">Leaderboard</a><a href="/web/support.html">Support</a><a class="out" href="/web/login.html">Log out</a>
+    </nav>
+  </div>
+</div>
+</div>
+<script>/* TeeShot Pulse · Play: tap a game card to expand + select it, tap again to collapse + deselect.
+   Hole in One expands to the Potential payout (400x entry) and the Entry stepper ($20-$2,500).
+   The bottom total bar updates live. No dependencies. */
+(function(){
+  var GAMES=[
+    {id:'hio',label:'Hole in One',code:'H1'},
+    {id:'ctp',label:'Closest to Pin',code:'CTP',price:10},
+    {id:'lp',label:'Longest Putt',code:'LP',price:10},
+    {id:'ai',label:'AI Coaching',code:'AI',price:2}
+  ];
+  var MIN=20,MAX=2500,STEP=10,MULT=400;
+  var cards={}, sel={}, entry=MIN;
+  GAMES.forEach(function(g){cards[g.id]=document.querySelector('.game[aria-label="'+g.label+'"]');sel[g.id]=false;});
+  if(!cards.hio) return;
+  var bar=document.querySelector('.totalbar');
+  if(!bar) return; /* course-sheet state has no total bar */
+  var fmt=function(n){return '$'+n.toLocaleString('en-US');};
+
+  function render(){
+    var n=0,total=0,codes='';
+    GAMES.forEach(function(g){
+      var c=cards[g.id]; if(!c) return;
+      var on=sel[g.id];
+      c.classList.toggle('sel',on);
+      c.setAttribute('aria-checked',on?'true':'false');
+      c.setAttribute('aria-expanded',on?'true':'false');
+      var gx=c.querySelector('.gx'); if(gx) gx.setAttribute('aria-hidden',on?'false':'true');
+      if(on){n++;total+=(g.id==='hio'?entry:g.price);codes+='<span class="code" title="'+g.label+'">'+g.code+'</span>';}
+    });
+    var hio=cards.hio;
+    var amt=hio.querySelector('.amt'); if(amt) amt.innerHTML='<i>$</i>'+entry.toLocaleString('en-US');
+    var pay=hio.querySelector('.payout b'); if(pay) pay.textContent=fmt(entry*MULT);
+    var dec=hio.querySelector('[data-step="-1"]'), inc=hio.querySelector('[data-step="1"]');
+    if(dec) dec.disabled=entry<=MIN; if(inc) inc.disabled=entry>=MAX;
+
+    var l=bar.querySelector('.l'), v=bar.querySelector('.v');
+    l.textContent = n===0 ? 'No games selected' : (n+' game'+(n>1?'s':'')+' · total');
+    v.className='v';
+    v.innerHTML = '<span class="num">'+fmt(total)+'</span>' + (codes?'<span class="codes">'+codes+'</span>':'');
+    var old=bar.querySelector('.btn');
+    var btn;
+    var under=n>0 && total<MIN;
+    var warn=bar.querySelector('.tp-min-warn');
+    if(!warn){warn=document.createElement('p');warn.className='tp-min-warn';warn.setAttribute('role','status');warn.textContent='$'+MIN+' minimum entry. Add games or raise your Hole-in-One amount so the total is at least $'+MIN+'.';bar.insertBefore(warn,bar.firstChild);}
+    warn.hidden=!under;
+    bar.classList.toggle('tp-under-min',under);
+    if(n>0 && !under){
+      btn=document.createElement('a'); btn.href=(document.body.dataset.section==='web'?'/web/':'/m/')+'checkout.html'; btn.className='btn btn-cta';
+      btn.innerHTML='Enter Contest <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    }else{
+      btn=document.createElement('span'); btn.className='btn'; btn.setAttribute('aria-disabled','true'); btn.style.cssText='width:auto;padding:0 22px';
+      btn.textContent=under?'$'+MIN+' minimum':'Enter Contest';
+    }
+    btn.style.minWidth='168px';
+    old.replaceWith(btn);
+  }
+  function toggle(id){ sel[id]=!sel[id]; render(); }
+
+  GAMES.forEach(function(g){
+    var c=cards[g.id]; if(!c) return;
+    c.setAttribute('role','checkbox');
+    c.addEventListener('click',function(e){
+      if(e.target.closest('.entryrow')) return; /* stepper / entry field never toggles the card */
+      toggle(g.id);
+    });
+    c.addEventListener('keydown',function(e){
+      if(e.target!==c) return;
+      if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(g.id);}
+    });
+  });
+  cards.hio.querySelectorAll('[data-step]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      entry=Math.min(MAX,Math.max(MIN,entry+STEP*Number(b.getAttribute('data-step'))));
+      render();
+    });
+  });
+  /* start from the markup state (collapsed, nothing selected) */
+  render();
+})();
+</script>
+<script>
+(() => {
+  const drawer = document.getElementById('drawer');
+  const btn = document.getElementById('open-menu');
+  let lastFocus = null;
+  const open = s => { lastFocus = document.activeElement; s.classList.add('open'); document.body.style.overflow = 'hidden'; };
+  const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; if (s === drawer && btn) btn.setAttribute('aria-expanded','false'); };
+  btn.addEventListener('click', () => { btn.setAttribute('aria-expanded','true'); open(drawer); });
+  drawer.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close(drawer)));
+  const cs = document.getElementById('course-sheet');
+  document.getElementById('open-course').addEventListener('click', () => open(cs));
+  cs.querySelectorAll('[data-close-sheet]').forEach(b => b.addEventListener('click', () => close(cs)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.sheet.open, .tp-sheet.open').forEach(close); });
+})();
+</script>
+<script src="/shared/teeshot-theme.js?v=13" defer></script>
+</body>
+</html>

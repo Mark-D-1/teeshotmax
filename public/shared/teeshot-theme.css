@@ -1,0 +1,1386 @@
+/* TeeShot Pulse — Unified Light/Dark Theme & UX Layer (built on Mark's GREEN theme) */
+
+/* 1. Kill diagonal stripes everywhere (both dark & light) */
+:root {
+  --mow: none !important;
+}
+body::before,
+.app::before,
+.hero::before,
+.foot::before,
+.site-foot::before {
+  background-image: none !important;
+}
+
+/* 2. Dark Theme (default): Mark's Pine Forest, upgraded — ZERO mint green  */
+:root,
+:root[data-theme="dark"] {
+  --turf: #FFE14D;
+  --flag: #FFE14D;
+  --flag-hover: #FFE979;
+  --fairway: #0B6B2F;
+  --fairway-hover: #0E7A37;
+  --ts-toggle-bg: rgba(255, 255, 255, 0.10);
+  --ts-toggle-border: rgba(255, 255, 255, 0.20);
+  --ts-toggle-active-bg: #FFE14D;
+  --ts-toggle-active-ink: #0B2416;
+  --ts-toggle-ink: #DCEAE0;
+}
+
+/* 3. Light Theme (Clubhouse Light): Crisp daylight palette, >=4.5:1 contrast, zero stripes, zero mint */
+:root[data-theme="light"] {
+  --pine: #F4F7F5;
+  --pine-2: #FFFFFF;
+  --pine-3: #EAF2EC;
+  --pine-deep: #E6EFE9;
+  --line: #D4E1D8;
+  --fairway: #0B6B2F;
+  --fairway-hover: #095826;
+  --turf: #0B6B2F;
+  --flag: #FFE14D;
+  --flag-hover: #F5D53B;
+  --white: #0E2418;
+  --mist: #143020;
+  --mist-2: #244030;
+  --sage: #466052;
+  --muted: #4E685A;
+  --ink-muted: #466052;
+  --ts-toggle-bg: rgba(14, 36, 24, 0.07);
+  --ts-toggle-border: #C8D8CD;
+  --ts-toggle-active-bg: #0B6B2F;
+  --ts-toggle-active-ink: #FFFFFF;
+  --ts-toggle-ink: #355042;
+}
+
+/* Light mode surfaces & borders */
+:root[data-theme="light"] body {
+  background: var(--pine-deep);
+  color: var(--white);
+}
+:root[data-theme="light"] .app {
+  background: var(--pine);
+  box-shadow: 0 0 0 1px rgba(14, 36, 24, 0.08), 0 12px 48px rgba(14, 36, 24, 0.10);
+}
+:root[data-theme="light"] .head,
+:root[data-theme="light"] .site-head,
+:root[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0E2418;
+  box-shadow: 0 1px 0 var(--line) !important;
+  border-bottom-color: var(--line) !important;
+}
+:root[data-theme="light"] .hero-page .site-head:not(.scrolled),
+:root[data-theme="light"] body.anim > .app > .head:not(.scrolled) {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0E2418;
+}
+:root[data-theme="light"] .icon-btn,
+:root[data-theme="light"] .menu-btn,
+:root[data-theme="light"] .round {
+  background: rgba(14, 36, 24, 0.07) !important;
+  color: #0E2418 !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="light"] .change,
+:root[data-theme="light"] .btn-line,
+:root[data-theme="light"] .btn-quiet,
+:root[data-theme="light"] .login {
+  border-color: #B8CABE !important;
+  color: #0E2418 !important;
+}
+:root[data-theme="light"] .tog {
+  border-color: #9FB5A7 !important;
+  color: #0E2418;
+}
+:root[data-theme="light"] .game.on .tog {
+  background: #0B6B2F !important;
+  border-color: #0B6B2F !important;
+  color: #FFFFFF !important;
+}
+:root[data-theme="light"] .course-pin {
+  color: #FFFFFF !important;
+}
+:root[data-theme="light"] .course-txt small {
+  color: #0B6B2F !important;
+}
+:root[data-theme="light"] .price {
+  background: #FFF3B0 !important;
+  color: #3B2E00 !important;
+}
+:root[data-theme="light"] .tabs {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-top: 1px solid var(--line) !important;
+  box-shadow: 0 -2px 12px rgba(14, 36, 24, 0.06) !important;
+}
+:root[data-theme="light"] .tabs a {
+  color: #4A6355;
+}
+:root[data-theme="light"] .tabs a[aria-current="page"] {
+  color: #0B6B2F !important;
+}
+:root[data-theme="light"] .cart {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-top: 1px solid var(--line) !important;
+  box-shadow: 0 -6px 24px rgba(14, 36, 24, 0.08) !important;
+}
+:root[data-theme="light"] .drawer-panel,
+:root[data-theme="light"] .sheet .panel,
+:root[data-theme="light"] .side,
+:root[data-theme="light"] aside.side {
+  background: #FFFFFF !important;
+  color: #0E2418 !important;
+  border-color: var(--line) !important;
+}
+:root[data-theme="light"] .foot,
+:root[data-theme="light"] .site-foot {
+  background: #E7EFEA !important;
+  color: #0E2418 !important;
+  border-top: 1px solid var(--line) !important;
+}
+:root[data-theme="light"] .foot h4,
+:root[data-theme="light"] .site-foot h4 {
+  color: #0E2418 !important;
+}
+:root[data-theme="light"] .foot a,
+:root[data-theme="light"] .site-foot a {
+  color: #355042 !important;
+}
+:root[data-theme="light"] .foot a:hover,
+:root[data-theme="light"] .site-foot a:hover {
+  color: #0B6B2F !important;
+}
+:root[data-theme="light"] input,
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea {
+  background: #FFFFFF;
+  color: #0E2418;
+  border-color: #C2D4C8;
+}
+:root[data-theme="light"] .quick button {
+  background: #FFFFFF;
+  border-color: #C8D8CD;
+  color: #0E2418;
+}
+:root[data-theme="light"] .quick button[aria-pressed="true"] {
+  background: #0B6B2F !important;
+  border-color: #0B6B2F !important;
+  color: #FFFFFF !important;
+}
+:root[data-theme="light"] .payout {
+  color: #0E2418;
+}
+:root[data-theme="light"] .payout b {
+  color: #0B6B2F;
+}
+
+/* Always-dark photo / video / hero / chyron surfaces stay crisp white on dark scrims in Light mode */
+:root[data-theme="light"] .hero,
+:root[data-theme="light"] .hero-card,
+:root[data-theme="light"] .stories-stage,
+:root[data-theme="light"] .story,
+:root[data-theme="light"] .player,
+:root[data-theme="light"] .tv-stage,
+:root[data-theme="light"] .jackpot .banner,
+:root[data-theme="light"] .banner,
+:root[data-theme="light"] .chyron span:first-child,
+:root[data-theme="light"] .chy span:first-child,
+:root[data-theme="light"] .btn-fairway {
+  --white: #FFFFFF;
+  --mist: #EEF5EF;
+  --sage: #D4E4DA;
+  color: #FFFFFF;
+}
+:root[data-theme="light"] .hero .red-word,
+:root[data-theme="light"] .hero .accent,
+:root[data-theme="light"] .hero em {
+  color: #FFE14D !important;
+}
+:root[data-theme="light"] .hero .btn-ghost,
+:root[data-theme="light"] .hero .btn-line,
+:root[data-theme="light"] .hero a.btn:not(.btn-flag):not(.btn-red) {
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+:root[data-theme="light"] .jackpot .banner::after {
+  background: linear-gradient(180deg, rgba(11, 36, 22, 0.08), rgba(11, 36, 22, 0.84)) !important;
+}
+:root[data-theme="light"] .jackpot .game-main h2,
+:root[data-theme="light"] .jackpot .game-main .g-desc,
+:root[data-theme="light"] .jackpot .game-main .g-desc b {
+  color: #0E2418;
+}
+:root[data-theme="light"] .chyron span:last-child,
+:root[data-theme="light"] .chy span:last-child {
+  background: #FFFFFF !important;
+  color: #0B2416 !important;
+}
+
+/* 4. Primary Action Buttons — Yellow (#FFE14D) with dark ink across BOTH themes */
+.head-play,
+.btn-flag,
+.enter,
+.btn-wide,
+.hero .btn-red,
+.site-head .btn-red,
+.site-head .btn-flag,
+.head .btn-flag,
+a.head-play {
+  background: #FFE14D !important;
+  color: #141A08 !important;
+  border-color: #FFE14D !important;
+}
+.head-play:hover,
+.btn-flag:hover,
+.enter:hover:not([aria-disabled="true"]),
+.btn-wide:hover {
+  background: #FFE979 !important;
+  color: #141A08 !important;
+}
+.enter[aria-disabled="true"] {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.head-play svg,
+.btn-flag svg,
+.enter svg,
+.btn-wide svg {
+  color: #141A08 !important;
+  stroke: currentColor;
+}
+
+/* 5. Remove Install App / Add to your home screen banner everywhere */
+.install {
+  display: none !important;
+}
+
+/* 6. Hide top nav Play button on Play pages */
+body[data-page="play"] .head-play,
+body[data-page="play"] .site-head .btn-flag,
+body[data-page="play"] .site-head .btn-red,
+body[data-page="play"] .head a[href*="play"] {
+  display: none !important;
+}
+
+/* 7. Mobile Play: 1-screen collapsed fit (390x844, zero vertical scroll, no bottom tabs) */
+body[data-section="mobile"][data-page="play"] {
+  --head-h: 50px;
+  --tabs-h: 0px;
+  --cart-h: 68px;
+}
+body[data-section="mobile"][data-page="play"] .tabs {
+  display: none !important;
+}
+body[data-section="mobile"][data-page="play"] .app {
+  min-height: 100svh;
+}
+body[data-section="mobile"][data-page="play"] .head {
+  height: 50px;
+}
+body[data-section="mobile"][data-page="play"] main {
+  padding: 8px 14px calc(var(--cart-h) + 12px + env(safe-area-inset-bottom)) !important;
+}
+body[data-section="mobile"][data-page="play"] .course {
+  padding: 7px 10px !important;
+  gap: 10px !important;
+  border-radius: 12px !important;
+}
+body[data-section="mobile"][data-page="play"] .course-pin {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+}
+body[data-section="mobile"][data-page="play"] .course-txt b {
+  font-size: 0.96rem !important;
+  margin-top: 1px !important;
+}
+body[data-section="mobile"][data-page="play"] .change {
+  height: 34px !important;
+  min-height: 34px;
+  padding: 0 10px !important;
+  font-size: 0.8125rem !important;
+}
+body[data-section="mobile"][data-page="play"] .step {
+  margin: 8px 0 2px !important;
+  font-size: 0.72rem !important;
+}
+body[data-section="mobile"][data-page="play"] h1.display {
+  font-size: clamp(2.15rem, 10.5vw, 2.55rem) !important;
+  margin-top: 2px !important;
+  line-height: 0.9 !important;
+}
+body[data-section="mobile"][data-page="play"] .sub {
+  margin: 4px 0 0 !important;
+  font-size: 0.84rem !important;
+  line-height: 1.3 !important;
+}
+body[data-section="mobile"][data-page="play"] .games {
+  gap: 8px !important;
+  margin-top: 10px !important;
+}
+body[data-section="mobile"][data-page="play"] .game {
+  border-radius: 14px !important;
+}
+body[data-section="mobile"][data-page="play"] .jackpot .banner {
+  height: 68px !important;
+}
+body[data-section="mobile"][data-page="play"] .chyron {
+  left: 10px !important;
+  top: 8px !important;
+}
+body[data-section="mobile"][data-page="play"] .chyron span {
+  padding: 5px 8px !important;
+  font-size: 0.65rem !important;
+}
+body[data-section="mobile"][data-page="play"] .chyron span:last-child {
+  font-size: 1.05rem !important;
+  padding: 2px 8px !important;
+}
+body[data-section="mobile"][data-page="play"] .jackpot .game-main {
+  grid-template-columns: 1fr 44px !important;
+  margin-top: -16px !important;
+  padding: 2px 10px 8px !important;
+}
+body[data-section="mobile"][data-page="play"] .jackpot h2 {
+  font-size: 1.75rem !important;
+  line-height: 0.95 !important;
+}
+body[data-section="mobile"][data-page="play"] .jackpot .g-desc {
+  font-size: 0.8125rem !important;
+  margin-top: 2px !important;
+}
+body[data-section="mobile"][data-page="play"] .game:not(.jackpot) .game-main {
+  grid-template-columns: 54px 1fr 44px !important;
+  gap: 10px !important;
+  padding: 8px 10px !important;
+  min-height: 68px;
+}
+body[data-section="mobile"][data-page="play"] .thumb {
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 10px !important;
+}
+body[data-section="mobile"][data-page="play"] .g-title b {
+  font-size: 0.96rem !important;
+}
+body[data-section="mobile"][data-page="play"] .g-desc {
+  font-size: 0.78rem !important;
+  line-height: 1.28 !important;
+  margin-top: 2px !important;
+}
+body[data-section="mobile"][data-page="play"] .g-tag {
+  margin-top: 3px !important;
+  font-size: 0.65rem !important;
+}
+body[data-section="mobile"][data-page="play"] .tog {
+  width: 38px !important;
+  height: 38px !important;
+}
+body[data-section="mobile"][data-page="play"] .cart {
+  bottom: 0 !important;
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom)) !important;
+}
+body[data-section="mobile"][data-page="play"] .cart-row {
+  gap: 10px !important;
+}
+body[data-section="mobile"][data-page="play"] .cart-sum b {
+  font-size: 1.3rem !important;
+}
+body[data-section="mobile"][data-page="play"] .enter {
+  height: 44px !important;
+  padding: 0 14px !important;
+  font-size: 0.9rem !important;
+}
+
+/* Remove bottom padding reserved for tabs on mobile pages that no longer have tabs */
+body[data-section="mobile"][data-page="coaching"] main,
+body[data-section="mobile"][data-page="shot-result"] main {
+  padding-bottom: 32px !important;
+}
+
+/* 8. Compact Sun/Moon Theme Toggle (icon-only, no text card) */
+.ts-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--ts-toggle-bg);
+  border: 1px solid var(--ts-toggle-border);
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 36px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.ts-theme-toggle .ts-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--ts-toggle-ink);
+  transition: background-color 0.2s, color 0.2s;
+}
+.ts-theme-toggle .ts-ico svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+:root[data-theme="light"] .ts-theme-toggle .ts-ico-sun,
+:root[data-theme="dark"] .ts-theme-toggle .ts-ico-moon {
+  background: var(--ts-toggle-active-bg);
+  color: var(--ts-toggle-active-ink);
+}
+.ts-foot-toggle-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.ts-drawer-toggle-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 16px 4px;
+  margin-top: auto;
+}
+
+/* Light mode desktop nav links + always-dark hero chyron vars */
+:root[data-theme="light"] .site-head .main-nav a,
+:root[data-theme="light"] .site-head .head-actions a:not(.btn-flag):not(.btn-red):not(.head-play) {
+  color: #0E2418 !important;
+}
+:root[data-theme="light"] .site-head .main-nav a:hover,
+:root[data-theme="light"] .site-head .main-nav a[aria-current="page"] {
+  color: #0B6B2F !important;
+}
+:root[data-theme="light"] .hero,
+:root[data-theme="light"] .hero-card {
+  --pine: #0B2416;
+  --turf: #FFE14D;
+  --pine-2: #12351F;
+  --pine-3: #17402A;
+  --pine-deep: #071A0F;
+  --line: #24472F;
+  --white: #FFFFFF;
+  --mist: #EEF5EF;
+  --sage: #D4E4DA;
+  color: #FFFFFF;
+}
+:root[data-theme="light"] .hero .chyron span:last-child,
+:root[data-theme="light"] .hero .stat-val,
+:root[data-theme="light"] .hero .measure-num {
+  color: #0B2416 !important;
+}
+
+/* Light mode jackpot title sits cleanly on white card below banner */
+:root[data-theme="light"] .jackpot .game-main,
+:root[data-theme="light"] body[data-section="mobile"][data-page="play"] .jackpot .game-main {
+  margin-top: 0 !important;
+  padding-top: 8px !important;
+}
+
+
+/* =====================================================================
+   v2 refinements (Dec 22): original logo, yellow top-nav Play, drawer
+   restyle, Light mode polish
+   ===================================================================== */
+
+/* --- Original TeeShot.ai logo sizing --- */
+.head img[src*="logo-original"], .site-head img[src*="logo-original"], .topbar img[src*="logo-original"],
+.drawer-panel img[src*="logo-original"], .foot img[src*="logo-original"], .site-foot img[src*="logo-original"],
+.side-brand img[src*="logo-original"] { width: auto; }
+
+/* --- Mobile top nav: yellow Play button replaces Log in --- */
+.head .ts-head-play {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 44px; min-width: 88px; padding: 0 14px 0 16px; border-radius: 12px;
+  background: #FFE14D !important; color: #1A1600 !important; border: 0 !important;
+  font: 800 15px/1 var(--body); letter-spacing: 0;
+}
+.head .ts-head-play svg { width: 18px; height: 18px; color: #1A1600 !important; }
+.head .ts-head-play:hover { background: #FFE979 !important; }
+.head-right:has(.ts-head-play) { gap: 8px; }
+
+/* --- Hamburger drawer: previous Clubhouse Light / Augusta Gold styling --- */
+#drawer .drawer-panel, #drawer .panel {
+  background: #0C3320 !important; color: #FFFFFF !important;
+  padding: 0 !important; display: flex; flex-direction: column;
+  box-shadow: -16px 0 40px rgba(0,0,0,.45) !important;
+}
+#drawer .drawer-scrim, #drawer .scrim { background: rgba(3,10,6,.62) !important; }
+#drawer .drawer-top, #drawer .top {
+  flex: none; height: 56px; margin: 0 !important; padding: 0 12px 0 20px !important;
+  display: flex !important; align-items: center; justify-content: flex-end; gap: 8px;
+  border-bottom: 1px solid #1E4A30;
+}
+#drawer .drawer-top img, #drawer .top > img { margin-right: auto; height: 20px !important; width: auto; }
+#drawer .ts-drawer-logo { margin-right: auto; display: flex; align-items: center; }
+#drawer .ts-drawer-logo img { height: 20px; width: auto; display: block; }
+#drawer .drawer-top .round, #drawer .top .icon-btn, #drawer .drawer-top .icon-btn {
+  width: 44px; height: 44px; border-radius: 12px; background: #12452B !important; color: #FFFFFF !important; border: 0 !important;
+}
+#drawer .guest, #drawer .who {
+  margin: 16px 16px 0 !important; padding: 14px 16px !important; border-radius: 16px;
+  background: #062314 !important; display: flex; align-items: center; gap: 12px;
+}
+#drawer .guest strong, #drawer .who b { color: #FFFFFF !important; font: 700 16px var(--body); }
+#drawer .guest span:not(.guest-badge), #drawer .who small { color: #D3E3D6 !important; }
+#drawer .guest-badge, #drawer .who .av { background: #12452B !important; color: #D3E3D6 !important; }
+#drawer nav {
+  margin: 16px 16px 0 !important; padding: 0 !important; display: block !important;
+  background: #062314; border-radius: 16px; overflow: hidden;
+}
+#drawer nav a {
+  display: flex !important; align-items: center; min-height: 54px;
+  padding: 14px 16px !important; border-bottom: 1px solid #1E4A30 !important;
+  font: 600 16px/1.3 var(--body) !important; color: #FFFFFF !important;
+}
+#drawer nav a:last-child { border-bottom: 0 !important; }
+#drawer nav a[aria-current="page"] { color: #F5D442 !important; font-weight: 800 !important; background: rgba(245,212,66,.08); }
+#drawer nav a.out { color: #B3C9B8 !important; }
+#drawer .drawer-panel > .btn, #drawer .panel > .btn { margin: 16px 16px 0 !important; }
+#drawer .ts-drawer-foot { margin: auto 20px 0; padding: 20px 0 calc(20px + env(safe-area-inset-bottom)); font: 500 13px/1.5 var(--body); color: #B3C9B8; }
+
+:root[data-theme="light"] #drawer .drawer-panel, :root[data-theme="light"] #drawer .panel {
+  background: #FFFFFF !important; color: #0E2418 !important;
+}
+:root[data-theme="light"] #drawer .drawer-top, :root[data-theme="light"] #drawer .top { border-bottom-color: #DCE4DE; }
+:root[data-theme="light"] #drawer .drawer-top .round, :root[data-theme="light"] #drawer .top .icon-btn, :root[data-theme="light"] #drawer .drawer-top .icon-btn {
+  background: #E8EEEA !important; color: #0E2418 !important;
+}
+:root[data-theme="light"] #drawer .guest, :root[data-theme="light"] #drawer .who,
+:root[data-theme="light"] #drawer nav { background: #F4F7F5 !important; border: 1px solid #DCE4DE; }
+:root[data-theme="light"] #drawer .guest strong, :root[data-theme="light"] #drawer .who b { color: #0E2418 !important; }
+:root[data-theme="light"] #drawer .guest span:not(.guest-badge), :root[data-theme="light"] #drawer .who small { color: #3B5145 !important; }
+:root[data-theme="light"] #drawer .guest-badge, :root[data-theme="light"] #drawer .who .av { background: #E3F0E7 !important; color: #0B6B2F !important; }
+:root[data-theme="light"] #drawer nav a { color: #0E2418 !important; border-bottom-color: #DCE4DE !important; }
+:root[data-theme="light"] #drawer nav a[aria-current="page"] { color: #0B6B2F !important; background: #EAF4ED; }
+:root[data-theme="light"] #drawer nav a.out { color: #4C6356 !important; }
+:root[data-theme="light"] #drawer .ts-drawer-foot { color: #4C6356; }
+
+/* --- Light mode: hero stays a rich deep-forest block with a clean edge into the light canvas --- */
+:root[data-theme="light"] .hero { background: #0B2416 !important; }
+:root[data-theme="light"] .hero .hero-shade {
+  background:
+    linear-gradient(180deg, rgba(7,26,15,.55) 0, rgba(7,26,15,0) 18%),
+    linear-gradient(0deg, #0B2416 0, #0B2416 50%, rgba(11,36,22,.78) 57%, rgba(11,36,22,.25) 64%, rgba(11,36,22,0) 72%) !important;
+}
+@media (max-width: 900px) {
+  :root[data-theme="light"] .hero .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(7,26,15,.45) 0, rgba(7,26,15,0) 20%),
+      linear-gradient(0deg, #0B2416 0, rgba(11,36,22,.55) 16%, rgba(11,36,22,0) 30%) !important;
+  }
+}
+:root[data-theme="light"] .hero .hero-title, :root[data-theme="light"] .hero .hero-title span:not(.accent-word):not(.red-word) { color: #FFFFFF !important; }
+:root[data-theme="light"] .hero .hero-sub { color: rgba(255,255,255,.9) !important; }
+:root[data-theme="light"] .hero .accent-word, :root[data-theme="light"] .hero .red-word { color: #FFE14D !important; }
+
+/* --- Light mode: dark pine footer (crisp, intentional, high contrast) --- */
+:root[data-theme="light"] .foot, :root[data-theme="light"] .site-foot {
+  background: #0B2416 !important; color: #B5CBBC !important; border-top: 0 !important;
+  --white: #FFFFFF; --sage: #B5CBBC; --line: #24472F; --turf: #FFE14D;
+}
+:root[data-theme="light"] .foot h4, :root[data-theme="light"] .site-foot h4 { color: #FFE14D !important; }
+:root[data-theme="light"] .foot a, :root[data-theme="light"] .site-foot a { color: #D4E4DA !important; }
+:root[data-theme="light"] .foot a:hover, :root[data-theme="light"] .site-foot a:hover { color: #FFFFFF !important; }
+:root[data-theme="light"] .foot .foot-base, :root[data-theme="light"] .site-foot .foot-bottom,
+:root[data-theme="light"] .site-foot .foot-base, :root[data-theme="light"] .foot-bottom { color: #B5CBBC !important; border-top-color: rgba(255,255,255,.12) !important; }
+:root[data-theme="light"] .foot .ts-foot-toggle-wrap, :root[data-theme="light"] .site-foot .ts-foot-toggle-wrap { border-top-color: rgba(255,255,255,.12); }
+:root[data-theme="light"] .foot .ts-theme-toggle, :root[data-theme="light"] .site-foot .ts-theme-toggle {
+  --ts-toggle-bg: rgba(255,255,255,.10); --ts-toggle-border: rgba(255,255,255,.22);
+  --ts-toggle-active-bg: #FFE14D; --ts-toggle-active-ink: #0B2416; --ts-toggle-ink: #DCEAE0;
+}
+
+/* --- Light mode: yellow text/accents on light surfaces -> classic green; yellow chips get dark ink --- */
+:root[data-theme="light"] body :is(.eyebrow, .kick, .lbl, .card-title, .st-ready, .tg-ai, .lbl-h h2, .inputs h3, .ts-lbl, .spot .when, .recent .rd, .score-top small, .card-hio .card-tag, .btn-line, .mback, .course p, .fact b, .stat b, .hint .ok) { color: #0B6B2F; }
+:root[data-theme="light"] body :is(.kind, .chip .good, i.good) { color: #7A5A00 !important; }
+:root[data-theme="light"] body i.fix { color: #B3261E !important; }
+:root[data-theme="light"] .sc-tab .lbl { color: #6B8475 !important; }
+:root[data-theme="light"] .sc-tab:hover .lbl { color: #3B5145 !important; }
+:root[data-theme="light"] .sc-tab[aria-selected="true"] .lbl { color: #0E2418 !important; }
+
+/* Yellow buttons always use dark ink */
+.btn-red, .btn-flag, .enter, .btn-wide, .pay, button.pay { color: #1A1600; }
+:root[data-theme="light"] .btn-red, :root[data-theme="dark"] .btn-red { color: #1A1600 !important; }
+.btn-red svg, .pay svg { color: inherit; }
+:root[data-theme="light"] .btn-red[aria-disabled="true"], :root[data-theme="light"] .go[aria-disabled="true"] { background: #E8EEEA !important; color: #4C6356 !important; box-shadow: none !important; }
+
+/* Rank badges on yellow */
+:root[data-theme="light"] .rank .pos, :root[data-theme="light"] .pos { }
+:root[data-theme="light"] .rank.first .pos, :root[data-theme="light"] .rank .pos.on-yellow { color: #1A1600; }
+
+/* --- Light mode: dark bands/cards designed dark keep dark-theme tokens --- */
+:root[data-theme="light"] :is(.on-navy, .g-hio, .card-hio, .stat, .zero, .calc-box, .plus) {
+  --pine: #0B2416; --pine-2: #12351F; --pine-3: #17402A; --pine-deep: #071A0F;
+  --white: #FFFFFF; --mist: #EEF5EF; --mist-2: #DCEAE0; --sage: #B5CBBC; --muted: #8FA897;
+  --ink-muted: #B5CBBC; --turf: #FFE14D; --line: #24472F;
+  color: #FFFFFF;
+}
+
+/* --- Light mode: Course Portal keeps its designed light content + dark sidebar --- */
+:root[data-theme="light"] body[data-section="portal"] {
+  --pine: #0B2416; --pine-2: #12351F; --pine-3: #17402A; --pine-deep: #071A0F; --line: #24472F;
+  --white: #FFFFFF; --mist: #EEF5EF; --mist-2: #DCEAE0; --sage: #B5CBBC; --ink-muted: #4E6656;
+  --turf: #FFE14D;
+  background: #EEF5EF !important; color: #0B2416 !important;
+}
+:root[data-theme="light"] body[data-section="portal"] .topbar { background: #FFFFFF !important; color: #0B2416 !important; }
+:root[data-theme="light"] body[data-section="portal"] .page-head { background: #0B2416 !important; color: #FFFFFF !important; --white: #FFFFFF; }
+:root[data-theme="light"] body[data-section="portal"] .side { background: #071A0F !important; color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-section="portal"] .side .nav-item { color: rgba(255,255,255,.82) !important; }
+:root[data-theme="light"] body[data-section="portal"] .side .nav-item[aria-current="page"] { color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-section="portal"] .card,
+:root[data-theme="light"] body[data-section="portal"] .kpi:not(.feature) { background: #FFFFFF !important; }
+
+/* Drawer logo pair (light/dark) */
+.ts-drawer-logo .logo-light, .ts-drawer-logo .logo-dark { height: 20px; width: auto; display: block; }
+html[data-theme="light"] .ts-drawer-logo .logo-dark { display: none; }
+html[data-theme="dark"] .ts-drawer-logo .logo-light, html:not([data-theme]) .ts-drawer-logo .logo-light { display: none; }
+
+/* Mark's drawer markup inside our Play shell: overlay on the current page */
+.tp-play .sheet.drawer{position:absolute;inset:0;left:0;right:0;bottom:0;z-index:60;display:none;background:none;border-radius:0;box-shadow:none;padding:0}
+.tp-play .sheet.drawer.open{display:block}
+.tp-play .sheet.drawer .scrim{position:absolute;inset:0;background:rgba(3,10,6,.62)}
+.tp-play .sheet.drawer .panel{position:absolute;top:0;right:0;bottom:0;width:min(328px,86vw);border-radius:0;display:flex;flex-direction:column;overflow-y:auto}
+.tp-play .icon-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.tp-play .icon-btn svg{width:22px;height:22px}
+.tp-play .drawer .who{display:flex;align-items:center;gap:12px}
+.tp-play .drawer .who .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--body)}
+.tp-play .drawer .who b{display:block}
+.tp-play .drawer .who small{display:block}
+
+/* v2 fixes after local inspection */
+#drawer .ts-drawer-logo img.logo-light, #drawer .ts-drawer-logo img.logo-dark { display: block; }
+html[data-theme="light"] #drawer .ts-drawer-logo img.logo-dark { display: none !important; }
+html[data-theme="dark"] #drawer .ts-drawer-logo img.logo-light, html:not([data-theme]) #drawer .ts-drawer-logo img.logo-light { display: none !important; }
+
+/* plus / check toggle icon (play-screen class sits on the .tp-play shell itself) */
+.tp-play.play-screen .add .ic-check { display: none; }
+.tp-play.play-screen .game.sel .add .ic-check { display: block; }
+.tp-play.play-screen .game.sel .add .ic-plus { display: none; }
+.tp-play .add svg { grid-area: 1 / 1; }
+
+/* collapsed Play: keep all 4 cards above the pinned total bar */
+.tp-play.play-screen .course { margin-top: 10px; padding: 8px 12px; }
+.tp-play.play-screen .ph { padding: 10px var(--gutter) 2px !important; }
+.tp-play.play-screen .ph h1 { font-size: 36px; }
+.tp-play.play-screen .game .row { padding: 9px 12px; }
+.tp-play.play-screen .game .row.hio { padding: 10px 14px; }
+.tp-play.play-screen .game .th { width: 58px; height: 58px; }
+.tp-play.play-screen .game { margin-top: 8px; }
+.tp-play.play-screen .action { padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom,0px)); }
+
+/* payout bar: yellow amount on green */
+.tp-play .payout b { color: #FFE14D !important; }
+html[data-theme="light"] .tp-play .payout { background: #0B6B2F; }
+html[data-theme="light"] .tp-play .payout span { color: #FFFFFF; }
+
+/* v2 light-mode fix: Mark's light sections (.on-light / .on-mist) were rendering dark in Light mode
+   because --white/--mist are inverted text tokens. Restore them as light Clubhouse surfaces. */
+:root[data-theme="light"] .on-light,
+:root[data-theme="light"] .section.on-light {
+  background: #FFFFFF !important; color: #0E2418 !important;
+  --mist: #EEF3EF; --mist-2: #DDE6DF; --sage: #4A6355; --ink-muted: #4A6355; --muted: #4A6355;
+}
+:root[data-theme="light"] .on-mist,
+:root[data-theme="light"] .section.on-mist {
+  background: #EEF3EF !important; color: #0E2418 !important;
+  --mist: #E4ECE6; --mist-2: #DDE6DF; --sage: #4A6355; --ink-muted: #4A6355; --muted: #4A6355;
+}
+:root[data-theme="light"] :is(.on-light, .on-mist) :is(h1, h2, h3, h4, .display) { color: #0E2418; }
+:root[data-theme="light"] :is(.on-light, .on-mist) :is(.accent-word, .red-word) { color: #0B6B2F !important; }
+:root[data-theme="light"] :is(.on-light, .on-mist) :is(.lead, .fine, cite, .share-note, .per, .eq) { color: #4A6355 !important; }
+:root[data-theme="light"] :is(.on-light, .on-mist) .eyebrow { color: #0B6B2F !important; }
+
+/* ===== v3 fixes ===== */
+/* 1. Mobile Light hero: same smooth fade from photo into the dark green band as Dark mode */
+@media (max-width: 900px) {
+  :root[data-theme="light"] .hero .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(11,36,22,.5) 0, rgba(11,36,22,0) 16%),
+      linear-gradient(0deg, #0B2416 0, #0B2416 52%, rgba(11,36,22,.6) 57%, rgba(11,36,22,0) 65%) !important;
+  }
+}
+
+/* 2. Play menu drawer opens from the right, like Home and every other screen
+      (.tp-play .sheet sets left:0, which pinned the fixed-width panel to the left) */
+/* (.tp-play .drawer sets width:328px on the sheet itself, so the overlay only covered the left 328px) */
+.tp-play .sheet.drawer { width: auto !important; left: 0 !important; right: 0 !important; }
+.tp-play .sheet.drawer .panel { left: auto !important; right: 0 !important; }
+
+/* 3. Collapsed Play: ~12px tighter so the AI Coaching card fully clears the pinned total bar */
+.tp-play.play-screen .course { margin-top: 6px; padding: 6px 12px; }
+.tp-play.play-screen .ph { padding: 6px var(--gutter) 0 !important; }
+.tp-play.play-screen .game { margin-top: 7px; }
+
+/* ===== v4: Play fits one screen on short iPhone Safari viewports (browser bars) ===== */
+.tp-play.play-screen, body.tp-play-body .tp-play { height: 100vh; height: 100dvh; }
+@media (max-height: 800px) {
+  .tp-play.play-screen .top { height: 52px; --top-h: 52px; }
+  .tp-play.play-screen .course { margin-top: 6px; padding: 5px 12px; }
+  .tp-play.play-screen .ph { padding: 6px var(--gutter) 0 !important; }
+  .tp-play.play-screen .steps { margin-bottom: 4px; }
+  .tp-play.play-screen .ph h1 { font-size: 32px; }
+  .tp-play.play-screen .ph p { margin-top: 3px; }
+  .tp-play.play-screen .game { margin-top: 6px; }
+  .tp-play.play-screen .game .row { padding: 7px 12px; }
+  .tp-play.play-screen .game .row.hio { padding: 8px 14px; }
+  .tp-play.play-screen .game .th { width: 54px; height: 54px; }
+  .tp-play.play-screen .scroll { padding-bottom: 8px; }
+  .tp-play.play-screen .action { padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom,0px)); }
+}
+@media (max-height: 700px) {
+  .tp-play.play-screen .top { height: 50px; --top-h: 50px; }
+  .tp-play.play-screen .course { margin-top: 4px; padding: 4px 12px; }
+  .tp-play.play-screen .course .flag { width: 36px; height: 36px; }
+  .tp-play.play-screen .ph { padding: 4px var(--gutter) 0 !important; }
+  .tp-play.play-screen .steps { margin-bottom: 3px; }
+  .tp-play.play-screen .ph h1 { font-size: 28px; line-height: 1; }
+  .tp-play.play-screen .ph p { margin-top: 2px; font-size: 13px; }
+  .tp-play.play-screen .game { margin-top: 5px; }
+  .tp-play.play-screen .game .row { padding: 5px 12px; }
+  .tp-play.play-screen .game .row.hio { padding: 6px 12px; }
+  .tp-play.play-screen .game .th { width: 48px; height: 48px; }
+  .tp-play.play-screen .game .m { margin-top: 1px; line-height: 1.25; }
+  .tp-play.play-screen .scroll { padding-bottom: 6px; }
+  .tp-play.play-screen .action { padding: 6px var(--gutter) calc(6px + env(safe-area-inset-bottom,0px)); }
+  /* stop wrapping that inflates rows on narrow phones */
+  .tp-play.play-screen .course > div { font-size: 16px; }
+  .tp-play.play-screen .course div[style*="font:700 17px"] { white-space: nowrap; font-size: 16px !important; margin-top: 0 !important; }
+  .tp-play.play-screen .course .btn { min-height: 44px; height: 44px; }
+  .tp-play.play-screen .game .row.hio .th { width: 56px !important; height: 56px !important; }
+  .tp-play.play-screen .game .row.hio .t.big { white-space: nowrap; font-size: 21px; }
+  .tp-play.play-screen .game .row.hio .m { margin-top: 2px; }
+  .tp-play.play-screen .game .label.lbl { margin-top: 2px; }
+}
+@media (max-width: 400px) and (max-height: 700px) {
+  .tp-play.play-screen .game .row.hio .m { font-size: 12.5px; }
+}
+
+/* v4: the old Mark-layout rule above padded our Play <main> with 14px sides + 80px bottom (cart reserve). Restore the mock spacing. */
+body[data-section="mobile"][data-page="play"] .tp-play main.scroll {
+  padding: 0 0 6px !important;
+}
+/* v4: extend the short-viewport compaction up to 800px tall, stop wrapping on narrow phones */
+@media (max-height: 800px) {
+  .tp-play.play-screen .course div[style*="font:700 17px"] { white-space: nowrap; font-size: 16px !important; margin-top: 0 !important; }
+  .tp-play.play-screen .course .btn { min-height: 44px; height: 44px; }
+  .tp-play.play-screen .game .row.hio .th { width: 64px !important; height: 64px !important; }
+  .tp-play.play-screen .game .row.hio .t.big { white-space: nowrap; }
+  .tp-play.play-screen .game .row.hio .m { margin-top: 2px; }
+  .tp-play.play-screen .game .label.lbl { margin-top: 2px; }
+}
+
+/* ===== v4: Light theme — mobile .on-navy bands never had a background, so white text sat on the off-white page ===== */
+.on-navy { background-color: #0B2416; }
+:root[data-theme="light"] .on-navy { background-color: #0B2416 !important; color: #FFFFFF; }
+
+/* ===== v4: opaque sticky headers in both themes so scrolled content never shows through ===== */
+.head, .site-head, .topbar {
+  background: #0B2416 !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:root[data-theme="light"] .head,
+:root[data-theme="light"] .site-head,
+:root[data-theme="light"] .topbar,
+:root[data-theme="light"] .hero-page .site-head:not(.scrolled),
+:root[data-theme="light"] body.anim > .app > .head:not(.scrolled) {
+  background: #FFFFFF !important;
+}
+.tp-play .top { background: var(--bg); }
+
+/* ===== v4: Light theme — surfaces that were white in Mark's design (--white) turned dark because the light palette
+   remaps --white to ink. Restore them to white cards with ink text. ===== */
+:root[data-theme="light"] :is(.card-ctp, .g-ctp, .why-stat, .form, .field, .toast, .ccode, .band-pill, .hole) {
+  --pine: #0B2416; --pine-2: #12351F; --pine-3: #17402A; --pine-deep: #071A0F;
+  --white: #FFFFFF; --mist: #EEF5EF; --mist-2: #DCEAE0; --sage: #B5CBBC; --muted: #5E7468; --ink-muted: #4E6656;
+  color: #0E2418;
+}
+:root[data-theme="light"] :is(.card-ctp, .g-ctp, .why-stat, .form, .field) {
+  background-color: #FFFFFF !important;
+  border-color: #DCE4DE;
+}
+:root[data-theme="light"] .form :is(input, select, textarea) { background-color: #FFFFFF !important; color: #0E2418 !important; border-color: #C8DACD !important; }
+:root[data-theme="light"] .form :is(input, select)::placeholder { color: #6B8074 !important; }
+
+/* ===== v4b: Light theme small fixes found in full-page audit ===== */
+:root[data-theme="light"] :is(.cc, .stat, .day) {
+  --pine: #0B2416; --pine-2: #12351F; --pine-3: #17402A;
+  --white: #FFFFFF; --sage: #B5CBBC; --muted: #8FA89A; --turf: #FFD84D;
+  color: #FFFFFF;
+}
+:root[data-theme="light"] .cc .btn-line { color: #FFFFFF; border-color: rgba(255,255,255,.35); }
+:root[data-theme="light"] .cc .ccode { --white: #FFFFFF; }
+:root[data-theme="light"] li.p3 .pos { background: #FFD84D; color: #0B2416; }
+:root[data-theme="light"] .pin small { color: #8A6D00 !important; }
+:root[data-theme="light"] .score .chips b { color: #8A6D00 !important; }
+:root[data-theme="light"] .tips span[style], :root[data-theme="light"] .tips :is(span,li,b) { color: #6B5400; }
+:root[data-theme="light"] .portal-crumb, :root[data-theme="light"] .topbar .crumb, :root[data-theme="light"] .topbar .top-course { color: #4E6656 !important; }
+:root[data-theme="light"] .result { color: #0E2418 !important; }
+:root[data-theme="light"] .result :is(output, .big-num, p) { color: #0E2418 !important; }
+:root[data-theme="light"] .result small { color: #0B6B2F !important; }
+:root[data-theme="light"] .side { --white: #FFFFFF; --sage: #B5CBBC; color: #FFFFFF; }
+:root[data-theme="light"] .side :is(a, strong, span) { }
+
+/* ===== v5: portal top bar current-page title was white on the white Light top bar ===== */
+:root[data-theme="light"] .topbar .crumb strong { color: #0E2418 !important; }
+
+/* ===== v6: Light theme — the camera (live face check) overlay is dark like Dark mode; keep its text/controls light ===== */
+:root[data-theme="light"] .live {
+  --white: #FFFFFF; --pine: #0B2416; --sage: #B5CBBC; --turf: #FFE14D;
+  color: #FFFFFF;
+}
+:root[data-theme="light"] .live .live-text { color: #FFFFFF; }
+:root[data-theme="light"] .live .live-text span { color: #FFE14D; }
+:root[data-theme="light"] .live .live-top b { color: #FFFFFF; }
+:root[data-theme="light"] .live .round { background: rgba(255, 255, 255, 0.16) !important; color: #FFFFFF !important; border-color: transparent !important; }
+:root[data-theme="light"] .live .poses span { color: #B5CBBC; }
+:root[data-theme="light"] .live .poses span.cur { background: #FFFFFF; color: #0B2416; }
+:root[data-theme="light"] .live .poses span.done { color: #FFFFFF; }
+:root[data-theme="light"] .live .hold,
+:root[data-theme="light"] .live .cam-note { color: #B5CBBC; }
+
+/* ================= v7 ================= */
+
+/* v7-1 Home Day mode: sections outside the dark hero feel unmistakably light */
+:root[data-theme="light"] .showcase.on-navy {
+  background-color: #F4F7F5 !important;
+  --pine: #FFFFFF; --pine-2: #F4F7F5; --pine-3: #E7EFEA; --pine-deep: #E6EFE9;
+  --white: #0E2418; --mist: #1E3A2A; --mist-2: #2C4A39; --sage: #3B5145; --muted: #4C6356; --ink-muted: #3B5145;
+  --turf: #0B6B2F; --flag: #0B6B2F; --line: #D3E0D7;
+  color: #0E2418 !important;
+}
+:root[data-theme="light"] .showcase .h2, :root[data-theme="light"] .showcase .h2 span:not(.accent-word) { color: #0E2418 !important; }
+:root[data-theme="light"] .showcase .h2 .accent-word { color: #0B6B2F !important; }
+:root[data-theme="light"] .showcase .lead { color: #355042 !important; }
+:root[data-theme="light"] .showcase .rec-chip { background: #0B6B2F !important; color: #FFFFFF !important; }
+:root[data-theme="light"] .showcase .story { background: #0B2416 !important; box-shadow: 0 0 0 1px #D3E0D7, 0 24px 48px rgba(14,36,24,.18) !important; }
+:root[data-theme="light"] .showcase .set-dot { background: #C2D4C8 !important; }
+:root[data-theme="light"] .showcase .set-dot[aria-pressed="true"] { background: #0B6B2F !important; }
+/* light footer in Day mode */
+:root[data-theme="light"] .foot, :root[data-theme="light"] .site-foot {
+  background: #E7EFEA !important; color: #355042 !important; border-top: 1px solid #D3E0D7 !important;
+  --white: #0E2418; --sage: #355042; --line: #D3E0D7; --turf: #0B6B2F;
+}
+:root[data-theme="light"] .foot h4, :root[data-theme="light"] .site-foot h4 { color: #0B6B2F !important; }
+:root[data-theme="light"] .foot a, :root[data-theme="light"] .site-foot a { color: #1E3A2A !important; }
+:root[data-theme="light"] .foot a:hover, :root[data-theme="light"] .site-foot a:hover { color: #0B6B2F !important; }
+:root[data-theme="light"] .foot .foot-base, :root[data-theme="light"] .site-foot .foot-bottom,
+:root[data-theme="light"] .site-foot .foot-base, :root[data-theme="light"] .foot-bottom { color: #4C6356 !important; border-top-color: #D3E0D7 !important; }
+:root[data-theme="light"] .foot .ts-foot-toggle-wrap, :root[data-theme="light"] .site-foot .ts-foot-toggle-wrap { border-top-color: #D3E0D7 !important; }
+:root[data-theme="light"] .foot .ts-theme-toggle, :root[data-theme="light"] .site-foot .ts-theme-toggle {
+  --ts-toggle-bg: #FFFFFF; --ts-toggle-border: #C2D4C8;
+  --ts-toggle-active-bg: #0B6B2F; --ts-toggle-active-ink: #FFFFFF; --ts-toggle-ink: #355042;
+}
+
+/* v7-2 Home showcase video: keep the whole video + controls clear of the sticky Play dock */
+@media (max-width: 900px) {
+  body[data-page="home"] .showcase { padding-bottom: calc(104px + env(safe-area-inset-bottom)) !important; }
+  body[data-page="home"] .story {
+    aspect-ratio: auto !important;
+    height: min(calc((min(100vw, var(--app, 480px)) - 24px) * 16 / 9), calc(100svh - var(--head-h, 60px) - 118px - env(safe-area-inset-bottom))) !important;
+    width: auto !important;
+    max-width: calc(100% + 16px);
+    margin-left: auto !important; margin-right: auto !important;
+  }
+  body[data-page="home"] .story { aspect-ratio: 9 / 16 !important; }
+}
+
+/* v7-6 Find a Course Day mode: Directions button on the dark course card was dark ink on dark green */
+:root[data-theme="light"] .cc .btn-line, :root[data-theme="light"] .cc a.btn-line {
+  color: #FFFFFF !important; border-color: rgba(255,255,255,.55) !important; background: rgba(255,255,255,.08) !important;
+}
+:root[data-theme="light"] .cc .btn-line svg { color: #FFFFFF !important; stroke: currentColor; }
+
+/* v7-5 For Courses: horizontal section rail, same look as How to play */
+.jump.ts-fc-jump { position: sticky; top: var(--head-h, 60px); z-index: 15; background: var(--pine); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+body[data-section="mobile"] .jump.ts-fc-jump { height: 50px; }
+.ts-fc-jump .jump-in { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 var(--pad, 16px); overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent); mask-image: linear-gradient(90deg, #000 84%, transparent); }
+body[data-section="web"] .jump.ts-fc-jump { z-index: 30; background: rgba(11,36,22,.97); }
+body[data-section="web"] .ts-fc-jump .jump-in { width: var(--wrap, min(1200px, 92vw)); margin-inline: auto; height: 60px; gap: 8px; padding: 0; -webkit-mask-image: none; mask-image: none; }
+.ts-fc-jump .jump-in::-webkit-scrollbar { display: none; }
+.ts-fc-jump.jump.end .jump-in { -webkit-mask-image: none; mask-image: none; }
+.ts-fc-jump a { flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 800; font-size: .8125rem; color: var(--sage); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+body[data-section="web"] .ts-fc-jump a { height: 38px; padding: 0 16px; font-size: .875rem; }
+.ts-fc-jump a[aria-current] { background: var(--white); border-color: var(--white); color: var(--pine); }
+body[data-page="for-courses"] :is(#why, #how, #earn, #math, #offer, #faq, #demo) { scroll-margin-top: calc(var(--head-h, 60px) + 62px) !important; }
+:root[data-theme="light"] .jump.ts-fc-jump { background: rgba(255,255,255,.97) !important; box-shadow: 0 1px 0 #D3E0D7 !important; }
+:root[data-theme="light"] .ts-fc-jump a { color: #1E3A2A !important; border-color: #C2D4C8 !important; background: #FFFFFF; }
+:root[data-theme="light"] .ts-fc-jump a[aria-current] { background: #0B2416 !important; border-color: #0B2416 !important; color: #FFFFFF !important; }
+
+/* v7-7 demo code helper note */
+.ts-demo-note { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; font-size: .8125rem; line-height: 1.4; background: rgba(255,225,77,.10); border: 1px solid rgba(255,225,77,.35); color: inherit; }
+.ts-demo-note b { color: var(--flag, #FFE14D); }
+:root[data-theme="light"] .ts-demo-note { background: #FFF8D6; border-color: #E8D27A; color: #0E2418; }
+:root[data-theme="light"] .ts-demo-note b { color: #6B5400; }
+
+/* v7-8 For Courses hero: paint the photo stage dark green so nothing lighter shows before the photo decodes */
+body[data-page="for-courses"] .hero { background-color: #0B2416 !important; }
+body[data-page="for-courses"] .stage, body[data-page="for-courses"] .hero-media { background-color: #0B2416; }
+body[data-page="for-courses"] .stage img { background-color: #0B2416; }
+
+/* v7 unified drawer: constant Home menu on every page */
+#drawer .ts-drawer-logo { margin-right: auto; }
+
+/* v7-4 Play: $20 minimum cart total (as in Mark's GREEN theme) */
+.tp-play .totalbar { flex-wrap: wrap; }
+.tp-play .tp-min-warn { flex: 0 0 100%; order: -1; margin: 0 0 8px; padding: 7px 10px; border-radius: 10px; font: 600 12.5px/1.35 var(--body, system-ui); background: rgba(255,225,77,.12); border: 1px solid rgba(255,225,77,.4); color: #FFE14D; }
+.tp-play .tp-min-warn[hidden] { display: none !important; }
+:root[data-theme="light"] .tp-play .tp-min-warn { background: #FFF8D6; border-color: #E0C860; color: #5A4700; }
+/* v7 unified drawer: CTA button fits inside the panel on every page (Play-shell pages set .btn{width:100%}) */
+#drawer .drawer-panel > .btn, #drawer .panel > .btn { width: auto !important; align-self: stretch; box-sizing: border-box; }
+
+/* v7-8 For Courses hero load: the hero photo is a progressive JPEG whose first scan paints the lower part as a flat grey block.
+   Keep the photo invisible (dark-green stage shows through) until it is fully decoded, then fade it in. */
+html.ts-hero-wait body[data-page="for-courses"] .stage img { opacity: 0 !important; }
+body[data-page="for-courses"] .stage img { transition: opacity .35s ease; }
+
+/* v8: Home mobile — Play dock slides away while it would overlap the showcase video */
+body.ts-dock-clear .dock.show { transform: translate(-50%, 110%) !important; pointer-events: none; }
+
+/* ================= v10 ================= */
+
+/* v10-1 Inner page titles: match My Swings / My Wins exactly (.tp-play .ph h1 = italic 900 32px/1.02 Archivo, stretch 100%, spacing 0) */
+body:is([data-page="leaderboard"],[data-page="find-course"],[data-page="how-to-play"],[data-page="coaching"],[data-page="support"],[data-page="checkout"],[data-page="shot-result"],[data-page="login"],[data-page="login-code"],[data-page="register"]) h1 {
+  font-family: var(--display, "Archivo") !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  font-stretch: 100% !important;
+  font-size: 32px !important;
+  line-height: 1.02 !important;
+  letter-spacing: 0 !important;
+  word-spacing: .15em;
+}
+
+/* v10-2 For Courses: no empty/translucent readout box before the cards animate in.
+   The container's drop shadow drew a dark rectangle while .ro-grid/.ro-pay were still opacity 0. */
+body[data-page="for-courses"] .readout { box-shadow: none !important; background: none !important; border: 0 !important; }
+body[data-page="for-courses"] .ro-grid { box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+body[data-page="for-courses"] .ro-pay { box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+
+/* v10-3 Find a Course, Light (Day): crisp light course cards */
+:root[data-theme="light"] body[data-page="find-course"] .cc {
+  --pine: #0B2416; --pine-2: #FFFFFF; --white: #0E2418; --sage: #3F574A; --turf: #0B6B2F; --line: #D6E2DA;
+  background: #FFFFFF !important;
+  border: 1px solid #D3E0D7 !important;
+  color: #0E2418 !important;
+  box-shadow: 0 1px 2px rgba(14,36,24,.05), 0 8px 22px rgba(14,36,24,.07) !important;
+}
+:root[data-theme="light"] body[data-page="find-course"] .cc.sel {
+  border-color: #0B6B2F !important;
+  box-shadow: 0 0 0 3px rgba(11,107,47,.16), 0 8px 22px rgba(14,36,24,.08) !important;
+}
+:root[data-theme="light"] body[data-page="find-course"] .cc .cc-name { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .cc-meta { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .cc-meta b { color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .cc-ic { background: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .cc-ic svg { color: #FFFFFF; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .live { background: #E3F3E8 !important; color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .live i { background: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .hole { background: #FFF6D1 !important; color: #5C4700 !important; border: 1px solid #EBD58A; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .btn-red { background: #FFE14D !important; color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .btn-line,
+:root[data-theme="light"] body[data-page="find-course"] .cc a.btn-line {
+  color: #0B2416 !important; border-color: #B9CCBF !important; background: #FFFFFF !important;
+}
+:root[data-theme="light"] body[data-page="find-course"] .cc .btn-line svg { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="find-course"] .cc .ccode { --white: #0E2418; }
+
+/* v10-4 Find a Course, Light (Day): clean light map */
+:root[data-theme="light"] body[data-page="find-course"] .map {
+  background: #EEF3EC !important;
+  border: 1px solid #C9D9CE !important;
+  box-shadow: 0 1px 2px rgba(14,36,24,.05), 0 8px 22px rgba(14,36,24,.07);
+}
+:root[data-theme="light"] body[data-page="find-course"] .map img { content: url("/media/course-map-light.jpg"); }
+:root[data-theme="light"] body[data-page="find-course"] .map::after { box-shadow: inset 0 0 0 1px rgba(14,36,24,.04) !important; }
+:root[data-theme="light"] body[data-page="find-course"] .legend {
+  background: rgba(255,255,255,.94) !important; color: #0B2416 !important;
+  border: 1px solid #D3E0D7; box-shadow: 0 2px 8px rgba(14,36,24,.12);
+}
+:root[data-theme="light"] body[data-page="find-course"] .legend i { background: #0B6B2F !important; box-shadow: 0 0 0 3px rgba(11,107,47,.18) !important; }
+:root[data-theme="light"] body[data-page="find-course"] .attrib {
+  color: #1E3A2A !important; background: rgba(255,255,255,.85); padding: 1px 5px; border-radius: 4px;
+}
+:root[data-theme="light"] body[data-page="find-course"] .pin svg { filter: drop-shadow(0 3px 4px rgba(14,36,24,.35)) drop-shadow(0 0 1px rgba(11,36,22,.6)); }
+:root[data-theme="light"] body[data-page="find-course"] .pin::after { border-color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="find-course"] .pin-label { box-shadow: 0 4px 12px rgba(14,36,24,.22) !important; border-radius: 4px; overflow: hidden; }
+:root[data-theme="light"] body[data-page="find-course"] .pin-label span:first-child { background: #0B6B2F !important; color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="find-course"] .pin-label span:last-child { background: #FFFFFF !important; color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="find-course"] .you-dot { border-color: #FFFFFF !important; }
+
+/* v10-5 For Courses, Light: stat numbers were green-on-green / dark-on-dark; earn cards titles dark on green */
+:root[data-theme="light"] body[data-page="for-courses"] .stat-hero b { color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .stat:not(.stat-hero) b { color: #FFE14D !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 li:first-child,
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 li:first-child b { color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .dock { color: #FFFFFF !important; }
+
+/* ================= v11 ================= */
+
+/* v11-1 iOS Safari safe areas follow the active theme */
+html { background-color: #071A0F; color-scheme: dark; }
+html[data-theme="light"] { background-color: #F4F7F5 !important; color-scheme: light; }
+html[data-theme="dark"] { background-color: #071A0F !important; color-scheme: dark; }
+
+/* v11-2 Hamburger drawer: identical Guest card + CTA on every /m/ and /web/ page (page CSS no longer leaks in) */
+#drawer .guest, #drawer .who {
+  display: flex !important; flex-direction: row !important; align-items: center !important; gap: 12px !important;
+  margin: 16px 16px 0 !important; padding: 12px 14px !important; border-radius: 16px !important;
+  min-height: 64px; box-sizing: border-box;
+}
+#drawer .guest-badge, #drawer .who .av {
+  flex: 0 0 42px !important; width: 42px !important; height: 42px !important;
+  display: grid !important; place-items: center !important; border-radius: 12px !important;
+  font: 800 16px/1 var(--body, system-ui) !important; padding: 0 !important; margin: 0 !important;
+}
+#drawer .guest > div, #drawer .who > div {
+  display: flex !important; flex-direction: column !important; justify-content: center !important;
+  gap: 2px !important; min-width: 0 !important; flex: 1 1 auto;
+}
+#drawer .guest strong, #drawer .who b, #drawer .who strong {
+  display: block !important; font: 700 16px/1.25 var(--body, system-ui) !important; margin: 0 !important;
+}
+#drawer .guest > div > span, #drawer .who small {
+  display: block !important; font: 500 13px/1.3 var(--body, system-ui) !important; margin: 0 !important;
+}
+#drawer .panel > a.btn, #drawer .drawer-panel > a.btn, #drawer .panel > .btn, #drawer .drawer-panel > .btn {
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  width: auto !important; align-self: stretch !important;
+  height: 48px !important; min-height: 48px !important;
+  margin: 16px 16px 0 !important; padding: 0 18px !important;
+  border-radius: 12px !important; box-sizing: border-box !important;
+  font: 800 16px/1 var(--body, system-ui) !important; text-align: center !important;
+  background: #FFE14D !important; color: #141A08 !important; border: 0 !important;
+  box-shadow: inset 0 -3px 0 rgba(11,36,22,.16) !important;
+  white-space: nowrap;
+}
+#drawer .ts-drawer-foot { margin-top: auto !important; }
+
+/* v11-3 Leaderboard, Light: airy daytime palette instead of heavy dark-green blocks */
+:root[data-theme="light"] body[data-page="leaderboard"] .games {
+  background: #EDF3EF !important; border: 1px solid #D3E0D7 !important;
+}
+:root[data-theme="light"] body[data-page="leaderboard"] .games button {
+  background: transparent !important; color: #0E2418 !important; border: 1.5px solid transparent;
+}
+:root[data-theme="light"] body[data-page="leaderboard"] .games button b { color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .games button small { color: #4E685A !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .games button[aria-selected="true"] {
+  background: #FFFFFF !important; color: #0B6B2F !important;
+  border-color: #0B6B2F !important;
+  box-shadow: 0 1px 2px rgba(14,36,24,.06), 0 4px 12px rgba(14,36,24,.08) !important;
+}
+:root[data-theme="light"] body[data-page="leaderboard"] .games button[aria-selected="true"] b { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .games button[aria-selected="true"] small { color: #2F6B45 !important; font-weight: 700; }
+
+:root[data-theme="light"] body[data-page="leaderboard"] .day {
+  --pine: #0E2418; --pine-2: #FFFFFF; --white: #FFFFFF; --sage: #4E685A; --muted: #4E685A; --turf: #0B6B2F;
+  background: #FFFFFF !important; border: 1.5px solid #D3E0D7 !important; color: #0E2418 !important;
+  box-shadow: 0 1px 2px rgba(14,36,24,.04);
+}
+:root[data-theme="light"] body[data-page="leaderboard"] .day small { color: #4E685A !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .day .mo { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .day .num { color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .day.latest small:first-child { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .day .dot { background: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .day[aria-pressed="true"] {
+  background: #0B6B2F !important; border-color: #0B6B2F !important; color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(11,107,47,.25);
+}
+:root[data-theme="light"] body[data-page="leaderboard"] .day[aria-pressed="true"] small,
+:root[data-theme="light"] body[data-page="leaderboard"] .day[aria-pressed="true"] .mo,
+:root[data-theme="light"] body[data-page="leaderboard"] .day[aria-pressed="true"] .num,
+:root[data-theme="light"] body[data-page="leaderboard"] .day[aria-pressed="true"].latest small:first-child { color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .day[aria-pressed="true"] .dot { background: #FFE14D !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .bymonth { border-color: #B9CCBF !important; background: #FFFFFF; color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .bymonth svg { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .played i { background: #0B6B2F !important; }
+
+/* rank #2 badge was a dark block (var(--white) is ink in Light) */
+:root[data-theme="light"] body[data-page="leaderboard"] :is(li, tr).p2 .pos {
+  background: #E3F0E7 !important; color: #0B6B2F !important; box-shadow: inset 0 0 0 1.5px #BFD8C8;
+}
+:root[data-theme="light"] body[data-page="leaderboard"] :is(li, tr).p1 .pos { background: #0B6B2F !important; color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .lead .av { background: #E3F0E7 !important; color: #0B6B2F !important; border-color: #BFD8C8 !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .chyron span:last-child,
+:root[data-theme="light"] body[data-page="leaderboard"] .ru .chy > span:last-child { background: #FFFFFF !important; color: #0E2418 !important; }
+
+/* v11-4 How to play, Light: readable Hole-in-One card + light section rail on desktop */
+:root[data-theme="light"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) h3,
+:root[data-theme="light"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) h3.display { color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) .accent-word { color: #FFE14D !important; }
+:root[data-theme="light"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) .g-tag,
+:root[data-theme="light"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) .card-tag { color: #FFE14D !important; }
+:root[data-theme="light"] body[data-page="how-to-play"] .jump {
+  background: rgba(255,255,255,.97) !important; box-shadow: 0 1px 0 #D3E0D7 !important;
+}
+:root[data-theme="light"] body[data-page="how-to-play"] .jump a {
+  color: #1E3A2A !important; border-color: #C2D4C8 !important; background: #FFFFFF !important;
+}
+:root[data-theme="light"] body[data-page="how-to-play"] .jump a[aria-current] {
+  background: #0B6B2F !important; border-color: #0B6B2F !important; color: #FFFFFF !important;
+}
+:root[data-theme="light"] body[data-page="how-to-play"] .jump a:hover { border-color: #0B6B2F !important; }
+
+/* v11-5 How to play, Dark: the light sections become proper dark surfaces */
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.on-light, .on-mist) {
+  background: #071A0F !important; color: #FFFFFF !important;
+}
+html[data-theme="dark"] body[data-page="how-to-play"] .on-mist { background: #0B2416 !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.on-light, .on-mist) :is(h1, h2, h3, .display) { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.on-light, .on-mist) :is(.accent-word, .red-word) { color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.on-light, .on-mist) .eyebrow { color: #FFE14D !important; border-left-color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.on-light, .on-mist) :is(.lead, p) { color: #C5D8CB; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.on-light, .on-mist) h3 { color: #FFE14D !important; }
+/* steps */
+html[data-theme="dark"] body[data-page="how-to-play"] .st .st-word,
+html[data-theme="dark"] body[data-page="how-to-play"] .step .step-word { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] .st::before { background: #071A0F; border-color: #7FA58C; }
+html[data-theme="dark"] body[data-page="how-to-play"] .st:first-child::before { background: #2FA85A; border-color: #2FA85A; }
+html[data-theme="dark"] body[data-page="how-to-play"] .step { border-top-color: #2A5238; }
+html[data-theme="dark"] body[data-page="how-to-play"] .step + .step { border-left-color: #1E4A30; }
+html[data-theme="dark"] body[data-page="how-to-play"] .step::before { background: #FFE14D; }
+/* game cards */
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) { background: #12351F !important; border: 1px solid #245236; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) h3 { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) .accent-word { color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) :is(.g-tag, .card-tag) { color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-hio, .card-hio) p { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-ctp, .card-ctp) { background: #0F2E1C !important; border: 1px solid #245236 !important; color: #FFFFFF !important; box-shadow: none !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-ctp, .card-ctp) h3 { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-ctp, .card-ctp) :is(.g-tag, .card-tag) { color: #7FD69A !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-ctp, .card-ctp) p { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-lp, .card-lp) { background: transparent !important; border-color: #3A6449 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-lp, .card-lp) h3 { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-lp, .card-lp) :is(.g-tag, .card-tag) { color: #7FD69A !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] :is(.g-lp, .card-lp) p { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] .chip { background: #1B4529 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] .chip-soon { background: #FFE14D !important; color: #141A08 !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] .rail-dots span { background: #2A5238; }
+html[data-theme="dark"] body[data-page="how-to-play"] .rail-dots span.on { background: #FFE14D; }
+/* payout ticks */
+html[data-theme="dark"] body[data-page="how-to-play"] .ticks li { color: #E6F0E9 !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] .msg { background: #000; box-shadow: 0 0 0 1px #245236, 0 20px 44px rgba(0,0,0,.5); }
+html[data-theme="dark"] body[data-page="how-to-play"] .confirm span:last-child { background: #FFFFFF; color: #0B2416; }
+/* section rail in dark stays dark with clear pills */
+html[data-theme="dark"] body[data-page="how-to-play"] .jump { background: rgba(7,26,15,.97) !important; box-shadow: 0 1px 0 #1E4A30 !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] .jump a { color: #C5D8CB !important; border-color: #2A5238 !important; }
+html[data-theme="dark"] body[data-page="how-to-play"] .jump a[aria-current] { background: #FFFFFF !important; border-color: #FFFFFF !important; color: #0B2416 !important; }
+/* runner-up "2ND" label was white-on-white in Light */
+:root[data-theme="light"] body[data-page="leaderboard"] .ru.p2 .chy > span:first-child { background: #FFFFFF !important; color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="leaderboard"] .ru.p3 .chy > span:first-child { color: #0E2418 !important; }
+
+/* ===== v11 How to Play polish ===== */
+/* condensed Archivo (72% stretch) squeezes word spaces: "POWER UP YOUR SWING" read as one word */
+body[data-page="how-to-play"] h3,
+body[data-page="how-to-play"] .st h3,
+body[data-page="how-to-play"] .step h3 { word-spacing: 0.22em !important; }
+/* mobile stepper dots: inactive steps were solid dark dots; make them hollow rings so the active step reads clearly */
+:root[data-theme="light"] body[data-page="how-to-play"] .st:not(:first-child)::before { background: #FFFFFF !important; border: 2.5px solid #9FB8A8 !important; }
+:root[data-theme="dark"] body[data-page="how-to-play"] .st:not(:first-child)::before { background: #071A0F !important; border: 2.5px solid #4F7A60 !important; }
+
+/* ================= v13 ================= */
+
+/* v13-1 For Courses, Light: clean light surfaces in every section, crisp dark-green ink, emerald accents */
+:root[data-theme="light"] body[data-page="for-courses"] { background: #F4F7F5 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .app { background: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.on-light, .numbers.on-light, #earn) { background: #FFFFFF !important; color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.on-mist, #why) { background: #F1F6F2 !important; color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.on-navy, #how) { background: #F1F6F2 !important; color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.next, .demo, #demo) { background: #F4F7F5 !important; color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(#how, #demo) :is(h1, h2, h3, .display) { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(#how, #demo) :is(.red-word, .accent-word) { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(#how, #demo) .eyebrow { color: #0B6B2F !important; border-left-color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(#how, #demo) :is(.lead, .demo .lead) { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] #demo .lead { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.on-light, .on-mist) :is(h1, h2, .display) { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.on-light, .on-mist) .red-word { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.lead, .fine) { color: #3F574A !important; }
+/* number stat cards: keep as brand accent cards, readable */
+:root[data-theme="light"] body[data-page="for-courses"] .stat:not(.stat-hero) { background: #0B2416 !important; border: 1px solid #1F4B32; }
+:root[data-theme="light"] body[data-page="for-courses"] .stat:not(.stat-hero) p { color: #D4E4DA !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .stat-hero { background: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .stat-hero p { color: #FFFFFF !important; }
+/* why cards */
+:root[data-theme="light"] body[data-page="for-courses"] .why-stat { background: #FFFFFF !important; border: 1px solid #D3E0D7 !important; color: #0E2418 !important; box-shadow: 0 1px 2px rgba(14,36,24,.04), 0 10px 24px rgba(14,36,24,.06) !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .why-stat b { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .why-stat p { color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .why-stat cite { color: #4A6355 !important; }
+/* how it works steps */
+:root[data-theme="light"] body[data-page="for-courses"] .steps li { background: #FFFFFF !important; border: 1px solid #D3E0D7 !important; box-shadow: 0 1px 2px rgba(14,36,24,.04), 0 8px 20px rgba(14,36,24,.05); }
+:root[data-theme="light"] body[data-page="for-courses"] .steps h3 { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .steps h3 i { background: #0B6B2F !important; color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .steps p { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .tv { box-shadow: 0 0 0 1px #D3E0D7, 0 18px 40px rgba(14,36,24,.14) !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .tv-cap { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .tv-cap b { color: #0B2416 !important; }
+/* earn cards + badges */
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 li { background: #F1F6F2 !important; border: 1px solid #D3E0D7 !important; color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 li b { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 li span { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 b i { background: #FFFFFF !important; color: #0B6B2F !important; box-shadow: inset 0 0 0 1.5px #B9CCBF; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 li:first-child { background: #0B6B2F !important; border-color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 li:first-child b { color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 li:first-child span { color: #FFFFFF !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn4 li:first-child b i { background: #FFFFFF !important; color: #0B6B2F !important; box-shadow: none; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn { border-top-color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn div + div { border-left-color: #D3E0D7 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn b { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn span { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn b i { background: #E3F0E7 !important; color: #0B6B2F !important; box-shadow: inset 0 0 0 1.5px #B9CCBF; }
+:root[data-theme="light"] body[data-page="for-courses"] .earn div:first-child b i { background: #0B6B2F !important; color: #FFFFFF !important; box-shadow: none; }
+/* "Free marketing, too." callout */
+:root[data-theme="light"] body[data-page="for-courses"] .share-note { background: #F1F6F2 !important; border: 1.5px dashed #B9CCBF !important; color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .share-note b { color: #0B2416 !important; }
+/* calculator: light card */
+:root[data-theme="light"] body[data-page="for-courses"] :is(.calc-box, .calc) {
+  --pine: #0B2416; --pine-2: #F1F6F2; --white: #0E2418; --mist: #F1F6F2; --mist-2: #D3E0D7; --sage: #3F574A; --ink-muted: #3F574A; --line: #C9D9CE; --turf: #0B6B2F;
+  background: #FFFFFF !important; color: #0E2418 !important; border: 1px solid #D3E0D7 !important;
+  box-shadow: 0 1px 2px rgba(14,36,24,.05), 0 16px 36px rgba(14,36,24,.08) !important;
+}
+:root[data-theme="light"] body[data-page="for-courses"] .calc-box h3,
+:root[data-theme="light"] body[data-page="for-courses"] .inputs h3 { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc .inputs { background: #FFFFFF !important; color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.calc-box, .inputs) .slider label { color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.calc-box, .inputs) .slider output { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.calc-box, .calc) :is(.assume, .eq) { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.calc-box, .calc) .eq b { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc-box .result { background: #EAF4ED !important; color: #0B2416 !important; border: 1px solid #CFE3D5 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc-box .result small { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc-box .result p { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc-box .result output { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc .result { background: #EAF4ED !important; color: #0B2416 !important; border-left: 1px solid #CFE3D5; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc .result small { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc .result :is(.big-num, .eq b) { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc .result :is(.per, .eq) { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .calc .result .eq { border-top-color: #CFE3D5 !important; }
+/* sliders: no white box behind the track */
+:root[data-theme="light"] body[data-page="for-courses"] input[type="range"] { background: transparent !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
+:root[data-theme="light"] body[data-page="for-courses"] input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #0B6B2F var(--p,50%), #D3E0D7 var(--p,50%)) !important; }
+:root[data-theme="light"] body[data-page="for-courses"] input[type="range"]::-moz-range-track { background: linear-gradient(90deg, #0B6B2F var(--p,50%), #D3E0D7 var(--p,50%)) !important; }
+:root[data-theme="light"] body[data-page="for-courses"] input[type="range"]::-webkit-slider-thumb { background: #FFFFFF !important; border: 4px solid #0B6B2F !important; box-shadow: 0 2px 6px rgba(14,36,24,.25) !important; }
+:root[data-theme="light"] body[data-page="for-courses"] input[type="range"]::-moz-range-thumb { background: #FFFFFF !important; border: 4px solid #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .presets button { background: #FFFFFF !important; border-color: #C2D4C8 !important; color: #1E3A2A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .presets button[aria-pressed="true"] { background: #0B6B2F !important; border-color: #0B6B2F !important; color: #FFFFFF !important; }
+/* demo / offer / faq */
+:root[data-theme="light"] body[data-page="for-courses"] .included { background: #FFFFFF !important; border: 1px solid #D3E0D7 !important; color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .included :is(p, li) { color: #0E2418 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .included svg { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .form { background: #FFFFFF !important; color: #0E2418 !important; border: 1px solid #D3E0D7 !important; box-shadow: 0 1px 2px rgba(14,36,24,.05), 0 16px 36px rgba(14,36,24,.08) !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .form :is(h3, label) { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .form > p, :root[data-theme="light"] body[data-page="for-courses"] .form-note { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .pdf { background: #FFFFFF !important; border-color: #B9CCBF !important; color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .pdf b { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .pdf span { color: #3F574A !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .pdf svg { color: #0B6B2F !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.qa3, .qa) div { border-top-color: #D3E0D7 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.qa3, .qa) b { color: #0B2416 !important; }
+:root[data-theme="light"] body[data-page="for-courses"] :is(.qa3, .qa) span { color: #3F574A !important; }
+/* sticky pill rail: opaque white, no bleed-through */
+:root[data-theme="light"] body[data-page="for-courses"] .jump.ts-fc-jump { background: #FFFFFF !important; box-shadow: 0 1px 0 #D3E0D7 !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* dock */
+:root[data-theme="light"] body[data-page="for-courses"] .dock { background: #FFFFFF !important; border-top: 1px solid #D3E0D7 !important; color: #0E2418 !important; box-shadow: 0 -6px 20px rgba(14,36,24,.06); }
+:root[data-theme="light"] body[data-page="for-courses"] .dock .btn-red { background: #FFE14D !important; color: #0B2416 !important; }
+
+/* v13-2 For Courses, Dark: every section unmistakably dark */
+html[data-theme="dark"] body[data-page="for-courses"] { background: #071A0F !important; color: #FFFFFF; }
+html[data-theme="dark"] body[data-page="for-courses"] .app { background: #0B2416 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.on-light, .numbers) { background: #071A0F !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.on-mist, #why) { background: #0B2416 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.on-navy, #how) { background: #071A0F !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.next, .demo, #demo) { background: #0B2416 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.on-light, .on-mist, .numbers, #how, #demo) :is(h1, h2, .display) { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.on-light, .on-mist, .numbers, #how, #demo) :is(.red-word, .accent-word) { color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.on-light, .on-mist, .numbers, #how, #demo) .eyebrow { color: #FFE14D !important; border-left-color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.on-light, .on-mist, .numbers, #how, #demo) :is(.lead, .fine) { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] #demo .lead { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .stat:not(.stat-hero) { background: #102C1C !important; border: 1px solid #1F4B32 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .stat:not(.stat-hero) b { color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .stat:not(.stat-hero) p { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .stat-hero { background: #0B6B2F !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .stat-hero b, html[data-theme="dark"] body[data-page="for-courses"] .stat-hero p { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .why-stat { background: #12351F !important; border: 1px solid #1F4B32 !important; color: #FFFFFF !important; box-shadow: none !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .why-stat b { color: #45D07B !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .why-stat p { color: #E6F0E9 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .why-stat cite { color: #A9C2B2 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .steps li { background: #102C1C !important; border: 1px solid #1F4B32 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .steps h3 { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .steps h3 i { background: #1E7A3C !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .steps p { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .tv { box-shadow: 0 0 0 1px #1F4B32, 0 24px 50px rgba(0,0,0,.5) !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .tv-cap { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .tv-cap b { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn4 li { background: #102C1C !important; border: 1px solid #1F4B32 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn4 li b { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn4 li span { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn4 b i { background: #1B4529 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn4 li:first-child { background: #0E5A2A !important; border-color: #2E8B4E !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn4 li:first-child span { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn4 li:first-child b i { background: #FFFFFF !important; color: #0B6B2F !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn { border-top-color: #2A5238 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn div + div { border-left-color: #1F4B32 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn b { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn span { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn b i { background: #1B4529 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .earn div:first-child b i { background: #FFE14D !important; color: #0B2416 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .share-note { background: #0B2416 !important; border: 1.5px dashed #2A5238 !important; color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .share-note b { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc-box { background: #102C1C !important; border: 1px solid #1F4B32 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc-box h3, html[data-theme="dark"] body[data-page="for-courses"] .inputs h3 { color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc-box .result { background: #071A0F !important; border: 1px solid #1F4B32 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc-box .result small { color: #45D07B !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc-box .result p { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc-box .result output { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc { border: 1px solid #1F4B32 !important; box-shadow: 0 30px 70px rgba(0,0,0,.45) !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc .inputs { background: #102C1C !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc .result { background: #071A0F !important; color: #FFFFFF !important; border-left: 1px solid #1F4B32; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc .result small { color: #45D07B !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc .result :is(.big-num, .eq b) { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc .result :is(.per, .eq) { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc .result .eq { border-top-color: #1F4B32 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.calc-box, .calc) :is(.assume, .eq) { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .calc-box .eq b { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.calc-box, .inputs) .slider label { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.calc-box, .inputs) .slider output { color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="for-courses"] input[type="range"] { background: transparent !important; }
+html[data-theme="dark"] body[data-page="for-courses"] input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #FFE14D var(--p,50%), #2A5238 var(--p,50%)) !important; }
+html[data-theme="dark"] body[data-page="for-courses"] input[type="range"]::-moz-range-track { background: linear-gradient(90deg, #FFE14D var(--p,50%), #2A5238 var(--p,50%)) !important; }
+html[data-theme="dark"] body[data-page="for-courses"] input[type="range"]::-webkit-slider-thumb { background: #FFFFFF !important; border: 4px solid #FFE14D !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .presets button { background: transparent !important; border-color: #2A5238 !important; color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .presets button[aria-pressed="true"] { background: #FFE14D !important; border-color: #FFE14D !important; color: #0B2416 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .included { background: #12351F !important; border: 1px solid #1F4B32 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .included :is(p, li) { color: #E6F0E9 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .included svg { color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .form { background: #12351F !important; color: #FFFFFF !important; border: 1px solid #1F4B32 !important; box-shadow: 0 24px 50px rgba(0,0,0,.4) !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .form :is(h3, label) { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .form > p, html[data-theme="dark"] body[data-page="for-courses"] .form-note { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .field label span { color: #A9C2B2 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .form :is(input, select) { background: #071A0F !important; background-color: #071A0F !important; color: #FFFFFF !important; border: 1.5px solid #2A5238 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .form :is(input, select):focus { border-color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .form select option { background: #071A0F; color: #FFFFFF; }
+html[data-theme="dark"] body[data-page="for-courses"] .pdf { background: #102C1C !important; border-color: #2A5238 !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .pdf b { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .pdf span { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .pdf svg { color: #FFE14D !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.qa3, .qa) div { border-top-color: #1F4B32 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.qa3, .qa) b { color: #FFFFFF !important; }
+html[data-theme="dark"] body[data-page="for-courses"] :is(.qa3, .qa) span { color: #C5D8CB !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .jump.ts-fc-jump { background: #071A0F !important; box-shadow: 0 1px 0 #1F4B32 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .ts-fc-jump a { color: #C5D8CB !important; border-color: #2A5238 !important; background: transparent; }
+html[data-theme="dark"] body[data-page="for-courses"] .ts-fc-jump a[aria-current] { background: #FFE14D !important; border-color: #FFE14D !important; color: #0B2416 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .dock { background: #071A0F !important; border-top: 1px solid #1F4B32 !important; }
+html[data-theme="dark"] body[data-page="for-courses"] .foot { background: #050F09 !important; }
+
+/* v13-3 Homepage (mobile): sticky scroll Play dock removed */
+body[data-page="index"] .dock, body[data-page="home"] .dock { display: none !important; }
+
+
+/* v13-4 For Courses hero, Light: eyebrow + desktop sub were dark green on the dark hero photo */
+:root[data-theme="light"] body[data-page="for-courses"] .hero .eyebrow { color: #FFE14D !important; border-left-color: #FFE14D !important; }
+:root[data-theme="light"] body[data-page="for-courses"] .hero .hero-sub { color: rgba(255,255,255,.9) !important; }

@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { ThemeProvider } from "@/components/theme/ThemeProvider";
-import { themeInitScript } from "@/lib/theme";
-import "./globals.css";
+import { TeeshotThemeInit } from "@/components/teeshot/TeeshotThemeInit";
+import { TeeshotStripeKey } from "@/components/teeshot/TeeshotStripeKey";
+import "./teeshot-shell.css";
 
 export const metadata: Metadata = {
-  title: "TeeShot Pulse",
-  description: "The world's first fully automated on-course gaming experience.",
+  title: {
+    default: "TeeShot.ai",
+    template: "%s",
+  },
+  description: "Play. Win. Improve.",
 };
 
 export const viewport: Viewport = {
@@ -16,15 +19,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning data-teeshot-next="1">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <link rel="preload" href="/fonts/PublicSans-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/Archivo-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <TeeshotThemeInit />
+        <TeeshotStripeKey />
       </head>
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

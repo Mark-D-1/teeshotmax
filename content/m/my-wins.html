@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Wins — TeeShot.ai</title>
+<script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
+<link rel="stylesheet" href="/shared/tp-play.css?v=11">
+<link rel="stylesheet" href="/shared/teeshot-theme.css?v=13">
+<link rel="stylesheet" href="/shared/tp-myswings.css?v=11">
+</head>
+<body class="tp-play-body" data-section="mobile" data-page="my-wins">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol></svg>
+<div class="tp-play swings-screen wins-screen" id="tp-play">
+<header class="top"><a href="/m/" aria-label="TeeShot home"><img class="logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai"><img class="logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai"></a><div class="right"><a class="hplay ts-head-play" href="/m/play.html">Play <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="burger" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></header>
+<main class="scroll">
+ <div class="ph" style="padding-bottom:16px"><h1>My <span class="ac">Wins</span></h1><p>Prizes from your verified swings.</p></div>
+ <div class="px"><div class="card wins won"><span class="ico" style="color:var(--money)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg></span><div style="flex:1"><div class="small muted" style="font-weight:600">Total won</div><div class="num money" style="font-size:30px;line-height:1.1">$250</div><div class="small muted">1 win from 6 swings</div></div><a class="link" href="/m/my-swings.html">My swings</a></div></div>
+ <section class="sec"><div class="sec-h"><h2>Wins</h2><a href="/m/my-swings.html">All swings</a></div>
+  <div class="group"><a class="item sw" href="/m/shot-result.html"><div class="media th"><img src="/media/swing-c-sm.jpg" alt=""><span class="dur">0:10</span></div><div class="grow"><div class="t">Closest to Pin · 1st</div><div class="m">Glen Eagle Golf Club · Hole 7 · Nov 21</div><div class="m">3 ft 8 in from the pin</div><div class="mt1"><span class="status s-ready">Verified · Paid out</span></div></div><span class="num money" style="font-size:20px">$250</span></a></div>
+  <p class="small faint mt3">Winnings are sent to your account once the win is verified.</p>
+ </section>
+ <section class="sec" style="padding-bottom:8px"><div class="group"><a class="item sw" href="/m/support.html"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><div class="grow"><div class="t">Question about a payout?</div><div class="m">Open a support ticket</div></div><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></div></section>
+</main>
+<div class="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="top"><button class="icon-btn" type="button" aria-label="Close menu" data-close><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="who"><span class="av" aria-hidden="true">A</span><span><b>Alex M</b><small>Signed in</small></span></div>
+    <nav aria-label="Menu">
+      <a href="/m/play.html">Play</a><a href="/m/my-swings.html">My Swings</a><a href="/m/my-wins.html" aria-current="page">My Wins</a><a href="/m/how-to-play.html">How to play</a><a href="/m/find-course.html">Find a Course</a><a href="/m/leaderboard.html">Leaderboard</a><a href="/m/support.html">Support</a><a class="out" href="/m/login.html">Log out</a>
+    </nav>
+  </div>
+</div>
+</div>
+<script>
+(() => {
+  const drawer = document.getElementById('drawer');
+  const btn = document.getElementById('open-menu');
+  let lastFocus = null;
+  const open = s => { lastFocus = document.activeElement; s.classList.add('open'); document.body.style.overflow = 'hidden'; };
+  const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; if (s === drawer && btn) btn.setAttribute('aria-expanded','false'); };
+  btn.addEventListener('click', () => { btn.setAttribute('aria-expanded','true'); open(drawer); });
+  drawer.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close(drawer)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.sheet.open, .tp-sheet.open').forEach(close); });
+})();
+</script>
+<script src="/shared/teeshot-theme.js?v=13" defer></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeeShot.ai — Play for $1,000,000</title>
+<style>
+  html,body{margin:0;height:100%;background:#0B2416;color:#fff;font:600 16px/1.5 system-ui,-apple-system,sans-serif;display:grid;place-items:center}
+  a{color:#FFE14D;text-decoration:none;margin:0 12px}
+  .links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:24px}
+</style>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var v = p.get('view');
+  if (v === 'portal') { location.replace('/portal/'); return; }
+  if (v === 'mobile') { location.replace('/m/'); return; }
+  if (v === 'desktop' || v === 'web') { location.replace('/web/'); return; }
+  location.replace(window.matchMedia('(max-width: 768px)').matches ? '/m/' : '/web/');
+})();
+</script>
+</head>
+<body>
+  <noscript>
+    <div class="links">
+      <a href="/m/">Mobile Site</a>
+      <a href="/web/">Desktop Website</a>
+      <a href="/portal/">Course Portal</a>
+    </div>
+  </noscript>
+</body>
+</html>

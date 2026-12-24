@@ -1,0 +1,140 @@
+[
+  {
+    "appDir": "app/web/checkout"
+  },
+  {
+    "appDir": "app/web/coaching"
+  },
+  {
+    "appDir": "app/web/find-course"
+  },
+  {
+    "appDir": "app/web/for-courses"
+  },
+  {
+    "appDir": "app/web/how-to-play"
+  },
+  {
+    "appDir": "app/web"
+  },
+  {
+    "appDir": "app/web/leaderboard"
+  },
+  {
+    "appDir": "app/web/login-code"
+  },
+  {
+    "appDir": "app/web/login"
+  },
+  {
+    "appDir": "app/web/my-swings"
+  },
+  {
+    "appDir": "app/web/my-wins"
+  },
+  {
+    "appDir": "app/web/play"
+  },
+  {
+    "appDir": "app/web/register-camera-blocked"
+  },
+  {
+    "appDir": "app/web/register-camera"
+  },
+  {
+    "appDir": "app/web/register-face-check"
+  },
+  {
+    "appDir": "app/web/register-profile"
+  },
+  {
+    "appDir": "app/web/register-verified"
+  },
+  {
+    "appDir": "app/web/shot-result"
+  },
+  {
+    "appDir": "app/web/support"
+  },
+  {
+    "appDir": "app/m/checkout"
+  },
+  {
+    "appDir": "app/m/coaching"
+  },
+  {
+    "appDir": "app/m/course-tv-display"
+  },
+  {
+    "appDir": "app/m/course-tv"
+  },
+  {
+    "appDir": "app/m/find-course"
+  },
+  {
+    "appDir": "app/m/for-courses"
+  },
+  {
+    "appDir": "app/m/how-to-play"
+  },
+  {
+    "appDir": "app/m"
+  },
+  {
+    "appDir": "app/m/leaderboard"
+  },
+  {
+    "appDir": "app/m/login-code"
+  },
+  {
+    "appDir": "app/m/login"
+  },
+  {
+    "appDir": "app/m/my-swings"
+  },
+  {
+    "appDir": "app/m/my-wins"
+  },
+  {
+    "appDir": "app/m/play"
+  },
+  {
+    "appDir": "app/m/register-camera-blocked"
+  },
+  {
+    "appDir": "app/m/register-camera"
+  },
+  {
+    "appDir": "app/m/register-face-check"
+  },
+  {
+    "appDir": "app/m/register-profile"
+  },
+  {
+    "appDir": "app/m/register-verified"
+  },
+  {
+    "appDir": "app/m/shot-result"
+  },
+  {
+    "appDir": "app/m/support"
+  },
+  {
+    "appDir": "app/portal/gallery"
+  },
+  {
+    "appDir": "app/portal"
+  },
+  {
+    "appDir": "app/portal/promotions"
+  },
+  {
+    "appDir": "app/portal/revenue"
+  },
+  {
+    "appDir": "app/portal/support"
+  },
+  {
+    "appDir": "app/portal/tv"
+  }
+]
