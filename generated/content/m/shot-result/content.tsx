@@ -35,11 +35,11 @@ export default function MShotResultContent() {
               <a className="back" href="/m/my-swings"><svg aria-hidden="true"><use href="#i-left" /></svg>Back</a>
               <button className="icon-btn" type="button" id="share" aria-label="Share this swing"><svg aria-hidden="true"><use href="#i-share" /></svg></button>
             </div>
-            <p className="chy"><span>Tee shot</span><span>Hole 5 · Par 3 · 176 yds</span></p>
+            <p className="chy"><span>Tee shot</span><span /></p>
             <h1 className="display">Your <span className="red-word">shot</span></h1>
-            <p className="meta">Glen Eagle Golf Club · Nov 20, 2026</p>
+            <p className="meta" />
             <div className="reel">
-              <video id="rv" src="/media/shot-reel.mp4" poster="/media/shot-reel.jpg" muted loop playsInline preload="metadata" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay" />
+              <video id="rv" muted loop playsInline preload="metadata" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay" />
               <div className="vbar">
                 <button className="vbtn" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
                 <div className="track" id="rv-track" role="slider" tabIndex={0} aria-label="Seek" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}><span><i id="rv-bar" /></span></div>
@@ -49,27 +49,26 @@ export default function MShotResultContent() {
             </div>
             <section className="stats" aria-label="Shot data">
               <div className="pin">
-                <div><small>Distance to pin</small><b className="display">22.8 <span>ft</span></b></div>
+                <div><small>Distance to pin</small><b className="display">—</b></div>
                 <span className="flag" aria-hidden="true"><svg><use href="#i-flag" /></svg></span>
               </div>
               <div className="trio">
-                <div><small>Ball speed</small><b className="display">117 <span>mph</span></b></div>
-                <div><small>Total distance</small><b className="display">171 <span>yd</span></b></div>
-                <div><small>Launch angle</small><b className="display">18.0<span>°</span></b></div>
+                <div><small>Ball speed</small><b className="display">—</b></div>
+                <div><small>Total distance</small><b className="display">—</b></div>
+                <div><small>Launch angle</small><b className="display">—</b></div>
               </div>
             </section>
             <a className="rank" href="/m/leaderboard">
               <span className="ic" aria-hidden="true"><svg><use href="#i-rank" /></svg></span>
               <span><b>See today’s ranking</b><small>Where you stand against today’s players</small></span>
-              <span className="place"><strong>9th</strong><span>of 27</span></span>
             </a>
-            <section className="coach" aria-labelledby="coach-title">
+            <section className="coach" hidden aria-labelledby="coach-title">
               <div className="coach-top">
-                <div className="ring" role="img" aria-label="Swing score 64 out of 100">
-                  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx={32} cy={32} r={27} fill="none" stroke="#24472F" strokeWidth={6} /><circle cx={32} cy={32} r={27} fill="none" stroke="#FFE14D" strokeWidth={6} strokeLinecap="round" strokeDasharray="108.57 169.65" /></svg>
-                  <b aria-hidden="true">64</b>
+                <div className="ring" role="img" aria-label="Swing score">
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx={32} cy={32} r={27} fill="none" stroke="#24472F" strokeWidth={6} /><circle cx={32} cy={32} r={27} fill="none" stroke="#FFE14D" strokeWidth={6} strokeLinecap="round" strokeDasharray="0 169.65" /></svg>
+                  <b aria-hidden="true" />
                 </div>
-                <div><small>AI Coach · Ready</small><strong id="coach-title">Your swing score: 64/100</strong></div>
+                <div><small>AI Coach · Ready</small><strong id="coach-title">Your swing score</strong></div>
               </div>
               <p>Your tips, drills, and coaching video for this swing.</p>
               <a className="btn btn-white" href="/m/coaching">See your AI coaching results <svg aria-hidden="true"><use href="#i-right" /></svg></a>

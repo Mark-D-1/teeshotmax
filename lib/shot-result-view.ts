@@ -1,7 +1,6 @@
 import type { Shot } from "@/lib/api";
 import { formatBallSpeedLabel, formatPinDistanceGrid } from "@/lib/shotsUi";
 import { formatTotalDistanceLabel } from "@/lib/shotDistances";
-import { getShotReel } from "@/lib/shot-reel";
 
 export function formatResultMeta(shot: Shot | null): string {
   if (!shot) return "";
@@ -38,12 +37,6 @@ export function coachGateScore(shot: Shot): number | null {
     return Math.round(rec.score);
   }
   return null;
-}
-
-export function shotReelFromShot(shot: Shot) {
-  const reel = getShotReel(shot);
-  if (!reel) return null;
-  return { url: reel.videoUrl, poster: reel.posterUrl };
 }
 
 export function pinDisplayHtml(shot: Shot): string {

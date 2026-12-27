@@ -28,11 +28,7 @@ const PAGE_SCRIPTS: Record<string, readonly string[]> = {
     "/js/teeshot-static-swings.js",
     "/js/teeshot-static-profile.js",
   ],
-  "shot-result": [
-    "/js/fairway-shot-media.js",
-    "/js/teeshot-static-shot-detail.js",
-    "/js/teeshot-static-profile.js",
-  ],
+  "shot-result": ["/js/teeshot-static-profile.js"],
   coaching: [
     "/js/fairway-shot-media.js",
     "/js/teeshot-swing-sections.js",
@@ -68,6 +64,8 @@ export function stripDemoOnlyScripts(inlineScripts: string[]): string[] {
         const shareStart = block.indexOf("\n  /* share */");
         if (shareStart > -1) {
           const before = block.slice(0, shareStart);
+          const menuStart = block.indexOf("\n  /* menu */", shareStart);
+          if (menuStart > -1) return before + block.slice(menuStart);
           const afterClose = block.lastIndexOf("\n})();");
           if (afterClose > shareStart) {
             return before + block.slice(afterClose);
