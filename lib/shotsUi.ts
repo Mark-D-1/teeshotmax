@@ -459,11 +459,11 @@ export const formatTotalDistanceLabel = (shot: Shot) =>
 export const formatPinDistanceLabel = (shot: Shot) =>
   formatBallToPinListLabel(shot) ?? "—"
 
-/** List / CTP copy: whole feet only (e.g. "26 ft"). */
+/** List / CTP copy (e.g. "26.4 ft"). */
 export const formatPinDistanceFeetOnly = (shot: Shot) =>
   formatBallToPinListLabel(shot) ?? "—"
 
-/** Results grid: feet and inches from ballToPinFt. */
+/** Results grid (e.g. "26.4 ft"). */
 export const formatPinDistanceGrid = (shot: Shot) =>
   formatBallToPinGridLabel(shot)
 

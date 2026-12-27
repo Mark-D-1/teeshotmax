@@ -31,3 +31,9 @@ After migrating a route, delete its dependency on `TeeshotPageScripts` and `gene
 
 - `npm run dev` — development
 - `npm run generate` — **legacy** HTML→JSX only; not required for migrated pages
+
+## Shot pages, sharing and ads
+
+- **Own shot page** (`/web|m/shot-result/<id>`): `ShotResultHydrator` fills the page. The HTML holds no sample numbers or video.
+- **Share page** (`/share/<id>`): public, rendered on the server. "Share link" makes the shot public first, then hands out this link.
+- **Ads** (`lib/cinematic-ad.ts`): only before the cinematic (`shot_reel`) video. The backend decides when (admin: Ads). No ad, or any problem, means the video just plays.

@@ -300,7 +300,7 @@ export const inlineScripts: string[] = [
   let userPaused = calm;
   const ico = (b, id, label) => { b.innerHTML = \`<svg aria-hidden="true"><use href="#\${id}"/></svg>\`; b.setAttribute('aria-label', label); };
   const sync = () => ico(play, v.paused ? 'i-tri' : 'i-pause', v.paused ? 'Play video' : 'Pause video');
-  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
   play.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
   v.addEventListener('click', () => play.click());
   snd.addEventListener('click', () => { v.muted = !v.muted; ico(snd, v.muted ? 'i-mute' : 'i-sound', v.muted ? 'Turn sound on' : 'Turn sound off'); if (!v.muted && v.paused) { userPaused = false; v.play().catch(() => {}); } });
@@ -318,7 +318,7 @@ export const inlineScripts: string[] = [
   let tt;
   const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); };
   $('share').addEventListener('click', async () => {
-    const data = {title: 'My TeeShot.ai shot', text: 'My tee shot on Hole 5 at Glen Eagle: 22.8 ft from the pin.', url: location.href};
+    const data = {title: 'My TeeShot.ai shot', url: location.href};
     if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(data.url); toast('Link copied'); } catch (e) { toast('Could not share. Copy the link from your browser.'); }
   });

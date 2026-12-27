@@ -343,14 +343,14 @@ body.signed-in .login{display:none}
 
     <div class="sr-grid">
       <div class="sr-head">
-        <p class="chy"><span>Tee shot</span><span>Hole 5 · Par 3 · 176 yds</span></p>
+        <p class="chy"><span>Tee shot</span><span></span></p>
         <h1 class="display page-h1" id="page-title">Your <span class="red-word">shot</span></h1>
-        <p class="meta">Glen Eagle Golf Club · Nov 20, 2026</p>
+        <p class="meta"></p>
       </div>
 
       <div class="sr-media">
         <div class="reel">
-          <video id="rv" src="/media/shot-reel.mp4" poster="/media/shot-reel.jpg" muted loop playsinline preload="metadata" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay"></video>
+          <video id="rv" muted loop playsinline preload="metadata" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay"></video>
           <div class="vbar">
             <button class="vbtn" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
             <div class="track" id="rv-track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><i id="rv-bar"></i></span></div>
@@ -363,29 +363,28 @@ body.signed-in .login{display:none}
       <div class="sr-data">
         <section class="stats" aria-label="Shot data">
           <div class="pin">
-            <div><small class="lbl">Distance to pin</small><b class="display">22.8 <span>ft</span></b></div>
+            <div><small class="lbl">Distance to pin</small><b class="display">—</b></div>
             <span class="flag" aria-hidden="true"><svg><use href="#i-flag"/></svg></span>
           </div>
           <div class="trio">
-            <div><small class="lbl">Ball speed</small><b class="display">117 <span>mph</span></b></div>
-            <div><small class="lbl">Total distance</small><b class="display">171 <span>yd</span></b></div>
-            <div><small class="lbl">Launch angle</small><b class="display">18.0<span>°</span></b></div>
+            <div><small class="lbl">Ball speed</small><b class="display">—</b></div>
+            <div><small class="lbl">Total distance</small><b class="display">—</b></div>
+            <div><small class="lbl">Launch angle</small><b class="display">—</b></div>
           </div>
         </section>
 
         <a class="rank" href="/web/leaderboard.html">
           <span class="ic" aria-hidden="true"><svg><use href="#i-rank"/></svg></span>
           <span><b>See today’s ranking</b><small>Where you stand against today’s players</small></span>
-          <span class="place"><strong>9th</strong><span>of 27</span></span>
         </a>
 
-        <section class="coach" aria-labelledby="coach-title">
+        <section class="coach" hidden aria-labelledby="coach-title">
           <div class="coach-top">
-            <div class="ring" role="img" aria-label="Swing score 64 out of 100">
-              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#24472F" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="#FFE14D" stroke-width="6" stroke-linecap="round" stroke-dasharray="108.57 169.65"/></svg>
-              <b aria-hidden="true">64</b>
+            <div class="ring" role="img" aria-label="Swing score">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#24472F" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="#FFE14D" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 169.65"/></svg>
+              <b aria-hidden="true"></b>
             </div>
-            <div><small class="lbl">AI Coach · Ready</small><strong id="coach-title">Your swing score: 64/100</strong></div>
+            <div><small class="lbl">AI Coach · Ready</small><strong id="coach-title">Your swing score</strong></div>
           </div>
           <p>Your tips, drills, and coaching video for this swing.</p>
           <a class="btn btn-white" href="/web/coaching.html">See your AI coaching results <svg class="i" aria-hidden="true"><use href="#i-right"/></svg></a>
@@ -452,7 +451,7 @@ body.signed-in .login{display:none}
   let userPaused = calm;
   const ico = (b, id, label) => { b.innerHTML = `<svg aria-hidden="true"><use href="#${id}"/></svg>`; b.setAttribute('aria-label', label); };
   const sync = () => ico(play, v.paused ? 'i-tri' : 'i-pause', v.paused ? 'Play video' : 'Pause video');
-  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
   play.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
   v.addEventListener('click', () => play.click());
   snd.addEventListener('click', () => { v.muted = !v.muted; ico(snd, v.muted ? 'i-mute' : 'i-sound', v.muted ? 'Turn sound on' : 'Turn sound off'); if (!v.muted && v.paused) { userPaused = false; v.play().catch(() => {}); } });
@@ -470,7 +469,7 @@ body.signed-in .login{display:none}
   let tt;
   const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); };
   $('share').addEventListener('click', async () => {
-    const data = {title: 'My TeeShot.ai shot', text: 'My tee shot on Hole 5 at Glen Eagle: 22.8 ft from the pin.', url: location.href};
+    const data = {title: 'My TeeShot.ai shot', url: location.href};
     if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(data.url); toast('Link copied'); } catch (e) { toast('Could not share. Copy the link from your browser.'); }
   });
