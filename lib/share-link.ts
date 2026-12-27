@@ -3,7 +3,7 @@ import { formatShotDistanceHeadline } from "@/lib/shotDistances";
 
 export const SHARE_TITLE = "My TeeShot.ai shot";
 
-/** "Hole 5 at Glen Eagle: 23 ft from the pin", from whatever the shot really has. */
+/** "Hole 5 at Glen Eagle: 23.4 ft from the pin", from whatever the shot really has. */
 export function shotSummary(shot: Pick<Shot, "holeNumber" | "courseName" | "ballInHole" | "ballToPinFt">) {
   const where = [
     shot.holeNumber != null ? `Hole ${shot.holeNumber}` : null,

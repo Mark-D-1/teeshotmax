@@ -12,12 +12,9 @@
           .slice(0, 20)
           .map(function (r) {
             var name = r.displayName || "Golfer";
-            var dist =
-              r.distanceFt != null
-                ? r.distanceFt + '"'
-                : r.distanceToPin != null
-                  ? Math.round(r.distanceToPin) + " ft"
-                  : "—";
+            var ft = r.distanceFt != null ? r.distanceFt : r.distanceToPin;
+            // One decimal, cut and never rounded, the same as the numbers inside the shot videos.
+            var dist = ft != null ? (Math.floor(ft * 10 + 1e-6) / 10).toFixed(1) + " ft" : "—";
             return (
               "<tr><td>" +
               r.rank +

@@ -24,10 +24,16 @@ export const formatBallToPinFeetInches = (ballToPinFt: number) => {
   return `${feet} ft ${inches} in`
 }
 
+/**
+ * One decimal, cut and never rounded (22.359 → "22.3"), the same as the numbers inside the shot videos.
+ * The tiny addition keeps exact values like 0.3 from being cut to 0.2.
+ */
+export const cutFeet = (ft: number) => (Math.floor(ft * 10 + 1e-6) / 10).toFixed(1)
+
 export const formatBallToPinListLabel = (shot: Pick<Shot, "ballToPinFt">) => {
   const ft = readBallToPinFt(shot)
   if (ft == null) return null
-  return `${Math.round(ft)} ft`
+  return `${cutFeet(ft)} ft`
 }
 
 export const formatBallToPinGridLabel = (shot: Pick<Shot, "ballToPinFt">) =>
