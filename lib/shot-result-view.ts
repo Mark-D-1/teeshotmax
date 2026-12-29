@@ -1,5 +1,5 @@
 import type { Shot } from "@/lib/api";
-import { formatBallSpeedLabel, formatPinDistanceGrid } from "@/lib/shotsUi";
+import { formatBallSpeedLabel, formatPinDistanceGrid, shotDateIso } from "@/lib/shotsUi";
 import { formatTotalDistanceLabel } from "@/lib/shotDistances";
 
 export function formatResultMeta(shot: Shot | null): string {
@@ -8,7 +8,7 @@ export function formatResultMeta(shot: Shot | null): string {
   if (shot.courseName) parts.push(shot.courseName);
   if (shot.holeNumber != null) parts.push(`Hole ${shot.holeNumber}`);
   if (shot.par != null) parts.push(`Par ${shot.par}`);
-  const when = shot.processedAt || shot.createdAt;
+  const when = shotDateIso(shot);
   if (when) {
     parts.push(
       new Date(when).toLocaleDateString("en-US", {

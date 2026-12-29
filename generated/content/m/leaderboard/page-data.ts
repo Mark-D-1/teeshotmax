@@ -4,8 +4,8 @@ export const description = "";
 export const bodyClass = "";
 export const section = "mobile";
 export const pageId = "leaderboard";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13"] as const;
-export const externalScripts = ["/shared/teeshot-theme.js?v=13"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14"] as const;
+export const externalScripts = ["/shared/teeshot-theme.js?v=16"] as const;
 export const inlineStyles: string[] = [
   `
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/shared/fonts/Archivo-italic.woff2) format("woff2")}
@@ -361,7 +361,6 @@ export const inlineScripts: string[] = [
   $('open-month').addEventListener('click', () => { showMonths(); open($('month-sheet')); $('month-body').querySelector('.mbtn').focus(); });
   $('latest-btn').addEventListener('click', () => { close($('month-sheet')); pick(0); });
   $('open-course').addEventListener('click', () => open($('course-sheet')));
-  $('open-menu').addEventListener('click', () => { $('open-menu').setAttribute('aria-expanded', 'true'); open($('drawer')); });
 
   /* game tabs */
   const tabs = [...document.querySelectorAll('[role="tab"]')];

@@ -178,7 +178,7 @@ main{position:relative;padding:18px var(--pad) 40px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
-<link rel="stylesheet" href="/shared/teeshot-theme.css?v=13">
+<link rel="stylesheet" href="/shared/teeshot-theme.css?v=14">
 </head>
 <body data-start="face" data-section="mobile" data-page="register">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -202,8 +202,8 @@ main{position:relative;padding:18px var(--pad) 40px}
 
 <div class="app">
 <header class="head">
-  <a href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width="640" height="118"></a>
-  <button class="icon-btn" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <a href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22"></a>
+  <div data-ts-mobile-nav></div>
 </header>
 
 <section class="hero" aria-labelledby="title">
@@ -262,7 +262,7 @@ main{position:relative;padding:18px var(--pad) 40px}
     <p class="note" id="zip-note"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>Only your player name is shown. Your email and <span id="note-zip">ZIP</span> stay private.</span></p>
     <button class="agree" type="button" id="agree" role="checkbox" aria-checked="false" aria-describedby="agree-err">
       <span class="box" aria-hidden="true"><svg><use href="#i-tick"/></svg></span>
-      <span>I’m 16 or older and I agree to the <a href="#" data-stop>Terms &amp; Conditions</a> and <a href="#" data-stop>Privacy Policy</a>.</span>
+      <span>I’m 16 or older and I agree to the <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b>.</span>
     </button>
     <p class="err" id="agree-err" hidden><svg aria-hidden="true"><use href="#i-alert"/></svg>Tick the box to confirm your age and agree to the terms.</p>
     <button class="btn btn-red" type="button" id="to-face">Continue to face check <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -330,18 +330,6 @@ main{position:relative;padding:18px var(--pad) 40px}
     <p class="display live-text" id="live-text" aria-live="polite">Look straight at the <span>camera</span></p>
     <div class="poses" id="poses" aria-hidden="true"><span>Center</span><span>Left</span><span>Right</span></div>
     <p class="hold">Hold still. We capture automatically.</p>
-  </div>
-</div>
-
-<!-- menu -->
-<div class="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="scrim" data-close></div>
-  <div class="panel">
-    <div class="top"><button class="icon-btn" type="button" aria-label="Close menu" data-close><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <div class="who"><span class="av" aria-hidden="true">G</span><span><b>Guest</b><small>Log in to play</small></span></div>
-    <nav aria-label="Menu">
-      <a href="/m/play.html">Play</a><a href="/m/my-swings.html">My Swings</a><a href="/m/my-wins.html">My Wins</a><a href="/m/how-to-play.html">How to play</a><a href="/m/find-course.html">Find a Course</a><a href="/m/leaderboard.html">Leaderboard</a><a href="/m/support.html">Support</a><a href="/m/login.html" aria-current="page">Log in</a>
-    </nav>
   </div>
 </div>
 
@@ -522,13 +510,11 @@ main{position:relative;padding:18px var(--pad) 40px}
   let menuFocus = null;
   const open = s => { menuFocus = document.activeElement; s.classList.add('open'); document.body.style.overflow = 'hidden'; s.querySelector('[data-close].icon-btn').focus(); $('open-menu').setAttribute('aria-expanded', 'true'); };
   const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; $('open-menu').setAttribute('aria-expanded', 'false'); if (menuFocus) menuFocus.focus(); };
-  $('drawer').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close($('drawer'))));
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if ($('drawer').classList.contains('open')) close($('drawer'));
     else if (!$('live').hidden) { closeLive(); show('face'); }
   });
-  $('open-menu').addEventListener('click', () => open($('drawer')));
   /* open any screen straight from the address: #code #name #face #camera #blocked #verified (sample number and name) */
   const fromHash = () => {
     const h = location.hash.slice(1) || document.body.dataset.start || ''; if (!h) return;
@@ -543,6 +529,6 @@ main{position:relative;padding:18px var(--pad) 40px}
   show('mobile', false); fromHash();
 })();
 </script>
-<script src="/shared/teeshot-theme.js?v=13" defer></script>
+<script src="/shared/teeshot-theme.js?v=16" defer></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 /* eslint-disable */
 /* Auto-generated from content/m/register-verified.html. Do not edit by hand; run npm run generate. */
 import React from "react";
+import { MobileNav } from "@/components/mobile/mobile-nav";
 
 export default function MRegisterVerifiedContent() {
   return (
@@ -27,8 +28,8 @@ export default function MRegisterVerifiedContent() {
         </svg>
         <div className="app">
           <header className="head">
-            <a href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width={640} height={118} /></a>
-            <button className="icon-btn" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+            <a href="/m/" aria-label="TeeShot.ai home"><img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} /><img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} /></a>
+            <MobileNav />
           </header>
           <section className="hero" aria-labelledby="title">
             <button className="back" type="button" id="back" hidden><svg aria-hidden="true"><use href="#i-left" /></svg><span id="back-t">Back</span></button>
@@ -83,7 +84,7 @@ export default function MRegisterVerifiedContent() {
               <p className="note" id="zip-note"><svg aria-hidden="true"><use href="#i-lock" /></svg><span>Only your player name is shown. Your email and <span id="note-zip">ZIP</span> stay private.</span></p>
               <button className="agree" type="button" id="agree" role="checkbox" aria-checked="false" aria-describedby="agree-err">
                 <span className="box" aria-hidden="true"><svg><use href="#i-tick" /></svg></span>
-                <span>I’m 16 or older and I agree to the <a href="#" data-stop="">Terms &amp; Conditions</a> and <a href="#" data-stop="">Privacy Policy</a>.</span>
+                <span>I’m 16 or older and I agree to the <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b>.</span>
               </button>
               <p className="err" id="agree-err" hidden><svg aria-hidden="true"><use href="#i-alert" /></svg>Tick the box to confirm your age and agree to the terms.</p>
               <button className="btn btn-red" type="button" id="to-face">Continue to face check <svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
@@ -147,17 +148,6 @@ export default function MRegisterVerifiedContent() {
             <p className="display live-text" id="live-text" aria-live="polite">Look straight at the <span>camera</span></p>
             <div className="poses" id="poses" aria-hidden="true"><span>Center</span><span>Left</span><span>Right</span></div>
             <p className="hold">Hold still. We capture automatically.</p>
-          </div>
-        </div>
-        {/* menu */}
-        <div className="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="scrim" data-close="" />
-          <div className="panel">
-            <div className="top"><button className="icon-btn" type="button" aria-label="Close menu" data-close=""><svg aria-hidden="true"><use href="#i-x" /></svg></button></div>
-            <div className="who"><span className="av" aria-hidden="true">G</span><span><b>Guest</b><small>Log in to play</small></span></div>
-            <nav aria-label="Menu">
-              <a href="/m/play">Play</a><a href="/m/my-swings">My Swings</a><a href="/m/my-wins">My Wins</a><a href="/m/how-to-play">How to play</a><a href="/m/find-course">Find a Course</a><a href="/m/leaderboard">Leaderboard</a><a href="/m/support">Support</a><a href="/m/login" aria-current="page">Log in</a>
-            </nav>
           </div>
         </div>
       </div>

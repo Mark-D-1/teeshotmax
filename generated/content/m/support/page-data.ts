@@ -4,8 +4,8 @@ export const description = "";
 export const bodyClass = "";
 export const section = "mobile";
 export const pageId = "support";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13"] as const;
-export const externalScripts = ["/shared/teeshot-theme.js?v=13"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14"] as const;
+export const externalScripts = ["/shared/teeshot-theme.js?v=16"] as const;
 export const inlineStyles: string[] = [
   `
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/shared/fonts/Archivo-italic.woff2) format("woff2")}
@@ -211,7 +211,6 @@ export const inlineScripts: string[] = [
   const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; if (s.id === 'drawer') $('open-menu').setAttribute('aria-expanded', 'false'); if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); };
   document.querySelectorAll('.sheet').forEach(s => s.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close(s))));
   addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.sheet.open').forEach(close); });
-  $('open-menu').addEventListener('click', () => open($('drawer')));
 
   $('tickets').addEventListener('click', e => {
     const b = e.target.closest('.tk'); if (!b) return;

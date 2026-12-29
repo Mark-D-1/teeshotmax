@@ -11,7 +11,7 @@
   }
 
   function shotWhen(shot) {
-    var when = shot && (shot.processedAt || shot.createdAt);
+    var when = shot && (shot.createdAt || shot.processedAt);
     if (!when) return new Date(0);
     try {
       return new Date(when);
@@ -218,6 +218,30 @@
     });
   }
 
+  /* My Wins lists winning swings only, and shows a total only when there is one */
+  function renderWins(shots, rows, base) {
+    var wonShots = [];
+    var wonRows = [];
+    rows.forEach(function (row, i) {
+      if (!isWonRow(row)) return;
+      wonShots.push(shots[i]);
+      wonRows.push(row);
+    });
+    var total = wonRows.reduce(function (sum, row) {
+      var m = (row.wonText || "").match(/\$([\d,]+)/);
+      return sum + (m ? Number(m[1].replace(/,/g, "")) || 0 : 0);
+    }, 0);
+    updateWinsCard(rows);
+    var box = document.getElementById("wins-total");
+    if (box) {
+      box.hidden = !total;
+      var card = box.querySelector(".card.wins");
+      if (card) card.hidden = false;
+    }
+    renderGroupedList(wonShots, wonRows, base);
+    if (!wonRows.length) swingsGroupEl().innerHTML = '<p class="small muted" style="padding:16px">No wins yet. Enter a contest and tee off.</p>';
+  }
+
   function swingsGroupEl() {
     return (
       document.querySelector("[data-teeshot-swings-group]") ||
@@ -252,8 +276,8 @@
       group.innerHTML = '<p class="small muted">Sign in to see your swings.</p>';
       return;
     }
-    var base = document.body.dataset.section === "m" ? "/m" : "/web";
-    group.innerHTML = '<p class="small muted">Loading swings…</p>';
+    var base = (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web");
+    if (page !== "my-wins") group.innerHTML = '<p class="small muted">Loading swings…</p>';
     document.documentElement.classList.add("teeshot-swings-ready");
     window.teeshotApi.shots
       .list(uid, 50, 0)
@@ -273,7 +297,7 @@
           updateChips(rows);
           renderGroupedList(shots, rows, base);
         } else {
-          renderGroupedList(shots, rows, base);
+          renderWins(shots, rows, base);
         }
       })
       .catch(function (err) {

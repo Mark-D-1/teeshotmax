@@ -4,8 +4,8 @@ export const description = "Play. Win. Improve.";
 export const bodyClass = "anim";
 export const section = "mobile";
 export const pageId = "home";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13"] as const;
-export const externalScripts = ["/shared/teeshot-theme.js?v=13"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14"] as const;
+export const externalScripts = ["/shared/teeshot-theme.js?v=16"] as const;
 export const inlineStyles: string[] = [
   `
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/shared/fonts/Archivo-italic.woff2) format("woff2")}
@@ -196,18 +196,6 @@ export const inlineScripts: string[] = [
   const setInstallH = () => root.style.setProperty('--install-h', (!inst || inst.hidden) ? '0px' : inst.offsetHeight + 'px');
   inst && inst.querySelector('.install-x') && inst.querySelector('.install-x').addEventListener('click', () => { inst.hidden = true; setInstallH(); });
   setInstallH(); addEventListener('resize', setInstallH);
-
-  /* menu */
-  const drawer = document.getElementById('drawer'), menuBtn = document.querySelector('.menu-btn');
-  const setMenu = open => {
-    drawer.classList.toggle('is-open', open);
-    menuBtn.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-    (open ? drawer.querySelector('.round[data-close]') : menuBtn).focus();
-  };
-  menuBtn.addEventListener('click', () => setMenu(true));
-  drawer.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setMenu(false); });
 
   /* hero readout counts up to 5" (the ball sits about 5 in from the pin in the photo) */
   const ro = document.querySelector('[data-count]');

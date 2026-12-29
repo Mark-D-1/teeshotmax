@@ -17,7 +17,7 @@
     if (typeof global.__TEESHOT_ACCOUNT_PATH__ === "function") {
       return global.__TEESHOT_ACCOUNT_PATH__();
     }
-    return "/web/login";
+    return (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web") + "/login";
   }
 
   function getUserId() {
@@ -48,8 +48,8 @@
     if (global.teeshotStorage && global.teeshotStorage.clearSession) {
       global.teeshotStorage.clearSession();
     }
-    var b = document.body && document.body.dataset.section === "m" ? "/m" : "/web";
-    location.replace(b);
+    var b = (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web");
+    location.replace(b === "/m" ? b + "/login" : b);
   };
 
   global.teeshotRequireAuthForRoute = function (routeKey) {
@@ -109,7 +109,7 @@
     var dest = "play";
     try {
       var q = new URLSearchParams(location.search).get("next");
-      if (q) {
+      if (q && q.indexOf((/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web") + "/") === 0 && !/\/(login|register)/.test(q)) {
         location.href = q;
         return;
       }

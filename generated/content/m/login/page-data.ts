@@ -4,8 +4,8 @@ export const description = "";
 export const bodyClass = "";
 export const section = "mobile";
 export const pageId = "login";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13"] as const;
-export const externalScripts = ["/shared/teeshot-theme.js?v=13"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14"] as const;
+export const externalScripts = [] as const;
 export const inlineStyles: string[] = [
   `
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/shared/fonts/Archivo-italic.woff2) format("woff2")}
@@ -200,7 +200,7 @@ export const inlineScripts: string[] = [
   const show = (name, focus = true) => {
     screen = name; const c = COPY[name];
     document.querySelectorAll('[data-screen]').forEach(s => s.hidden = s.dataset.screen !== name);
-    $('eyebrow').textContent = c[0];
+    if ($('eyebrow')) $('eyebrow').textContent = c[0];
     const first = ($('pname').value.trim().split(/\\s+/)[0] || '');
     $('title').textContent = name === 'verified' && first ? \`You’re verified, \${first}\` : c[1];
     $('sub').textContent = c[2];
@@ -245,138 +245,5 @@ export const inlineScripts: string[] = [
   $('send').addEventListener('click', () => {
     if (digitsOf().length !== 10) { phErr(true); $('ph').focus(); return; }
     busy($('send'), 'Sending code…');
-    setTimeout(() => { idle($('send')); $('sent-to').textContent = fullPhone(); clearCode(); show('code'); startTimer(); setTimeout(() => boxes[0].focus(), 50); }, 800);
-  });
-  $('ph').addEventListener('keydown', e => { if (e.key === 'Enter') $('send').click(); });
-
-  /* 2 code */
-  const boxes = [...document.querySelectorAll('.digit')];
-  const code = () => boxes.map(b => b.value).join('');
-  const codeErr = on => { $('code-err').hidden = !on; $('digits').classList.toggle('bad', on); };
-  const clearCode = () => { boxes.forEach(b => b.value = ''); codeErr(false); };
-  boxes.forEach((b, i) => {
-    b.addEventListener('input', () => {
-      const d = b.value.replace(/\\D/g, '');
-      if (d.length > 1) { d.slice(0, 4 - i).split('').forEach((ch, k) => boxes[i + k].value = ch); boxes[Math.min(i + d.length, 3)].focus(); }
-      else { b.value = d; if (d && i < 3) boxes[i + 1].focus(); }
-      if (code().length === 4) codeErr(false);
-    });
-    b.addEventListener('keydown', e => {
-      if (e.key === 'Backspace' && !b.value && i > 0) { boxes[i - 1].value = ''; boxes[i - 1].focus(); e.preventDefault(); }
-      if (e.key === 'ArrowLeft' && i > 0) boxes[i - 1].focus();
-      if (e.key === 'ArrowRight' && i < 3) boxes[i + 1].focus();
-      if (e.key === 'Enter') $('verify').click();
-    });
-    b.addEventListener('paste', e => {
-      const d = (e.clipboardData.getData('text') || '').replace(/\\D/g, '').slice(0, 4); if (!d) return;
-      e.preventDefault(); d.split('').forEach((ch, k) => { if (boxes[k]) boxes[k].value = ch; }); boxes[Math.min(d.length, 3)].focus(); if (d.length === 4) codeErr(false);
-    });
-  });
-  let left = 30, timer;
-  const renderTimer = () => {
-    $('resend').innerHTML = left > 0 ? \`Didn’t get it? <b>Send again in 0:\${String(left).padStart(2, '0')}</b>\` : 'Didn’t get it? <button type="button" id="again">Send again</button>';
-    const a = $('again'); if (a) a.addEventListener('click', () => { toast('New code sent'); clearCode(); boxes[0].focus(); startTimer(); });
-  };
-  function startTimer() { clearInterval(timer); left = 30; renderTimer(); timer = setInterval(() => { left--; if (left <= 0) { left = 0; clearInterval(timer); } renderTimer(); }, 1000); }
-  $('verify').addEventListener('click', () => {
-    if (code().length !== 4) { codeErr(true); boxes[code().length] && boxes[code().length].focus(); return; }
-    busy($('verify'), 'Verifying…');
-    setTimeout(() => { idle($('verify')); clearInterval(timer); show('name'); }, 700);
-  });
-
-  /* 3 name */
-  const agreeErr = on => $('agree-err').hidden = !on;
-  $('agree').addEventListener('click', e => {
-    if (e.target.closest('[data-stop]')) { e.preventDefault(); toast('Terms and Privacy open here.'); return; }
-    const on = $('agree').getAttribute('aria-checked') !== 'true'; $('agree').setAttribute('aria-checked', on); if (on) agreeErr(false);
-  });
-  $('pname').addEventListener('input', () => { if ($('pname').value.trim()) { $('name-err').hidden = true; $('pname').removeAttribute('aria-invalid'); } });
-  /* email + ZIP / postal code (US ZIP, Canadian postal code, or India PIN) */
-  const emailOk = () => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test($('email').value.trim());
-  const zipOk = () => {
-    const z = $('zip').value.trim().toUpperCase();
-    return country === 'IN' ? /^\\d{6}$/.test(z) : (/^\\d{5}(-\\d{4})?$/.test(z) || /^[A-Z]\\d[A-Z] ?\\d[A-Z]\\d$/.test(z));
-  };
-  const fieldErr = (k, on) => { $(k + '-err').hidden = !on; on ? $(k).setAttribute('aria-invalid', 'true') : $(k).removeAttribute('aria-invalid'); };
-  $('email').addEventListener('input', () => { if (emailOk()) fieldErr('email', false); });
-  $('email').addEventListener('blur', () => { if ($('email').value.trim() && !emailOk()) fieldErr('email', true); });
-  $('zip').addEventListener('input', () => {
-    let z = $('zip').value.toUpperCase().replace(/[^A-Z0-9 -]/g, '');
-    if (/^[A-Z]\\d[A-Z]\\d[A-Z]\\d$/.test(z)) z = z.slice(0, 3) + ' ' + z.slice(3);   // A1A1A1 -> A1A 1A1
-    $('zip').value = z; if (zipOk()) fieldErr('zip', false);
-  });
-  $('zip').addEventListener('blur', () => { if ($('zip').value.trim() && !zipOk()) fieldErr('zip', true); });
-  $('to-face').addEventListener('click', () => {
-    const bad = [];
-    if (!$('pname').value.trim()) { $('name-err').hidden = false; $('pname').setAttribute('aria-invalid', 'true'); bad.push($('pname')); }
-    if (!emailOk()) { fieldErr('email', true); bad.push($('email')); }
-    if (!zipOk()) { fieldErr('zip', true); bad.push($('zip')); }
-    if ($('agree').getAttribute('aria-checked') !== 'true') { agreeErr(true); bad.push($('agree')); }
-    if (bad.length) { bad[0].focus(); return; }
-    show('face');
-  });
-
-  /* 4 face check: the camera stays on this phone; nothing is recorded or sent */
-  let stream = null, poseTimer = null, lastFocus = null;
-  const POSES = [['Look straight at the', 'camera'], ['Turn slowly to your', 'left'], ['Turn slowly to your', 'right']];
-  const stopCam = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; $('cam').srcObject = null; clearInterval(poseTimer); };
-  const closeLive = () => { stopCam(); $('live').hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
-  const runPoses = loop => {
-    let pose = 0, t = 0; const STEP = 26; // ticks of 100 ms per pose
-    const paint = () => {
-      $('live-title').textContent = \`Face check · Step \${pose + 1} of 3\`;
-      $('live-text').innerHTML = \`\${POSES[pose][0]} <span>\${POSES[pose][1]}</span>\`;
-      [...$('poses').children].forEach((p, i) => { p.className = i < pose ? 'done' : i === pose ? 'cur' : ''; p.textContent = (i < pose ? '✓ ' : '') + ['Center', 'Left', 'Right'][i]; });
-      $('arc').setAttribute('stroke-dasharray', \`\${Math.min(100, t / STEP * 100).toFixed(1)} 100\`);
-    };
-    paint();
-    poseTimer = setInterval(() => {
-      t++; if (t > STEP) { t = 0; pose++; if (pose > 2) { if (loop) { pose = 0; } else { closeLive(); show('verified'); $('v-phone').textContent = fullPhone(); return; } } }
-      paint();
-    }, 100);
-  };
-  const openLive = loop => {
-    lastFocus = document.activeElement; $('live').hidden = false; document.body.style.overflow = 'hidden'; $('live-back').focus(); runPoses(loop);
-  };
-  const startCam = async () => {
-    const md = navigator.mediaDevices;
-    if (!md || !md.getUserMedia) { $('sil').hidden = false; $('cam-note').hidden = false; openLive(); return; }
-    try {
-      stream = await md.getUserMedia({video: {facingMode: 'user'}, audio: false});
-      $('cam').srcObject = stream; $('sil').hidden = true; $('cam-note').hidden = true; openLive();
-    } catch (e) {
-      if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) { show('blocked'); return; }
-      $('sil').hidden = false; $('cam-note').hidden = false; openLive();
-    }
-  };
-  $('allow').addEventListener('click', startCam);
-  $('retry').addEventListener('click', startCam);
-  $('live-back').addEventListener('click', () => { closeLive(); show('face'); });
-  $('flash').addEventListener('click', () => { const on = $('flash').getAttribute('aria-pressed') !== 'true'; $('flash').setAttribute('aria-pressed', on); $('flash').setAttribute('aria-label', on ? 'Turn off flash' : 'Turn on flash'); $('live').querySelector('.live-in').style.background = on ? '#fff' : ''; });
-
-  /* menu */
-  let menuFocus = null;
-  const open = s => { menuFocus = document.activeElement; s.classList.add('open'); document.body.style.overflow = 'hidden'; s.querySelector('[data-close].icon-btn').focus(); $('open-menu').setAttribute('aria-expanded', 'true'); };
-  const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; $('open-menu').setAttribute('aria-expanded', 'false'); if (menuFocus) menuFocus.focus(); };
-  $('drawer').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close($('drawer'))));
-  addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if ($('drawer').classList.contains('open')) close($('drawer'));
-    else if (!$('live').hidden) { closeLive(); show('face'); }
-  });
-  $('open-menu').addEventListener('click', () => open($('drawer')));
-  /* open any screen straight from the address: #code #name #face #camera #blocked #verified (sample number and name) */
-  const fromHash = () => {
-    const h = location.hash.slice(1) || document.body.dataset.start || ''; if (!h) return;
-    if (!$('ph').value) { $('ph').value = '(555) 000-0000'; }
-    $('sent-to').textContent = fullPhone(); $('v-phone').textContent = fullPhone();
-    if ((h === 'verified' || h === 'camera') && !$('pname').value) $('pname').value = 'Alex M';
-    if (!$('live').hidden) closeLive();
-    if (h === 'camera') { show('face', false); $('sil').hidden = false; $('cam-note').hidden = false; openLive(true); return; }
-    if (COPY[h]) { show(h, false); if (h === 'code') startTimer(); }
-  };
-  addEventListener('hashchange', fromHash);
-  show('mobile', false); fromHash();
-})();
-`,
+    setTimeout(() => { idle($('send')); $('sent-to').textContent = fullPhone(); clearCode(); show('code'); startTimer(); setTimeout(() => boxes[0].focus(), 50); }, 800);`,
 ];

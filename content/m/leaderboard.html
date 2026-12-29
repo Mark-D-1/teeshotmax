@@ -215,7 +215,7 @@ li.you{background:linear-gradient(90deg,rgba(255,225,77,.18),transparent 70%);bo
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
-<link rel="stylesheet" href="/shared/teeshot-theme.css?v=13">
+<link rel="stylesheet" href="/shared/teeshot-theme.css?v=14">
 </head>
 <body data-section="mobile" data-page="leaderboard">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -239,8 +239,8 @@ li.you{background:linear-gradient(90deg,rgba(255,225,77,.18),transparent 70%);bo
 
 <div class="app">
 <header class="head">
-  <a href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width="640" height="118"></a>
-  <button class="icon-btn" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <a href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22"></a>
+  <div data-ts-mobile-nav></div>
 </header>
 
 <main>
@@ -348,18 +348,6 @@ li.you{background:linear-gradient(90deg,rgba(255,225,77,.18),transparent 70%);bo
     <button class="opt" type="button" data-close><span><b>Glen Eagle Golf Club</b><small>Bolton, Ontario</small></span><span class="def">Default</span></button>
     <p class="soon">Others coming soon</p>
     <button class="btn-quiet" type="button" data-close>Close</button>
-  </div>
-</div>
-
-<!-- menu -->
-<div class="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="scrim" data-close></div>
-  <div class="panel">
-    <div class="top"><button class="icon-btn" type="button" aria-label="Close menu" data-close><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <div class="who"><span class="av" aria-hidden="true">A</span><span><b>Alex M</b><small>Signed in</small></span></div>
-    <nav aria-label="Menu">
-      <a href="/m/play.html">Play</a><a href="/m/my-swings.html">My Swings</a><a href="/m/my-wins.html">My Wins</a><a href="/m/how-to-play.html">How to play</a><a href="/m/find-course.html">Find a Course</a><a href="/m/leaderboard.html" aria-current="page">Leaderboard</a><a href="/m/support.html">Support</a><a class="out" href="/m/login.html">Log out</a>
-    </nav>
   </div>
 </div>
 
@@ -506,7 +494,6 @@ li.you{background:linear-gradient(90deg,rgba(255,225,77,.18),transparent 70%);bo
   $('open-month').addEventListener('click', () => { showMonths(); open($('month-sheet')); $('month-body').querySelector('.mbtn').focus(); });
   $('latest-btn').addEventListener('click', () => { close($('month-sheet')); pick(0); });
   $('open-course').addEventListener('click', () => open($('course-sheet')));
-  $('open-menu').addEventListener('click', () => { $('open-menu').setAttribute('aria-expanded', 'true'); open($('drawer')); });
 
   /* game tabs */
   const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -527,6 +514,6 @@ li.you{background:linear-gradient(90deg,rgba(255,225,77,.18),transparent 70%);bo
   render();
 })();
 </script>
-<script src="/shared/teeshot-theme.js?v=13" defer></script>
+<script src="/shared/teeshot-theme.js?v=16" defer></script>
 </body>
 </html>

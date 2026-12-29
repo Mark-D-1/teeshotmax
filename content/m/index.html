@@ -186,7 +186,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 </style>
 <script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
-<link rel="stylesheet" href="/shared/teeshot-theme.css?v=13">
+<link rel="stylesheet" href="/shared/teeshot-theme.css?v=14">
 </head>
 <body class="anim" data-section="mobile" data-page="home">
 
@@ -206,11 +206,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <a class="sr-only" href="#main">Skip to content</a>
 
 <header class="head">
-  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width="640" height="118"></a>
-  <div class="head-right">
-    <a class="login ts-head-play" href="/m/play.html">Play <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
-  </div>
+  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22"></a>
+  <div data-ts-mobile-nav></div>
 </header>
 
 <main id="main">
@@ -270,7 +267,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <!-- ================= footer ================= -->
 <footer class="foot">
-  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width="640" height="118" loading="lazy"></a>
+  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22" loading="lazy"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22" loading="lazy"></a>
   <div class="foot-grid">
     <div><h4>Play</h4><ul>
       <li><a href="/m/how-to-play.html">How to play</a></li>
@@ -286,34 +283,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       <li><a href="/m/my-wins.html">My Wins</a></li>
       <li><a href="/m/login.html">Account</a></li></ul></div>
     <div><h4>Legal</h4><ul>
-      <li><a href="/m/support.html">Help &amp; Support</a></li>
-      <li><a href="#">Terms &amp; Conditions</a></li>
-      <li><a href="#">Privacy Policy</a></li></ul></div>
+      <li><a href="/m/support.html">Help &amp; Support</a></li></ul></div>
   </div>
   <p class="foot-base">© 2026 TeeShot.ai. Patent pending. Players must be 16+.</p>
 </footer>
 
-</div>
-
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="drawer-scrim" data-close></div>
-  <aside class="drawer-panel">
-    <div class="drawer-top">
-      <img src="/media/logo-original-dark.png" alt="TeeShot.ai" style="height:22px;width:auto">
-      <button class="round" type="button" aria-label="Close menu" data-close><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-    </div>
-    <div class="guest"><span class="guest-badge" aria-hidden="true">G</span><div><strong>Guest</strong><span>Log in to play</span></div></div>
-    <nav aria-label="Menu">
-      <a href="/m/play.html">Play</a>
-      <a href="/m/my-swings.html">My Swings</a>
-      <a href="/m/my-wins.html">My Wins</a>
-      <a href="/m/how-to-play.html">How to play</a>
-      <a href="/m/find-course.html">Find a Course</a>
-      <a href="/m/leaderboard.html">Leaderboard</a>
-      <a href="/m/support.html">Support</a>
-    </nav>
-    <a class="btn btn-flag" href="/m/login.html">Log in</a>
-  </aside>
 </div>
 
 <script>
@@ -326,18 +300,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   const setInstallH = () => root.style.setProperty('--install-h', (!inst || inst.hidden) ? '0px' : inst.offsetHeight + 'px');
   inst && inst.querySelector('.install-x') && inst.querySelector('.install-x').addEventListener('click', () => { inst.hidden = true; setInstallH(); });
   setInstallH(); addEventListener('resize', setInstallH);
-
-  /* menu */
-  const drawer = document.getElementById('drawer'), menuBtn = document.querySelector('.menu-btn');
-  const setMenu = open => {
-    drawer.classList.toggle('is-open', open);
-    menuBtn.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-    (open ? drawer.querySelector('.round[data-close]') : menuBtn).focus();
-  };
-  menuBtn.addEventListener('click', () => setMenu(true));
-  drawer.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setMenu(false); });
 
   /* hero readout counts up to 5" (the ball sits about 5 in from the pin in the photo) */
   const ro = document.querySelector('[data-count]');
@@ -420,6 +382,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   [document.getElementById('hero-cta'), document.querySelector('.foot')].forEach(el => io.observe(el));
 })();
 </script>
-<script src="/shared/teeshot-theme.js?v=13" defer></script>
+<script src="/shared/teeshot-theme.js?v=16" defer></script>
 </body>
 </html>

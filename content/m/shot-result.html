@@ -9,125 +9,193 @@
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/shared/fonts/Archivo-italic.woff2) format("woff2")}
 @font-face{font-family:"Public Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url(/shared/fonts/PublicSans-normal.woff2) format("woff2")}
 :root{
-  --pine:#0B2416; --pine-2:#12351F; --pine-3:#17402A; --pine-deep:#071A0F; --line:#24472F;
-  --fairway:#0B6B2F; --turf:#FFE14D; --flag:#FFE14D;
-  --white:#FFFFFF; --sage:#B5CBBC; --muted:#8FA897;
+  --pine:#062314; --pine-2:#0C3320; --pine-3:#12351F; --pine-deep:#062314; --line:#1E4A30;
+  --fairway:#0B6B2F; --turf:#F5D442; --flag:#F5D442;
+  --white:#FFFFFF; --sage:#D3E3D6; --muted:#9DB8A5;
   --display:"Archivo","Arial Narrow",Impact,sans-serif;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --app:480px; --pad:16px; --head-h:60px; --tabs-h:62px;
+  --app:480px; --pad:16px; --head-h:60px;
   --mow:none;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--pine-deep);color:var(--white);font:400 1rem/1.5 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0;background-image:var(--mow);opacity:.05;pointer-events:none}
 img,svg,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--flag);outline-offset:2px;border-radius:6px}
 [hidden]{display:none!important}
 .app{position:relative;max-width:var(--app);margin:0 auto;min-height:100svh;background:var(--pine);overflow-x:clip;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 90px rgba(0,0,0,.55)}
-.app::before{content:"";position:absolute;left:0;top:0;width:75%;height:300px;background-image:var(--mow);opacity:.08;-webkit-mask-image:radial-gradient(110% 100% at 0 0,#000 20%,transparent 70%);mask-image:radial-gradient(110% 100% at 0 0,#000 20%,transparent 70%);pointer-events:none}
-.display{font-family:var(--display);font-style:italic;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.88;margin:0}
+.display{font-family:var(--display);font-style:italic;font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:1.02;word-spacing:.15em;margin:0}
 .red-word{color:var(--turf)}
-.chy{display:inline-flex;margin:0;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.chy > span{display:flex;align-items:center;gap:5px;font:800 .6875rem/1 var(--body);letter-spacing:.13em;text-transform:uppercase;padding:7px 9px}
-.chy > span:first-child{background:var(--fairway);border-left:4px solid var(--flag)}
-.chy > span:last-child{background:var(--white);color:var(--pine)}
 
 /* header */
-.head{position:sticky;top:0;z-index:20;height:var(--head-h);display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 var(--pad);background:var(--pine);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.head{position:sticky;top:0;z-index:20;height:var(--head-h);display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 var(--pad);background:var(--pine);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .head img{height:22px;width:auto}
-.icon-btn{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1)}
-.icon-btn svg{width:22px;height:22px}
 
-main{position:relative;padding:8px var(--pad) calc(var(--tabs-h) + 30px + env(safe-area-inset-bottom))}
-.topbar{display:flex;align-items:center;justify-content:space-between}
-.back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 0;font-weight:800;font-size:.9375rem;color:var(--sage)}
-.back svg{width:20px;height:20px}
-h1.display{margin-top:12px;font-size:clamp(3rem,15vw,4rem)}
-.meta{margin:8px 0 0;color:var(--sage);font-size:.9375rem}
+main{position:relative;padding:0 var(--pad) calc(32px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:48px}
+.back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 8px 0 0;font-weight:800;font-size:.9375rem;color:var(--white);white-space:nowrap;flex:none}
+.back svg{width:18px;height:18px}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--pine-2);border:1px solid var(--line);font:800 11.5px/1 var(--body);letter-spacing:.03em;text-transform:uppercase;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:68%}
+.eyebrow-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--flag);flex:none}
 
-/* reel */
-.reel{position:relative;margin:16px auto 0;aspect-ratio:9/16;max-height:74svh;border-radius:18px;overflow:hidden;background:var(--pine-3);border:1.5px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.45)}
-.reel video{width:100%;height:100%;object-fit:cover}
-.vbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:30px 10px 10px;background:linear-gradient(180deg,transparent,rgba(7,26,15,.85))}
-.vbtn{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.titlerow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+h1.display{margin:0;font-size:32px;line-height:1.04}
+.sharebtn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:94px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--pine-2);color:var(--white);font:700 14px/1 var(--body);cursor:pointer;white-space:nowrap}
+.sharebtn svg{width:18px;height:18px;flex:none}
+.sharebtn:disabled{opacity:.7;cursor:progress}
+.meta{margin:4px 0 0;color:var(--sage);font-size:14px;font-weight:500}
+
+/* full-bleed reel */
+.reel{position:relative;margin:12px calc(var(--pad) * -1) 0;width:calc(100% + var(--pad) * 2);max-width:none;height:560px;max-height:68svh;border-radius:0;overflow:hidden;background:#000}
+.reel video{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.vbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:rgba(4,18,10,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.vbtn{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(4,18,11,.82);border:1px solid rgba(255,255,255,.45);color:#fff;display:grid;place-items:center}
 .vbtn svg{width:17px;height:17px}
 .track{position:relative;flex:1;height:22px;display:flex;align-items:center;cursor:pointer}
-.track span{position:relative;display:block;width:100%;height:5px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
-.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--turf);color:var(--pine)}
+.track span{position:relative;display:block;width:100%;height:5px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--turf)}
 
-/* stats */
-.stats{margin-top:14px;border-radius:16px;background:var(--pine-2);border:1.5px solid var(--line);overflow:hidden}
-.pin{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 16px 14px;border-bottom:1px solid var(--line)}
-.pin small,.trio small{display:block;font:800 .6875rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--flag)}
-.pin b{display:block;margin-top:8px;font-size:4rem}
-.pin b span{font-size:1.75rem;color:var(--sage)}
-.pin .flag{flex:none;width:52px;height:52px;border-radius:12px;background:var(--fairway);display:grid;place-items:center}
-.pin .flag svg{width:26px;height:26px}
-.trio{display:grid;grid-template-columns:repeat(3,1fr)}
-.trio div{padding:12px 12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
-.trio div + div{border-left:1px solid var(--line)}
-.trio small{color:var(--muted);font-size:.625rem}
-.trio b{font-size:1.75rem}
-.trio b span{font-size:1rem;color:var(--sage)}
+/* shot data compact */
+.sec-h{margin-top:28px;font-size:24px;line-height:1.05}
+.stats{margin-top:10px;padding:14px 16px 12px;border-radius:16px;background:var(--pine-2);border:1px solid var(--line)}
+.pin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pin small{display:block;font:800 12px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pin b{display:block;margin-top:4px;font-size:36px;line-height:1.02}
+.pin b span{font-size:20px;color:var(--sage);font-weight:800}
+.pin .flag{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(245,212,66,.12);color:var(--flag);display:grid;place-items:center}
+.pin .flag svg{width:22px;height:22px}
+.trio{display:grid;grid-template-columns:0.9fr 1.2fr 1.05fr;padding-top:12px}
+.trio > div{padding:0 10px;min-width:0}
+.trio > div:first-child{padding-left:0}
+.trio > div + div{border-left:1px solid var(--line)}
+.trio small{display:block;font:800 11px/1.2 var(--body);letter-spacing:.02em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.trio b{display:block;margin-top:4px;font-size:20px;line-height:1.05;color:var(--sage)}
+.trio b span{font-size:13px;color:var(--muted)}
+.nm-note{margin:8px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
 
-/* cards */
-.rank{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;margin-top:12px;padding:14px;border-radius:16px;background:var(--pine-2);border:1.5px solid var(--line)}
-.rank .ic{width:48px;height:48px;border-radius:12px;background:rgba(255,225,77,.14);display:grid;place-items:center;color:var(--flag)}
-.rank .ic svg{width:24px;height:24px}
-.rank b{display:block;font-weight:800;font-size:1.0625rem}
-.rank small{display:block;color:var(--sage);font-size:.875rem;line-height:1.35}
-.place{text-align:right}
-.place strong{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-stretch:62%;font-size:2rem;line-height:.9}
-.place span{display:block;font-size:.75rem;font-weight:700;color:var(--muted)}
-.coach{position:relative;margin-top:12px;padding:16px 16px 16px 26px;border-radius:16px;background:var(--pine-2);border:1px solid var(--line);overflow:hidden}
-.coach::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:none}
-.coach-top{display:flex;align-items:center;gap:14px}
-.ring{position:relative;flex:none;width:64px;height:64px}
-.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:900;font-stretch:62%;font-size:1.875rem;line-height:1}
-.coach-top small{display:block;font:800 .6875rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--flag)}
-.coach-top strong{display:block;margin-top:4px;font-family:var(--display);font-style:italic;font-weight:900;font-stretch:62%;font-size:1.75rem;line-height:.95;text-transform:uppercase}
-.coach p{margin:12px 0 0;color:var(--sage);font-size:.9375rem}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;padding:0 18px;border-radius:12px;font-weight:800;font-size:1rem}
+/* distinct AI coaching callout */
+.coach{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px;border-radius:18px;background:#0F3D24;border:1.5px solid #F5D442;color:#FFFFFF;text-decoration:none}
+.coach-top{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.ring{position:relative;flex:none;width:60px;height:60px}
+.ring svg{width:60px;height:60px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:900;font-stretch:62%;font-size:24px;line-height:1;color:#F5D442}
+.coach-info{flex:1;min-width:0}
+.coach-top small{display:block;font:800 11.5px/1.25 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#F5D442}
+.coach-top strong{display:block;margin-top:3px;font:800 17px/1.2 var(--body);color:#FFFFFF}
+.coach-sub{margin:3px 0 0;color:#D3E3D6;font-size:13px;line-height:1.35}
+.coach-go{flex:none;width:44px;height:44px;border-radius:12px;background:#F5D442;color:#062314;display:grid;place-items:center}
+.coach-go svg{width:20px;height:20px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;padding:0 18px;border-radius:14px;font-weight:800;font-size:16px}
 .btn svg{width:18px;height:18px}
-.btn-white{margin-top:14px;background:var(--white);color:var(--pine)}
-.btn-red{margin-top:16px;height:56px;font-size:1.0625rem;background:var(--flag);box-shadow:inset 0 -3px 0 rgba(11,36,22,.18);color:var(--pine)}
+.btn-red{margin-top:16px;background:var(--flag);color:#062314}
+
+.shot-note{margin:16px 0;padding:16px;border-radius:14px;background:var(--pine-2);border:1px solid var(--line);color:var(--sage);font-size:15px}
+.shot-note a{color:var(--flag);font-weight:800;text-decoration:underline}
 
 /* toast */
-.toast{position:fixed;z-index:80;left:50%;bottom:calc(var(--tabs-h) + 24px);transform:translate(-50%,20px);padding:12px 16px;border-radius:10px;background:var(--white);color:var(--pine);font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translate(-50%,20px);padding:12px 16px;border-radius:10px;background:var(--white);color:#062314;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* tabs */
-.tabs{position:fixed;z-index:31;left:50%;transform:translateX(-50%);bottom:0;width:min(var(--app),100%);height:calc(var(--tabs-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(3,1fr);background:var(--pine-deep);border-top:1px solid rgba(255,255,255,.08)}
-.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 .75rem/1 var(--body);color:var(--muted)}
-.tabs svg{width:22px;height:22px}
-.tabs a[aria-current="page"]{color:var(--white)}
-.tabs a[aria-current="page"] svg{color:var(--turf)}
-
-/* drawer */
-.sheet{position:fixed;inset:0;z-index:60;display:none}
-.sheet.open{display:block}
-.scrim{position:absolute;inset:0;background:rgba(7,26,15,.7)}
-.drawer .panel{position:absolute;right:max(0px,calc((100vw - var(--app)) / 2));top:0;bottom:0;width:min(320px,86vw);background:var(--pine-2);padding:16px 20px;box-shadow:-20px 0 50px rgba(0,0,0,.5);overflow-y:auto}
-.drawer .top{display:flex;justify-content:flex-end;margin-bottom:4px}
-.who{display:flex;align-items:center;gap:12px;padding:6px 0 18px;border-bottom:1px solid var(--line)}
-.av{width:44px;height:44px;border-radius:50%;background:var(--fairway);display:grid;place-items:center;font-weight:800;font-size:1.125rem}
-.who small{display:block;color:var(--sage);font-size:.8125rem}
-.drawer nav a{display:block;padding:14px 0;font-weight:600;font-size:1.0625rem;border-bottom:1px solid rgba(255,255,255,.07)}
-.drawer nav a[aria-current="page"]{color:var(--turf);font-weight:800}
-.drawer nav a.out{color:var(--sage)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Option B: Immersive Cinema First ===== */
+.app.optb .head{display:none!important}
+.app.optb main{padding:0 0 calc(28px + env(safe-area-inset-bottom))}
+.app.optb .reel{
+  position:relative;margin:0;width:100%;max-width:none;height:auto;max-height:none;
+  aspect-ratio:9/16;border-radius:0;overflow:hidden;background:#000;
+}
+.app.optb .reel video,
+.app.optb .reel.reel--camera video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;
+}
+.app.optb .reel.reel--camera{aspect-ratio:9/16;height:auto}
+.vback,.vmenu{
+  position:absolute;top:12px;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(4,18,10,.72);
+  border:1px solid rgba(255,255,255,.28);color:#fff;z-index:4;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:0;
+}
+.vback{left:12px}
+.vmenu{right:12px}
+.vback svg,.vmenu svg{width:22px;height:22px}
+.app.optb .vbar{
+  left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;align-items:stretch;gap:0;
+  padding:8px 8px 6px;border-radius:16px;background:rgba(4,18,10,.82);
+  border:1px solid rgba(255,255,255,.22);color:#fff;
+}
+.app.optb .seek{display:flex;align-items:center;gap:10px;height:28px;padding:0 6px}
+.app.optb .vtime{font-size:12px;font-weight:700;color:#fff;letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.app.optb .track{position:relative;flex:1;height:22px;display:flex;align-items:center;cursor:pointer}
+.app.optb .track span{position:relative;display:block;width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.38);overflow:visible}
+.app.optb .track i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:#FFE14D}
+.app.optb .track b.thumb{position:absolute;top:50%;left:0;width:16px;height:16px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 2px rgba(4,18,10,.6);pointer-events:none}
+.app.optb .crow{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.app.optb .cgrp{display:flex;gap:2px}
+.app.optb .vbtn{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:#fff}
+.app.optb .vbtn svg{width:20px;height:20px}
+.app.optb #rv-play{background:#fff;color:#0E2418;border-radius:50%}
+.app.optb .sheet{
+  position:relative;z-index:2;margin-top:0;border-radius:20px 20px 0 0;
+  background:#0C3320;box-shadow:0 -1px 0 #1E4A30;padding:16px 0 0;
+}
+.app.optb .sheet-top{padding:0 16px}
+.app.optb .eyebrow-pill{
+  display:inline-flex;align-items:center;gap:6px;height:26px;margin-top:0;padding:0 12px;
+  border-radius:999px;background:#0C3320;border:1px solid #1E4A30;
+  font:800 12px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;max-width:100%;
+}
+.app.optb .eyebrow-pill .dot{width:7px;height:7px;background:#F5D442}
+.app.optb .titlerow{margin-top:10px;padding:0 16px}
+.app.optb h1.display{font-size:32px;line-height:1.04}
+.app.optb .sharebtn{
+  width:44px;height:44px;min-width:44px;padding:0;border-radius:12px;
+  border:1.5px solid #33663F;background:#062314;color:#fff;
+}
+.app.optb .sharebtn svg{width:20px;height:20px}
+.app.optb .meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  margin:6px 16px 0;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:#D3E3D6;
+}
+.app.optb .meta .course{color:#fff;font-weight:700}
+.app.optb .meta .sep{color:#B3C9B8}
+.app.optb .sec-h{margin:18px 16px 0;font-size:24px}
+.app.optb .stats{margin:10px 16px 0;background:#0C3320}
+.app.optb .coach{margin:14px 16px 0}
+.app.optb .btn-red{margin:16px 16px 0;width:calc(100% - 32px)}
+.app.optb .shot-note{margin:16px}
+html[data-theme="light"] .app.optb .sheet{background:#fff;box-shadow:0 -1px 0 #DCE4DE}
+html[data-theme="light"] .app.optb .eyebrow-pill{background:#fff!important;border-color:#DCE4DE!important;color:#0E2418!important}
+html[data-theme="light"] .app.optb .eyebrow-pill .dot{background:#0B6B2F!important}
+html[data-theme="light"] .app.optb .sharebtn{background:#F4F7F5!important;border-color:#B9C8BE!important;color:#0E2418!important}
+html[data-theme="light"] .app.optb .stats{background:#F4F7F5!important;border-color:#DCE4DE}
+html[data-theme="light"] .app.optb .meta{color:#3B5145}
+html[data-theme="light"] .app.optb .meta .course{color:#0E2418}
+html[data-theme="light"] .app.optb{background:#F4F7F5}
+
+/* Option B loading: video stage from y=0, sheet below */
+.optb-skel{display:flex;flex-direction:column;margin:0;gap:0}
+.optb-skel[hidden]{display:none!important}
+.optb-skel-video{
+  position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;background:#000;
+}
+.optb-skel-video .ts-skel-bleed{
+  position:absolute;inset:0;margin:0;width:100%;height:100%;max-height:none;
+}
+.optb-skel-video .vback,.optb-skel-video .vmenu{pointer-events:none}
+.optb-skel-sheet{padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px}
+.optb-skel-sheet .ts-skel-titlerow{margin-top:2px}
+
+
+#shot-skel:not([hidden]) ~ #shot-stage{display:none!important}
 </style>
 <script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
-<link rel="stylesheet" href="/shared/teeshot-theme.css?v=13">
+<link rel="stylesheet" href="/shared/teeshot-theme.css?v=14">
 </head>
 <body data-section="mobile" data-page="shot-result">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3.5 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -137,125 +205,149 @@ h1.display{margin-top:12px;font-size:clamp(3rem,15vw,4rem)}
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M7 21.5V2.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M7.9 2.9L18.5 7.2 7.9 11.5z" fill="#fff"/></symbol>
-  <symbol id="i-rank" viewBox="0 0 24 24"><path d="M4 20h16M6 20v-6h4v6M10 20V8h4v12M14 20v-9h4v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></symbol>
-  <symbol id="i-board" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M7 21.5V2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.9 2.9L18.5 7.2 7.9 11.5z" fill="currentColor"/></symbol>
 </svg>
 
-<div class="app">
+<div class="app optb">
 <header class="head">
-  <a href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width="640" height="118"></a>
-  <button class="icon-btn" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <a href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22"></a>
+  <div data-ts-mobile-nav></div>
 </header>
 
 <main>
-  <div class="topbar">
-    <a class="back" href="/m/my-swings.html"><svg aria-hidden="true"><use href="#i-left"/></svg>Back</a>
-    <button class="icon-btn" type="button" id="share" aria-label="Share this swing"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
-  </div>
-  <p class="chy"><span>Tee shot</span><span></span></p>
-  <h1 class="display">Your <span class="red-word">shot</span></h1>
-  <p class="meta"></p>
-
-  <div class="reel">
-    <video id="rv" muted loop playsinline preload="metadata" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay"></video>
-    <div class="vbar">
-      <button class="vbtn" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
-      <div class="track" id="rv-track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><i id="rv-bar"></i></span></div>
-      <button class="vbtn" type="button" id="rv-sound" aria-label="Turn sound on"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
-      <button class="vbtn" type="button" id="rv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
-    </div>
-  </div>
-
-  <section class="stats" aria-label="Shot data">
-    <div class="pin">
-      <div><small>Distance to pin</small><b class="display">—</b></div>
-      <span class="flag" aria-hidden="true"><svg><use href="#i-flag"/></svg></span>
-    </div>
-    <div class="trio">
-      <div><small>Ball speed</small><b class="display">—</b></div>
-      <div><small>Total distance</small><b class="display">—</b></div>
-      <div><small>Launch angle</small><b class="display">—</b></div>
-    </div>
-  </section>
-
-  <a class="rank" href="/m/leaderboard.html">
-    <span class="ic" aria-hidden="true"><svg><use href="#i-rank"/></svg></span>
-    <span><b>See today’s ranking</b><small>Where you stand against today’s players</small></span>
-  </a>
-
-  <section class="coach" hidden aria-labelledby="coach-title">
-    <div class="coach-top">
-      <div class="ring" role="img" aria-label="Swing score">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="#24472F" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="#FFE14D" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 169.65"/></svg>
-        <b aria-hidden="true"></b>
+  <div id="shot-skel" class="optb-skel" role="status" aria-label="Loading your shot">
+    <div class="optb-skel-video">
+      <div class="ts-skel-bleed" aria-hidden="true"></div>
+      <span class="vback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></span>
+      <span class="vmenu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+      <div class="ts-skel-status">
+        <span class="ts-skel-spin" aria-hidden="true"></span>
+        <div><b>Loading your shot…</b><small>Fetching the video and shot data</small></div>
       </div>
-      <div><small>AI Coach · Ready</small><strong id="coach-title">Your swing score</strong></div>
     </div>
-    <p>Your tips, drills, and coaching video for this swing.</p>
-    <a class="btn btn-white" href="/m/coaching.html">See your AI coaching results <svg aria-hidden="true"><use href="#i-right"/></svg></a>
-  </section>
+    <div class="sheet optb-skel-sheet">
+      <span class="ts-shimmer ts-shimmer-pill" style="height:26px;width:220px"></span>
+      <div class="ts-skel-titlerow">
+        <span class="ts-shimmer" style="height:34px;width:168px"></span>
+        <span class="ts-shimmer" style="height:44px;width:44px;border-radius:12px"></span>
+      </div>
+      <span class="ts-shimmer" style="height:14px;width:180px"></span>
+    </div>
+  </div>
 
-  <a class="btn btn-red" href="/m/play.html">Enter Contest <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <div id="shot-stage" class="reel">
+    <video id="rv" muted loop playsinline preload="metadata" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay"></video>
+    <a class="vback" href="/m/my-swings" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <button class="vmenu" type="button" id="shot-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="vbar ctrls">
+      <div class="seek">
+        <span class="vtime" id="rv-cur">0:00</span>
+        <div class="track" id="rv-track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><i id="rv-bar"></i></span><b class="thumb" id="rv-thumb" aria-hidden="true"></b></div>
+        <span class="vtime" id="rv-dur">0:00</span>
+      </div>
+      <div class="crow">
+        <button class="vbtn" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
+        <div class="cgrp">
+          <button class="vbtn" type="button" id="rv-sound" aria-label="Turn sound on"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
+          <button class="vbtn" type="button" id="rv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="shot-data" class="sheet" hidden>
+    <div class="sheet-top">
+      <span class="eyebrow-pill" id="shot-pill"><i class="dot" aria-hidden="true"></i><span id="shot-pill-text">Tee shot</span></span>
+    </div>
+    <div class="titlerow">
+      <h1 class="display">Your <span class="red-word">shot</span></h1>
+      <button class="sharebtn" type="button" id="share" aria-label="Share this shot"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
+    </div>
+    <p class="meta"></p>
+
+    <h2 class="display sec-h">Shot <span class="red-word">data</span></h2>
+    <section class="stats" aria-label="Shot data">
+      <div class="pin">
+        <div><small>Distance to pin</small><b class="display"></b></div>
+        <span class="flag" aria-hidden="true"><svg><use href="#i-flag"/></svg></span>
+      </div>
+      <div class="trio">
+        <div><small>Ball speed</small><b class="display">—</b></div>
+        <div><small>Total distance</small><b class="display">—</b></div>
+        <div><small>Launch angle</small><b class="display">—</b></div>
+      </div>
+      <p class="nm-note">Not measured on this shot</p>
+    </section>
+
+    <a class="coach coachcta" href="/m/coaching.html" hidden aria-labelledby="coach-title">
+      <div class="coach-top">
+        <div class="ring" role="img" aria-label="Swing score">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="#1E4A30" stroke-width="5"/><circle cx="30" cy="30" r="25" fill="none" stroke="#FFE14D" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 157.08"/></svg>
+          <b aria-hidden="true"></b>
+        </div>
+        <div class="coach-info">
+          <small>AI Coaching Ready</small>
+          <strong id="coach-title">Your swing score</strong>
+          <p class="coach-sub">Tips, drills and coaching video for this swing</p>
+        </div>
+      </div>
+      <span class="coach-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+    </a>
+
+    <a class="btn btn-red" href="/m/play.html">Enter Contest <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
 </main>
 
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
-</div>
-
-<!-- menu -->
-<div class="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="scrim" data-close></div>
-  <div class="panel">
-    <div class="top"><button class="icon-btn" type="button" aria-label="Close menu" data-close><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <div class="who"><span class="av" aria-hidden="true">A</span><span><b>Alex M</b><small>Signed in</small></span></div>
-    <nav aria-label="Menu">
-      <a href="/m/play.html">Play</a><a href="/m/my-swings.html" aria-current="page">My Swings</a><a href="/m/my-wins.html">My Wins</a><a href="/m/how-to-play.html">How to play</a><a href="/m/find-course.html">Find a Course</a><a href="/m/leaderboard.html">Leaderboard</a><a href="/m/support.html">Support</a><a class="out" href="/m/login.html">Log out</a>
-    </nav>
-  </div>
 </div>
 
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const v = $('rv'), play = $('rv-play'), snd = $('rv-sound');
+  const v = $('rv'), play = $('rv-play'), sound = $('rv-sound'), full = $('rv-full'), bar = $('rv-bar'), track = $('rv-track');
+  if (!v || !play) return;
   let userPaused = calm;
-  const ico = (b, id, label) => { b.innerHTML = `<svg aria-hidden="true"><use href="#${id}"/></svg>`; b.setAttribute('aria-label', label); };
-  const sync = () => ico(play, v.paused ? 'i-tri' : 'i-pause', v.paused ? 'Play video' : 'Pause video');
-  v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+  const sync = () => {
+    const p = !v.paused;
+    play.setAttribute('aria-label', p ? 'Pause video' : 'Play video');
+    play.innerHTML = '<svg aria-hidden="true"><use href="#' + (p ? 'i-pause' : 'i-tri') + '"/></svg>';
+  };
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  v.addEventListener('timeupdate', () => {
+    if (!v.duration) return;
+    const p = (v.currentTime / v.duration) * 100;
+    const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+    const cur = $('rv-cur'), dur = $('rv-dur'); if (cur) cur.textContent = fmt(v.currentTime); if (dur) dur.textContent = fmt(v.duration);
+    bar.style.width = p + '%';
+    const thumb = $('rv-thumb'); if (thumb) thumb.style.left = p + '%';
+    track.setAttribute('aria-valuenow', Math.round(p));
+  });
   play.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
   v.addEventListener('click', () => play.click());
-  snd.addEventListener('click', () => { v.muted = !v.muted; ico(snd, v.muted ? 'i-mute' : 'i-sound', v.muted ? 'Turn sound on' : 'Turn sound off'); if (!v.muted && v.paused) { userPaused = false; v.play().catch(() => {}); } });
-  $('rv-full').addEventListener('click', () => { const f = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (f) f.call(v); });
-  /* progress + seek */
-  const track = $('rv-track');
-  v.addEventListener('timeupdate', () => { if (!v.duration) return; const p = v.currentTime / v.duration * 100; $('rv-bar').style.width = p + '%'; track.setAttribute('aria-valuenow', Math.round(p)); });
+  sound.addEventListener('click', () => {
+    v.muted = !v.muted;
+    sound.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Mute video');
+    sound.innerHTML = '<svg aria-hidden="true"><use href="#' + (v.muted ? 'i-mute' : 'i-sound') + '"/></svg>';
+  });
+  full.addEventListener('click', () => { const f = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (f) f.call(v); });
   const seekTo = x => { const r = track.getBoundingClientRect(); if (v.duration) v.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * v.duration; };
   track.addEventListener('click', e => seekTo(e.clientX));
   track.addEventListener('keydown', e => { if (!v.duration) return; const d = e.key === 'ArrowRight' ? 2 : e.key === 'ArrowLeft' ? -2 : 0; if (d) { v.currentTime = Math.min(Math.max(v.currentTime + d, 0), v.duration); e.preventDefault(); } });
-  /* plays (muted) while on screen */
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !userPaused) v.play().catch(() => {}); else if (!e.isIntersecting && !v.paused) v.pause(); }), {threshold: .4}).observe(v);
-
-  /* share */
-  let tt;
-  const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); };
-  $('share').addEventListener('click', async () => {
-    const data = {title: 'My TeeShot.ai shot', url: location.href};
-    if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(data.url); toast('Link copied'); } catch (e) { toast('Could not share. Copy the link from your browser.'); }
-  });
-
-  /* menu */
-  let lastFocus = null;
-  const open = s => { lastFocus = document.activeElement; s.classList.add('open'); document.body.style.overflow = 'hidden'; s.querySelector('[data-close].icon-btn').focus(); $('open-menu').setAttribute('aria-expanded', 'true'); };
-  const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; $('open-menu').setAttribute('aria-expanded', 'false'); if (lastFocus) lastFocus.focus(); };
-  $('drawer').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close($('drawer'))));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && $('drawer').classList.contains('open')) close($('drawer')); });
-  $('open-menu').addEventListener('click', () => open($('drawer')));
+  sync();
 })();
 </script>
-<script src="/shared/teeshot-theme.js?v=13" defer></script>
+<script>
+(() => {
+  const btn = document.getElementById('shot-menu');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const menu = document.getElementById('ts-menu-btn');
+    if (menu) menu.click();
+  });
+})();
+</script>
+<script src="/shared/teeshot-theme.js?v=16" defer></script>
 </body>
 </html>

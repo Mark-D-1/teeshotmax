@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { MySwingsListSkeleton } from "@/components/screens/my-swings-skeleton";
 import { TpPlayShell } from "@/components/tp-play/tp-play-shell";
 import { TeeshotLoader } from "@/components/ui/teeshot-loader";
 import { api } from "@/lib/api";
@@ -101,6 +102,9 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
         <p>{subtitle}</p>
       </div>
 
+      {variant === "m" && state.status === "loading" ? <MySwingsListSkeleton /> : null}
+
+      {variant === "m" && !wins?.total ? null : (
       <div className="px">
         <Link
           className="card wins won"
@@ -126,6 +130,7 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
           <span className="link">My wins</span>
         </Link>
       </div>
+      )}
 
       {chips && chips.all > 0 ? (
         <div className="chips mt4" role="tablist" aria-label="Filter swings">
@@ -151,9 +156,9 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
         </div>
       ) : null}
 
-      <div className="px mt4">
+      <div className="px mt4" hidden={variant === "m" && state.status === "loading"}>
         <div className="group">
-          {state.status === "loading" ? <TeeshotLoader label="Loading your swings…" /> : null}
+          {variant === "web" && state.status === "loading" ? <TeeshotLoader label="Loading your swings…" /> : null}
           {state.status === "error" ? (
             <p className="small muted">{state.message}</p>
           ) : null}

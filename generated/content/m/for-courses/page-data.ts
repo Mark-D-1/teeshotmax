@@ -4,8 +4,8 @@ export const description = "Camera stations on one par 3 run paid skill contests
 export const bodyClass = "anim";
 export const section = "mobile";
 export const pageId = "for-courses";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13"] as const;
-export const externalScripts = ["/shared/teeshot-theme.js?v=13"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14"] as const;
+export const externalScripts = ["/shared/teeshot-theme.js?v=16"] as const;
 export const inlineStyles: string[] = [
   `
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/shared/fonts/Archivo-italic.woff2) format("woff2")}
@@ -384,11 +384,6 @@ export const inlineScripts: string[] = [
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
-  const drawer = $('drawer'), menuBtn = document.querySelector('.menu-btn');
-  const setMenu = open => { drawer.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; (open ? drawer.querySelector('.round') : menuBtn).focus(); };
-  menuBtn.addEventListener('click', () => setMenu(true));
-  drawer.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setMenu(false); });
 
   const ro = document.querySelector('[data-count]');
   const fmtIn = n => n < 12 ? \`\${n}″\` : \`\${Math.floor(n / 12)}′ \${n % 12}″\`;

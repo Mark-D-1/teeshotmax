@@ -60,6 +60,8 @@ export const clearUserId = () => {
 
 export const clearSession = () => {
   clearUserId()
+  window.localStorage.removeItem("teeshot_profile")
+  document.cookie = "teeshot_authed=; path=/; max-age=0"
   clearEntry()
   clearEnrollment()
 }

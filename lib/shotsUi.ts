@@ -504,9 +504,13 @@ export const formatShotPayoutValue = (shot: Shot | null | undefined) => {
   return formatMoney(shot.potentialPayout)
 }
 
+/** The one date shown for a swing: when it was captured (processing can finish the next day). */
+export const shotDateIso = (shot: Pick<Shot, "createdAt" | "processedAt">) =>
+  shot.createdAt || shot.processedAt
+
 export const formatShotProcessedLabel = (shot: Shot | null | undefined) => {
   if (!shot) return "—"
-  const iso = shot.processedAt || shot.createdAt
+  const iso = shotDateIso(shot)
   if (!iso) return "—"
   return new Date(iso).toLocaleDateString("en-US", {
     month: "short",

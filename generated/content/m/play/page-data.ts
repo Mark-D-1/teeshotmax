@@ -4,8 +4,8 @@ export const description = "";
 export const bodyClass = "tp-play-body";
 export const section = "mobile";
 export const pageId = "play";
-export const stylesheetHrefs = ["/shared/tp-play.css?v=11","/shared/teeshot-theme.css?v=13"] as const;
-export const externalScripts = ["/shared/teeshot-theme.js?v=13"] as const;
+export const stylesheetHrefs = ["/shared/tp-play.css?v=11","/shared/teeshot-theme.css?v=14"] as const;
+export const externalScripts = ["/shared/teeshot-theme.js?v=16"] as const;
 export const inlineStyles: string[] = [
 
 ];
@@ -37,6 +37,9 @@ export const inlineScripts: string[] = [
       c.setAttribute('aria-checked',on?'true':'false');
       c.setAttribute('aria-expanded',on?'true':'false');
       var gx=c.querySelector('.gx'); if(gx) gx.setAttribute('aria-hidden',on?'false':'true');
+      if(gx) gx.inert=!on;
+      var note=c.querySelector('.gsel span');
+      if(note) note.textContent=(on?'Selected · ':'Not selected · ')+note.textContent.replace(/^(Not selected|Selected) · /,'');
       if(on){n++;total+=(g.id==='hio'?entry:g.price);codes+='<span class="code" title="'+g.label+'">'+g.code+'</span>';}
     });
     var hio=cards.hio;
@@ -57,7 +60,7 @@ export const inlineScripts: string[] = [
     warn.hidden=!under;
     bar.classList.toggle('tp-under-min',under);
     if(n>0 && !under){
-      btn=document.createElement('a'); btn.href=(document.body.dataset.section==='web'?'/web/':'/m/')+'checkout.html'; btn.className='btn btn-cta';
+      btn=document.createElement('a'); btn.href=(document.body.dataset.section==='web'?'/web/':'/m/')+'checkout'; btn.className='btn btn-cta';
       btn.innerHTML='Enter Contest <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     }else{
       btn=document.createElement('span'); btn.className='btn'; btn.setAttribute('aria-disabled','true'); btn.style.cssText='width:auto;padding:0 22px';
@@ -93,13 +96,9 @@ export const inlineScripts: string[] = [
 `,
   `
 (() => {
-  const drawer = document.getElementById('drawer');
-  const btn = document.getElementById('open-menu');
   let lastFocus = null;
   const open = s => { lastFocus = document.activeElement; s.classList.add('open'); document.body.style.overflow = 'hidden'; };
-  const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; if (s === drawer && btn) btn.setAttribute('aria-expanded','false'); };
-  btn.addEventListener('click', () => { btn.setAttribute('aria-expanded','true'); open(drawer); });
-  drawer.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close(drawer)));
+  const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; };
   const cs = document.getElementById('course-sheet');
   document.getElementById('open-course').addEventListener('click', () => open(cs));
   cs.querySelectorAll('[data-close-sheet]').forEach(b => b.addEventListener('click', () => close(cs)));

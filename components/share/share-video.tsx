@@ -40,7 +40,10 @@ export function ShareVideo({
   const [canShare, setCanShare] = useState<boolean | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [percent, setPercent] = useState<number | null>(null);
+  /** Set only when something the player tapped went wrong. */
   const [failed, setFailed] = useState(false);
+  /** The background preload failed (CORS, offline…): not an error to show. */
+  const [preloadFailed, setPreloadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -51,6 +54,7 @@ export function ShareVideo({
     setFile(null);
     setPercent(null);
     setFailed(false);
+    setPreloadFailed(false);
     if (!videoUrl || !canShare) return;
     const controller = new AbortController();
     void downloadWithRefetch(
@@ -61,7 +65,7 @@ export function ShareVideo({
     )
       .then(setFile)
       .catch((error: Error) => {
-        if (error.name !== "AbortError") setFailed(true);
+        if (error.name !== "AbortError") setPreloadFailed(true);
       });
     return () => controller.abort();
   }, [videoUrl, canShare, attempt, onRefetchUrl]);
@@ -114,7 +118,7 @@ export function ShareVideo({
     );
   }
 
-  if (canShare) {
+  if (canShare && !preloadFailed) {
     return (
       <div className={`share-video ${className}`.trim()}>
         <button

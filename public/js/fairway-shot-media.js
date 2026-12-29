@@ -228,7 +228,7 @@
     if (course) parts.push(course);
     if (shot.holeNumber != null) parts.push("Hole " + shot.holeNumber);
     if (shot.par != null) parts.push("Par " + shot.par);
-    var when = shot.processedAt || shot.createdAt;
+    var when = shot.createdAt || shot.processedAt;
     if (when) {
       try {
         parts.push(
@@ -595,7 +595,7 @@
     var thumbUrl =
       findUrl(shot, "coach_thumbnail") ||
       findUrl(shot, "launch_thumbnail") ||
-      "/assets/img/coach-setup.jpg";
+      "";
     var videoUrl = gate.videoUrl || "";
 
     var STEPS =
@@ -752,6 +752,9 @@
 
     return {
       STEPS: STEPS,
+      hasPositions: yvp.length > 0,
+      hasDrills: drills.length > 0,
+      narrative: narrative,
       POS: POS,
       TIPS: TIPS,
       DRILLS: DRILLS,
@@ -811,7 +814,7 @@
   function formatSwingsWhen(shot) {
     var hole =
       shot && shot.holeNumber != null ? "Hole " + shot.holeNumber : "Swing";
-    var when = shot && (shot.processedAt || shot.createdAt);
+    var when = shot && (shot.createdAt || shot.processedAt);
     if (!when) return hole;
     try {
       return (

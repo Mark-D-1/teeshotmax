@@ -3,6 +3,7 @@ import {
   isShotProcessing,
   pickListPosterUrl,
   shotShowsYouWon,
+  shotDateIso,
 } from "@/lib/shotsUi";
 import { formatMoney } from "@/lib/storage";
 
@@ -23,7 +24,7 @@ export type SwingsRowView = {
 function formatWhen(shot: Shot): string {
   const hole =
     shot.holeNumber != null ? `Hole ${shot.holeNumber}` : "Swing";
-  const iso = shot.processedAt || shot.createdAt;
+  const iso = shotDateIso(shot);
   if (!iso) return hole;
   const dt = new Date(iso);
   const tail = dt.toLocaleDateString("en-US", {
@@ -109,14 +110,14 @@ export function buildSwingsRowView(
 
 export function groupSwingsByMonth(shots: Shot[]) {
   const sorted = [...shots].sort((a, b) => {
-    const ta = new Date(a.processedAt || a.createdAt || 0).getTime();
-    const tb = new Date(b.processedAt || b.createdAt || 0).getTime();
+    const ta = new Date(shotDateIso(a) || 0).getTime();
+    const tb = new Date(shotDateIso(b) || 0).getTime();
     return tb - ta;
   });
   const groups: { month: string; shots: Shot[] }[] = [];
   let current = "";
   for (const shot of sorted) {
-    const mk = monthKey(shot.processedAt || shot.createdAt);
+    const mk = monthKey(shotDateIso(shot));
     if (mk !== current) {
       groups.push({ month: mk, shots: [] });
       current = mk;
@@ -143,6 +144,7 @@ export function winsCardFromRows(rows: SwingsRowView[]) {
     if (m) totalPayout += Number(m[1].replace(/,/g, "")) || 0;
   });
   return {
+    total: totalPayout,
     amount: totalPayout > 0 ? formatMoney(totalPayout) : won.length ? "—" : "$0",
     meta:
       won.length === 0

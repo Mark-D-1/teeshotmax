@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { MobileNav } from "@/components/mobile/mobile-nav";
 import type { Section } from "@/lib/section-paths";
 import { basePath } from "@/lib/section-paths";
 
@@ -106,18 +107,23 @@ export function TpPlayShell({
     </svg>
     <div className="tp-play swings-screen" id="tp-play">
       <header className="top">
-        <Link href={variant === "m" ? "/m" : "/web"} aria-label="TeeShot home">
+        <a href={b} aria-label="TeeShot home">
           <img
-            className="logo logo-light"
+            className={`${variant === "m" ? "ts-logo " : ""}logo logo-light`}
             src="/media/logo-original-light.png"
             alt="TeeShot.ai"
+            width={119}
+            height={22}
           />
           <img
-            className="logo logo-dark"
+            className={`${variant === "m" ? "ts-logo " : ""}logo logo-dark`}
             src="/media/logo-original-dark.png"
             alt="TeeShot.ai"
+            width={119}
+            height={22}
           />
-        </Link>
+        </a>
+        {variant === "m" ? <MobileNav /> : (
         <div className="right">
           <Link className="hplay ts-head-play" href={`${b}/play`}>
             Play{" "}
@@ -154,18 +160,19 @@ export function TpPlayShell({
             </svg>
           </button>
         </div>
+        )}
       </header>
 
       <main className="scroll">{children}</main>
 
       <nav className="tabs" aria-label="Main">
-        <Link className={`tab${activeTab === "play" ? " on" : ""}`} href={`${b}/play`}>
+        <a className={`tab${activeTab === "play" ? " on" : ""}`} href={`${b}/play`}>
           <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
             <circle cx={12} cy={12} r={9} />
             <path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" />
           </svg>
           <span>Play</span>
-        </Link>
+        </a>
         <Link
           className={`tab${activeTab === "swings" ? " on" : ""}`}
           href={`${b}/my-swings`}
@@ -177,14 +184,15 @@ export function TpPlayShell({
           </svg>
           <span>Swings</span>
         </Link>
-        <Link className={`tab${activeTab === "leaderboard" ? " on" : ""}`} href={`${b}/leaderboard`}>
+        <a className={`tab${activeTab === "leaderboard" ? " on" : ""}`} href={`${b}/leaderboard`}>
           <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
             <path d="M7 21V11M12 21V5M17 21v-7" />
           </svg>
           <span>Leaderboard</span>
-        </Link>
+        </a>
       </nav>
 
+      {variant === "m" ? null : (
       <div
         className={`sheet drawer${menuOpen ? " open" : ""}`}
         id="drawer"
@@ -296,6 +304,7 @@ export function TpPlayShell({
           </nav>
         </div>
       </div>
+      )}
     </div>
   </>
   );

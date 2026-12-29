@@ -2,6 +2,7 @@
 /* eslint-disable */
 /* Auto-generated from content/m/index.html. Do not edit by hand; run npm run generate. */
 import React from "react";
+import { MobileNav } from "@/components/mobile/mobile-nav";
 
 export default function MIndexContent() {
   return (
@@ -21,11 +22,8 @@ export default function MIndexContent() {
         <div className="app">
           <a className="sr-only" href="#main">Skip to content</a>
           <header className="head">
-            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width={640} height={118} /></a>
-            <div className="head-right">
-              <a className="login ts-head-play" href="/m/play">Play <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-              <button className="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
-            </div>
+            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} /><img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} /></a>
+            <MobileNav />
           </header>
           <main id="main">
             {/* ================= hero ================= */}
@@ -80,7 +78,7 @@ export default function MIndexContent() {
           </main>
           {/* ================= footer ================= */}
           <footer className="foot">
-            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width={640} height={118} loading="lazy" /></a>
+            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} loading="lazy" /><img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} loading="lazy" /></a>
             <div className="foot-grid">
               <div><h4>Play</h4><ul>
                   <li><a href="/m/how-to-play">How to play</a></li>
@@ -96,32 +94,10 @@ export default function MIndexContent() {
                   <li><a href="/m/my-wins">My Wins</a></li>
                   <li><a href="/m/login">Account</a></li></ul></div>
               <div><h4>Legal</h4><ul>
-                  <li><a href="/m/support">Help &amp; Support</a></li>
-                  <li><a href="#">Terms &amp; Conditions</a></li>
-                  <li><a href="#">Privacy Policy</a></li></ul></div>
+                  <li><a href="/m/support">Help &amp; Support</a></li></ul></div>
             </div>
             <p className="foot-base">© 2026 TeeShot.ai. Patent pending. Players must be 16+.</p>
           </footer>
-        </div>
-        <div className="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="drawer-scrim" data-close="" />
-          <aside className="drawer-panel">
-            <div className="drawer-top">
-              <img src="/media/logo-original-dark.png" alt="TeeShot.ai" style={{height: 22, width: 'auto'}} />
-              <button className="round" type="button" aria-label="Close menu" data-close=""><svg aria-hidden="true"><use href="#i-x" /></svg></button>
-            </div>
-            <div className="guest"><span className="guest-badge" aria-hidden="true">G</span><div><strong>Guest</strong><span>Log in to play</span></div></div>
-            <nav aria-label="Menu">
-              <a href="/m/play">Play</a>
-              <a href="/m/my-swings">My Swings</a>
-              <a href="/m/my-wins">My Wins</a>
-              <a href="/m/how-to-play">How to play</a>
-              <a href="/m/find-course">Find a Course</a>
-              <a href="/m/leaderboard">Leaderboard</a>
-              <a href="/m/support">Support</a>
-            </nav>
-            <a className="btn btn-flag" href="/m/login">Log in</a>
-          </aside>
         </div>
       </div>
       

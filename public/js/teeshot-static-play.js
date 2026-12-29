@@ -42,9 +42,7 @@
       try {
         sessionStorage.setItem("teeshot_checkout", JSON.stringify(sel));
       } catch (err) {}
-      var base =
-        document.body.dataset.section === "m" ? "/m/checkout" : "/web/checkout";
-      location.href = base;
+      location.href = (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web") + "/checkout";
     },
     true,
   );

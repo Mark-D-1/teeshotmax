@@ -83,6 +83,8 @@
   };
 
   const mountToggles = () => {
+    // mobile has its theme switch inside the menu (components/mobile/mobile-nav.tsx)
+    if (/^\/m(\/|$)/.test(location.pathname)) return;
     document.querySelectorAll('footer.foot, footer.site-foot').forEach((foot) => {
       if (foot.querySelector('.ts-theme-toggle')) return;
       const wrap = document.createElement('div');

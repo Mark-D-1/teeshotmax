@@ -379,7 +379,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </style>
 <script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
 <script>(function(){var d=document.documentElement;d.classList.add('ts-hero-wait');var done=function(){d.classList.remove('ts-hero-wait');};var start=function(){var img=document.querySelector('.hero .stage img');if(!img){done();return;}if(img.complete&&img.naturalWidth>0){done();return;}if(img.decode){img.decode().then(done,function(){img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});});}else{img.addEventListener('load',done,{once:true});img.addEventListener('error',done,{once:true});}setTimeout(done,6000);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();})();</script>
-<link rel="stylesheet" href="/shared/teeshot-theme.css?v=13">
+<link rel="stylesheet" href="/shared/teeshot-theme.css?v=14">
 </head>
 <body class="anim" data-section="mobile" data-page="for-courses">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -395,8 +395,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <div class="app">
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="head">
-  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width="640" height="118"><span>For golf<br>courses</span></a>
-  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22"><span>For golf<br>courses</span></a>
+  <div data-ts-mobile-nav></div>
 </header>
 
 <main id="main">
@@ -527,36 +527,23 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 </main>
 
 <footer class="foot">
-  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width="640" height="118" loading="lazy"></a>
+  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22" loading="lazy"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22" loading="lazy"></a>
   <div class="foot-grid">
     <div><h4>Play</h4><ul><li><a href="/m/how-to-play.html">How to play</a></li><li><a href="/m/">Games</a></li><li><a href="/m/leaderboard.html">Leaderboard</a></li></ul></div>
     <div><h4>Partners</h4><ul><li><a href="#main">For Golf Courses</a></li><li><a href="/m/for-courses.html">For Tournaments</a></li>
       <li><a href="/portal/">Course Portal</a></li></ul></div>
     <div><h4>Your account</h4><ul><li><a href="/m/my-swings.html">My Swings</a></li><li><a href="/m/my-wins.html">My Wins</a></li><li><a href="/m/login.html">Account</a></li></ul></div>
-    <div><h4>Legal</h4><ul><li><a href="/m/support.html">Help &amp; Support</a></li><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/m/support.html">Help &amp; Support</a></li></ul></div>
   </div>
   <p class="foot-base">© 2026 TeeShot.ai. Patent pending. Players must be 16+.</p>
 </footer>
 <div class="dock" id="dock" aria-hidden="true"><a class="btn btn-red btn-block" href="#demo" tabindex="-1">Book a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 </div>
 
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="drawer-scrim" data-close></div>
-  <aside class="drawer-panel">
-    <div class="drawer-top"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" style="height:22px;width:auto"><button class="round" type="button" aria-label="Close menu" data-close><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <nav aria-label="Menu"><a href="#why" data-close>Why now</a><a href="#how" data-close>How it works</a><a href="#earn" data-close>How you earn</a><a href="#math" data-close>Run your numbers</a><a href="#offer" data-close>The offer</a><a href="#faq" data-close>FAQ</a><a href="/media/TeeShotAI_ForCourses_OnePage_Summary.pdf" download>One-page summary (PDF)</a><a href="/m/">For golfers</a></nav>
-    <a class="btn btn-red" href="#demo" data-close>Book a demo</a>
-  </aside>
-</div>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
-  const drawer = $('drawer'), menuBtn = document.querySelector('.menu-btn');
-  const setMenu = open => { drawer.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; (open ? drawer.querySelector('.round') : menuBtn).focus(); };
-  menuBtn.addEventListener('click', () => setMenu(true));
-  drawer.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setMenu(false); });
 
   const ro = document.querySelector('[data-count]');
   const fmtIn = n => n < 12 ? `${n}″` : `${Math.floor(n / 12)}′ ${n % 12}″`;
@@ -596,6 +583,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   [$('hero-cta'), $('demo-form'), document.querySelector('.foot')].forEach(el => io.observe(el));
 })();
 </script>
-<script src="/shared/teeshot-theme.js?v=13" defer></script>
+<script src="/shared/teeshot-theme.js?v=16" defer></script>
 </body>
 </html>

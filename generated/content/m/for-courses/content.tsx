@@ -2,6 +2,7 @@
 /* eslint-disable */
 /* Auto-generated from content/m/for-courses.html. Do not edit by hand; run npm run generate. */
 import React from "react";
+import { MobileNav } from "@/components/mobile/mobile-nav";
 
 export default function MForCoursesContent() {
   return (
@@ -20,8 +21,8 @@ export default function MForCoursesContent() {
         <div className="app">
           <a className="sr-only" href="#main">Skip to content</a>
           <header className="head">
-            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width={640} height={118} /><span>For golf<br />courses</span></a>
-            <button className="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} /><img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} /><span>For golf<br />courses</span></a>
+            <MobileNav />
           </header>
           <main id="main">
             <section className="hero" aria-labelledby="hero-title">
@@ -145,25 +146,17 @@ export default function MForCoursesContent() {
             </section>
           </main>
           <footer className="foot">
-            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width={640} height={118} loading="lazy" /></a>
+            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} loading="lazy" /><img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} loading="lazy" /></a>
             <div className="foot-grid">
               <div><h4>Play</h4><ul><li><a href="/m/how-to-play">How to play</a></li><li><a href="/m/">Games</a></li><li><a href="/m/leaderboard">Leaderboard</a></li></ul></div>
               <div><h4>Partners</h4><ul><li><a href="#main">For Golf Courses</a></li><li><a href="/m/for-courses">For Tournaments</a></li>
                   <li><a href="/portal/">Course Portal</a></li></ul></div>
               <div><h4>Your account</h4><ul><li><a href="/m/my-swings">My Swings</a></li><li><a href="/m/my-wins">My Wins</a></li><li><a href="/m/login">Account</a></li></ul></div>
-              <div><h4>Legal</h4><ul><li><a href="/m/support">Help &amp; Support</a></li><li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+              <div><h4>Legal</h4><ul><li><a href="/m/support">Help &amp; Support</a></li></ul></div>
             </div>
             <p className="foot-base">© 2026 TeeShot.ai. Patent pending. Players must be 16+.</p>
           </footer>
           <div className="dock" id="dock" aria-hidden="true"><a className="btn btn-red btn-block" href="#demo" tabIndex={-1}>Book a demo <svg className="i" aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
-        </div>
-        <div className="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="drawer-scrim" data-close="" />
-          <aside className="drawer-panel">
-            <div className="drawer-top"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" style={{height: 22, width: 'auto'}} /><button className="round" type="button" aria-label="Close menu" data-close=""><svg aria-hidden="true"><use href="#i-x" /></svg></button></div>
-            <nav aria-label="Menu"><a href="#why" data-close="">Why now</a><a href="#how" data-close="">How it works</a><a href="#earn" data-close="">How you earn</a><a href="#math" data-close="">Run your numbers</a><a href="#offer" data-close="">The offer</a><a href="#faq" data-close="">FAQ</a><a href="/media/TeeShotAI_ForCourses_OnePage_Summary.pdf" download>One-page summary (PDF)</a><a href="/m/">For golfers</a></nav>
-            <a className="btn btn-red" href="#demo" data-close="">Book a demo</a>
-          </aside>
         </div>
       </div>
       

@@ -231,8 +231,7 @@
   function boot() {
     var info = readSelection();
     if (!info.games) {
-      var base =
-        document.body.dataset.section === "m" ? "/m/play" : "/web/play";
+      var base = (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web") + "/play";
       window.location.replace(base);
       return;
     }
@@ -249,9 +248,7 @@
   function swingsUrl() {
     return typeof window.teeshotPageFor === "function"
       ? window.teeshotPageFor("swings")
-      : document.body.dataset.section === "m"
-        ? "/m/my-swings"
-        : "/web/my-swings";
+      : (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web") + "/my-swings";
   }
 
   window.teeshotPaymentSuccess = function (opts) {

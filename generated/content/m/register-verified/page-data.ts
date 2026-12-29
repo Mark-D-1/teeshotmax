@@ -4,8 +4,8 @@ export const description = "";
 export const bodyClass = "";
 export const section = "mobile";
 export const pageId = "register";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13"] as const;
-export const externalScripts = ["/shared/teeshot-theme.js?v=13"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14"] as const;
+export const externalScripts = ["/shared/teeshot-theme.js?v=16"] as const;
 export const inlineStyles: string[] = [
   `
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/shared/fonts/Archivo-italic.woff2) format("woff2")}
@@ -358,13 +358,11 @@ export const inlineScripts: string[] = [
   let menuFocus = null;
   const open = s => { menuFocus = document.activeElement; s.classList.add('open'); document.body.style.overflow = 'hidden'; s.querySelector('[data-close].icon-btn').focus(); $('open-menu').setAttribute('aria-expanded', 'true'); };
   const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; $('open-menu').setAttribute('aria-expanded', 'false'); if (menuFocus) menuFocus.focus(); };
-  $('drawer').querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close($('drawer'))));
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if ($('drawer').classList.contains('open')) close($('drawer'));
     else if (!$('live').hidden) { closeLive(); show('face'); }
   });
-  $('open-menu').addEventListener('click', () => open($('drawer')));
   /* open any screen straight from the address: #code #name #face #camera #blocked #verified (sample number and name) */
   const fromHash = () => {
     const h = location.hash.slice(1) || document.body.dataset.start || ''; if (!h) return;

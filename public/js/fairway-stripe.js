@@ -129,9 +129,7 @@
         location.href =
           typeof window.teeshotPageFor === "function"
             ? window.teeshotPageFor("swings")
-            : document.body.dataset.section === "m"
-              ? "/m/my-swings"
-              : "/web/my-swings";
+            : (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web") + "/my-swings";
       });
   }
 
@@ -265,7 +263,7 @@
       location.href =
         typeof window.teeshotPageFor === "function"
           ? window.teeshotPageFor("play")
-          : "/play";
+          : (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web") + "/play";
       return;
     }
 

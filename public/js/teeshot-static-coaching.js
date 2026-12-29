@@ -260,7 +260,7 @@
   }
 
   function picCls() {
-    return document.body.dataset.section === "m" ? "side" : "side-pic";
+    return /^\/m(\/|$)/.test(location.pathname) ? "side" : "side-pic";
   }
 
   function youFigure(pos) {
@@ -364,25 +364,56 @@
   }
 
   function applyScore(model) {
+    var isMobile = /^\/m(\/|$)/.test(location.pathname);
     var scoreNum = model.scoreValue && model.scoreValue !== "—" ? Number(model.scoreValue) : null;
-    var ringB = document.querySelector(".score-top .ring b");
+    var ringB = document.querySelector(".score-top .ring b, .score-row .ring b");
     if (ringB && scoreNum != null) ringB.textContent = String(Math.round(scoreNum));
-    var of = document.querySelector(".score-top .of");
-    if (of && scoreNum != null) of.textContent = Math.round(scoreNum) + " out of 100";
+    var of = document.querySelector(".score-top .of, .score-id .of");
+    if (of && scoreNum != null) {
+      of.textContent = isMobile ? Math.round(scoreNum) + "/100" : Math.round(scoreNum) + " out of 100";
+    }
     var band = document.querySelector(".band-pill");
     if (band && model.skillBand && model.skillBand !== "—") band.textContent = model.skillBand;
     var marker = document.querySelector(".score .marker");
     if (marker && scoreNum != null) marker.style.left = Math.min(100, Math.max(0, scoreNum)) + "%";
+    var arc = document.querySelector(".score-top .ring circle:last-of-type, .score-row .ring circle:last-of-type");
+    if (isMobile && scoreNum != null && arc) {
+      var r = Number(arc.getAttribute("r") || 25);
+      var circ = 2 * Math.PI * r;
+      arc.setAttribute("stroke-dasharray", ((circ * scoreNum) / 100).toFixed(2) + " " + circ.toFixed(2));
+      var at = scoreNum >= 70 ? 2 : scoreNum >= 45 ? 1 : 0;
+      document.querySelectorAll(".score .scale-bar i, .score .scale-lbl span").forEach(function (el, i) {
+        el.classList.toggle("on", i % 3 === at);
+      });
+    }
     var chips = document.querySelector(".score .chips");
+    var focusRow = document.getElementById("focus-row");
     if (chips && model.scoreChips && model.scoreChips.length) {
-      chips.innerHTML = model.scoreChips
-        .map(function (c) {
-          return "<li>" + esc(c.label) + " · <b>" + esc(c.status) + "</b></li>";
-        })
-        .join("");
+      if (isMobile) {
+        var workOn = model.scoreChips.filter(function (c) {
+          return /work|focus|fix/i.test(String(c.status || ""));
+        });
+        var list = workOn.length ? workOn.slice(0, 3) : model.scoreChips.slice(0, 3);
+        chips.innerHTML = list
+          .map(function (c) {
+            return "<li>" + esc(c.label) + "</li>";
+          })
+          .join("");
+        if (focusRow) focusRow.hidden = false;
+      } else {
+        chips.innerHTML = model.scoreChips
+          .map(function (c) {
+            return "<li>" + esc(c.label) + " · <b>" + esc(c.status) + "</b></li>";
+          })
+          .join("");
+      }
+    } else if (isMobile && focusRow) {
+      focusRow.hidden = true;
     }
     var chy = document.querySelector(".chy span:last-child");
     if (chy && model.coachStatusLabel) chy.textContent = model.coachStatusLabel;
+    var pill = document.getElementById("coach-pill-text");
+    if (pill && model.coachStatusLabel) pill.textContent = "AI Coach · " + model.coachStatusLabel;
   }
 
   function applyDrills(model) {
@@ -462,7 +493,23 @@
     if (steps.length) buildStepUi();
     else paintSegs();
 
-    posSlides = model.POS || [];
+    // mobile: a section this swing has no data for stays out of the page
+    var mobile = /^\/m(\/|$)/.test(location.pathname);
+    var drop = function (selector, gone) {
+      var el = document.querySelector(selector);
+      if (el && mobile && gone) el.hidden = true;
+    };
+    var noScore = !model.scoreValue || model.scoreValue === "—";
+    drop(".score", noScore);
+    drop("#tip", !steps.length);
+    drop("#rail", !steps.length);
+    drop("#steps .nav3", steps.length < 2 && !model.hasSwingTrace);
+    drop("#steps-vid", !model.videoUrl);
+    drop("#steps", !model.videoUrl && !steps.length);
+    drop("#vs", !model.hasPositions);
+    drop("#drills", !model.hasDrills);
+
+    posSlides = document.getElementById("vs") ? (model.POS || []) : [];
     if (posSlides.length) {
       ensurePosNav();
       var dots = $("pos-dots");
@@ -503,6 +550,13 @@
       window.teeshotSwingSections.apply(shot, sid, uid);
     }
     applyDrills(model);
+    var saw = document.querySelector("#trace .saw p:last-child");
+    drop("#trace .saw", !saw || !saw.textContent.trim());
+    drop("#trace", !model.hasSwingTrace && !(saw && saw.textContent.trim()));
+    drop("#trace .vid", !model.hasSwingTrace);
+    drop("#trace .legend", !model.hasSwingTrace);
+    var fix = document.querySelector('#steps a[href="#trace"]');
+    if (fix && mobile) fix.style.visibility = model.hasSwingTrace ? "" : "hidden";
 
     if (model.showPending) {
       window.teeshotToast("AI coaching is still preparing for this swing.");

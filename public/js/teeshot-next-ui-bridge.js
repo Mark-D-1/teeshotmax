@@ -4,8 +4,7 @@
   global.__FAIRWAY_NEXT__ = true;
 
   function sectionBase() {
-    var s = document.body && document.body.dataset.section;
-    return s === "m" ? "/m" : "/web";
+    return (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web");
   }
 
   global.__TEESHOT_ACCOUNT_PATH__ = function () {

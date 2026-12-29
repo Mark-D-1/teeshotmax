@@ -147,7 +147,7 @@ h1.display{margin-top:12px;font-size:clamp(3rem,15vw,4rem)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
-<link rel="stylesheet" href="/shared/teeshot-theme.css?v=13">
+<link rel="stylesheet" href="/shared/teeshot-theme.css?v=14">
 </head>
 <body data-section="mobile" data-page="checkout">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -165,8 +165,8 @@ h1.display{margin-top:12px;font-size:clamp(3rem,15vw,4rem)}
 
 <div class="app">
 <header class="head">
-  <a class="logo" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width="640" height="118"></a>
-  <button class="icon-btn" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <a class="logo" href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22"></a>
+  <div data-ts-mobile-nav></div>
 </header>
 
 <main>
@@ -236,7 +236,7 @@ h1.display{margin-top:12px;font-size:clamp(3rem,15vw,4rem)}
 </main>
 
 <footer class="foot">
-  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width="640" height="118" loading="lazy"></a>
+  <a class="brand" href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22" loading="lazy"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22" loading="lazy"></a>
   <div class="foot-grid">
     <div><h4>Play</h4><ul>
       <li><a href="/m/how-to-play.html">How to play</a></li>
@@ -252,25 +252,11 @@ h1.display{margin-top:12px;font-size:clamp(3rem,15vw,4rem)}
       <li><a href="/m/my-wins.html">My Wins</a></li>
       <li><a href="/m/login.html">Account</a></li></ul></div>
     <div><h4>Legal</h4><ul>
-      <li><a href="/m/support.html">Help &amp; Support</a></li>
-      <li><a href="#">Terms &amp; Conditions</a></li>
-      <li><a href="#">Privacy Policy</a></li></ul></div>
+      <li><a href="/m/support.html">Help &amp; Support</a></li></ul></div>
   </div>
   <p class="foot-base">© 2026 TeeShot.ai. Patent pending. Players must be 16+.</p>
 </footer>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
-</div>
-
-<!-- menu -->
-<div class="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="scrim" data-close></div>
-  <div class="panel">
-    <div class="top"><button class="icon-btn" type="button" aria-label="Close menu" data-close><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <div class="who"><span class="av" aria-hidden="true">A</span><span><b>Alex M</b><small>Signed in</small></span></div>
-    <nav aria-label="Menu">
-      <a href="/m/play.html">Play</a><a href="/m/my-swings.html">My Swings</a><a href="/m/my-wins.html">My Wins</a><a href="/m/how-to-play.html">How to play</a><a href="/m/find-course.html">Find a Course</a><a href="/m/leaderboard.html">Leaderboard</a><a href="/m/support.html">Support</a><a class="out" href="/m/login.html">Log out</a>
-    </nav>
-  </div>
 </div>
 
 <script>
@@ -336,11 +322,8 @@ h1.display{margin-top:12px;font-size:clamp(3rem,15vw,4rem)}
   let lastFocus = null;
   const open = s => { lastFocus = document.activeElement; s.classList.add('open'); document.body.style.overflow = 'hidden'; s.querySelector('[data-close].icon-btn').focus(); $('open-menu').setAttribute('aria-expanded', 'true'); };
   const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; $('open-menu').setAttribute('aria-expanded', 'false'); if (lastFocus) lastFocus.focus(); };
-  $('drawer').querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', () => close($('drawer'))));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && $('drawer').classList.contains('open')) close($('drawer')); });
-  $('open-menu').addEventListener('click', () => open($('drawer')));
 })();
 </script>
-<script src="/shared/teeshot-theme.js?v=13" defer></script>
+<script src="/shared/teeshot-theme.js?v=16" defer></script>
 </body>
 </html>

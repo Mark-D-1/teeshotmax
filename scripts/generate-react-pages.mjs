@@ -191,15 +191,24 @@ function writePageBundle(section, slug, data) {
   const dir = path.join(genRoot, section, slug === "index" ? "home" : slug.replace(/\.html$/, ""));
   mkdirSync(dir, { recursive: true });
 
+  // mobile headers share one React nav (Play button + menu)
+  let jsx = data.jsx;
+  let imports = "";
+  const navSlot = /<div data-ts-mobile-nav(="")?\s*(\/>|><\/div>)/;
+  if (navSlot.test(jsx)) {
+    jsx = jsx.replace(navSlot, "<MobileNav />");
+    imports = '\nimport { MobileNav } from "@/components/mobile/mobile-nav";';
+  }
+
   const contentTsx = `// @ts-nocheck
 /* eslint-disable */
 /* Auto-generated from content/${section}/${slug === "index" ? "index.html" : slug}. Do not edit by hand; run npm run generate. */
-import React from "react";
+import React from "react";${imports}
 
 export default function ${data.componentName}() {
   return (
     <>
-${data.jsx
+${jsx
   .split("\n")
   .map((line) => `      ${line}`)
   .join("\n")}

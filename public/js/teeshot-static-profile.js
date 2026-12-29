@@ -1,6 +1,6 @@
 (function () {
   function sectionBase() {
-    return document.body.dataset.section === "m" ? "/m" : "/web";
+    return (/^\/m(\/|$)/.test(location.pathname) ? "/m" : "/web");
   }
 
   function applySignedIn(profile) {

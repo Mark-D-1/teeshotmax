@@ -2,6 +2,7 @@
 /* eslint-disable */
 /* Auto-generated from content/m/support.html. Do not edit by hand; run npm run generate. */
 import React from "react";
+import { MobileNav } from "@/components/mobile/mobile-nav";
 
 export default function MSupportContent() {
   return (
@@ -25,9 +26,8 @@ export default function MSupportContent() {
         </svg>
         <div className="app">
           <header className="head">
-            <a className="logo" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width={640} height={118} /></a>
-            <a className="head-play" href="/m/play">Play <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
-            <button className="icon-btn" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+            <a className="logo" href="/m/" aria-label="TeeShot.ai home"><img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} /><img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} /></a>
+            <MobileNav />
           </header>
           <main>
             <h1 className="display">Support <span className="red-word">tickets</span></h1>
@@ -103,7 +103,7 @@ export default function MSupportContent() {
             </div>
           </main>
           <footer className="foot">
-            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width={640} height={118} loading="lazy" /></a>
+            <a className="brand" href="/m/" aria-label="TeeShot.ai home"><img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} loading="lazy" /><img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} loading="lazy" /></a>
             <div className="foot-grid">
               <div><h4>Play</h4><ul>
                   <li><a href="/m/how-to-play">How to play</a></li>
@@ -119,9 +119,7 @@ export default function MSupportContent() {
                   <li><a href="/m/my-wins">My Wins</a></li>
                   <li><a href="/m/login">Account</a></li></ul></div>
               <div><h4>Legal</h4><ul>
-                  <li><a href="/m/support" aria-current="page">Help &amp; Support</a></li>
-                  <li><a href="#">Terms &amp; Conditions</a></li>
-                  <li><a href="#">Privacy Policy</a></li></ul></div>
+                  <li><a href="/m/support" aria-current="page">Help &amp; Support</a></li></ul></div>
             </div>
             <p className="foot-base">© 2026 TeeShot.ai. Patent pending. Players must be 16+.</p>
           </footer>
@@ -138,17 +136,6 @@ export default function MSupportContent() {
             <p className="msg" id="ts-body" />
             <p className="ts-note" id="ts-note"><svg aria-hidden="true"><use href="#i-sms" /></svg><span id="ts-note-t" /></p>
             <div className="ts-act" id="ts-act" hidden><button className="btn btn-red btn-block" type="button" id="ts-new">New ticket</button></div>
-          </div>
-        </div>
-        {/* menu */}
-        <div className="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="scrim" data-close="" />
-          <div className="panel">
-            <div className="top"><button className="icon-btn" type="button" aria-label="Close menu" data-close=""><svg aria-hidden="true"><use href="#i-x" /></svg></button></div>
-            <div className="who"><span className="av" aria-hidden="true">A</span><span><b>Alex M</b><small>Signed in</small></span></div>
-            <nav aria-label="Menu">
-              <a href="/m/play">Play</a><a href="/m/my-swings">My Swings</a><a href="/m/my-wins">My Wins</a><a href="/m/how-to-play">How to play</a><a href="/m/find-course">Find a Course</a><a href="/m/leaderboard">Leaderboard</a><a href="/m/support" aria-current="page">Support</a><a className="out" href="/m/login">Log out</a>
-            </nav>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 /* eslint-disable */
 /* Auto-generated from content/m/leaderboard.html. Do not edit by hand; run npm run generate. */
 import React from "react";
+import { MobileNav } from "@/components/mobile/mobile-nav";
 
 export default function MLeaderboardContent() {
   return (
@@ -27,8 +28,8 @@ export default function MLeaderboardContent() {
         </svg>
         <div className="app">
           <header className="head">
-            <a href="/m/" aria-label="TeeShot.ai home"><img src="/media/logo-original-dark.png" alt="TeeShot.ai" width={640} height={118} /></a>
-            <button className="icon-btn" type="button" id="open-menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true"><use href="#i-menu" /></svg></button>
+            <a href="/m/" aria-label="TeeShot.ai home"><img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} /><img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} /></a>
+            <MobileNav />
           </header>
           <main>
             <h1 className="display">Leader<span className="red-word">board</span></h1>
@@ -124,17 +125,6 @@ export default function MLeaderboardContent() {
             <button className="opt" type="button" data-close=""><span><b>Glen Eagle Golf Club</b><small>Bolton, Ontario</small></span><span className="def">Default</span></button>
             <p className="soon">Others coming soon</p>
             <button className="btn-quiet" type="button" data-close="">Close</button>
-          </div>
-        </div>
-        {/* menu */}
-        <div className="sheet drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="scrim" data-close="" />
-          <div className="panel">
-            <div className="top"><button className="icon-btn" type="button" aria-label="Close menu" data-close=""><svg aria-hidden="true"><use href="#i-x" /></svg></button></div>
-            <div className="who"><span className="av" aria-hidden="true">A</span><span><b>Alex M</b><small>Signed in</small></span></div>
-            <nav aria-label="Menu">
-              <a href="/m/play">Play</a><a href="/m/my-swings">My Swings</a><a href="/m/my-wins">My Wins</a><a href="/m/how-to-play">How to play</a><a href="/m/find-course">Find a Course</a><a href="/m/leaderboard" aria-current="page">Leaderboard</a><a href="/m/support">Support</a><a className="out" href="/m/login">Log out</a>
-            </nav>
           </div>
         </div>
       </div>
