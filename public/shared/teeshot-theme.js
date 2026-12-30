@@ -83,6 +83,7 @@
   };
 
   const mountToggles = () => {
+    // Day/night lives in the drawer (and footer), not the top nav bar.
     document.querySelectorAll('footer.foot, footer.site-foot').forEach((foot) => {
       if (foot.querySelector('.ts-theme-toggle')) return;
       const wrap = document.createElement('div');
@@ -122,17 +123,9 @@
       }
     });
 
-    const headActions = document.querySelector('.site-head .head-actions');
-    if (headActions && !headActions.querySelector('.ts-theme-toggle')) {
-      headActions.insertBefore(makeToggle(), headActions.firstChild);
-    }
-    const topbar = document.querySelector('header.topbar');
-    if (topbar && !topbar.querySelector('.ts-theme-toggle')) {
-      const userEl = topbar.querySelector('.top-user');
-      const t = makeToggle();
-      if (userEl) topbar.insertBefore(t, userEl);
-      else topbar.appendChild(t);
-    }
+    document.querySelectorAll('.site-head .head-actions .ts-theme-toggle, header.topbar > .ts-theme-toggle').forEach((el) => {
+      el.remove();
+    });
   };
 
   const maybeFilterWins = () => {
@@ -344,13 +337,19 @@
     new MutationObserver(req).observe(dock, { attributes: true, attributeFilter: ['class'] });
     check();
   };
+  const bootTheme = getInitial();
+  if (document.documentElement) {
+    document.documentElement.dataset.theme = bootTheme;
+    syncThemeColor(bootTheme);
+  }
+
   const init = () => {
     dockClear();
     unifyDrawer();
     forCoursesRail();
     demoCodeNote();
-    mountToggles();
     applyTheme(getInitial(), false);
+    mountToggles();
     maybeFilterWins();
   };
 

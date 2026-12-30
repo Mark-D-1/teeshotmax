@@ -15,9 +15,9 @@ export default function Loading() {
         section={page.section}
         page={page.pageId}
       />
-      <main className="sr" style={{ minHeight: "50vh", display: "grid", placeItems: "center" }}>
+      <div className="teeshot-page-loading" style={{ position: "fixed" }}>
         <TeeshotLoader label="Loading your shot…" />
-      </main>
+      </div>
     </>
   );
 }

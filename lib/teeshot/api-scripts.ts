@@ -9,9 +9,19 @@ const CORE = [
 ] as const;
 
 const PAGE_SCRIPTS: Record<string, readonly string[]> = {
-  login: ["/js/teeshot-static-auth.js", "/js/teeshot-static-profile.js"],
-  "login-code": ["/js/teeshot-static-auth.js"],
-  register: ["/js/teeshot-static-auth.js"],
+  login: [
+    "/js/teeshot-static-auth.js",
+    "/js/teeshot-static-face-camera.js",
+    "/js/teeshot-static-profile.js",
+  ],
+  "login-code": [
+    "/js/teeshot-static-auth.js",
+    "/js/teeshot-static-face-camera.js",
+  ],
+  register: [
+    "/js/teeshot-static-auth.js",
+    "/js/teeshot-static-face-camera.js",
+  ],
   play: ["/js/teeshot-static-play.js", "/js/teeshot-static-profile.js"],
   checkout: [
     "/js/teeshot-static-checkout.js",
@@ -50,14 +60,11 @@ export function apiScriptUrls(pageId: string): string[] {
 export function stripDemoOnlyScripts(inlineScripts: string[]): string[] {
   return inlineScripts
     .map((block) => {
-      if (block.includes("this demo sends nothing")) {
-        const idx = block.indexOf("\n(() => {\n  const $ = id");
-        if (idx > -1) return block.slice(0, idx);
-        return "";
-      }
-      if (block.includes("this design demo sends nothing")) {
-        const idx = block.indexOf("\n(() => {\n  const $ = id");
-        if (idx > -1) return block.slice(0, idx);
+      if (
+        block.includes("this demo sends nothing") ||
+        block.includes("this design demo sends nothing")
+      ) {
+        // OTP + profile live in teeshot-static-auth.js; camera in teeshot-static-face-camera.js.
         return "";
       }
       if (block.includes("/* share */")) {

@@ -8,16 +8,26 @@ body {
 
 html.teeshot-shot-pending .sr-grid,
 html.teeshot-shot-pending main > .reel,
-html.teeshot-shot-pending main > .stats {
-  opacity: 0.2;
+html.teeshot-shot-pending main > .stats,
+html.teeshot-coaching-pending main {
+  opacity: 0.22;
   pointer-events: none;
 }
 
-html.teeshot-shot-pending .sr-grid,
-html.teeshot-shot-pending main > .reel,
-html.teeshot-shot-pending main > .stats {
-  opacity: 0.2;
-  pointer-events: none;
+.teeshot-page-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(7, 26, 15, 0.42);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+:root[data-theme="light"] .teeshot-page-loading {
+  background: rgba(244, 247, 245, 0.72);
 }
 
 .teeshot-loader {

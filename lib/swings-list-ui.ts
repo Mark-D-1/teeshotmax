@@ -143,6 +143,7 @@ export function winsCardFromRows(rows: SwingsRowView[]) {
     if (m) totalPayout += Number(m[1].replace(/,/g, "")) || 0;
   });
   return {
+    totalPayout,
     amount: totalPayout > 0 ? formatMoney(totalPayout) : won.length ? "—" : "$0",
     meta:
       won.length === 0

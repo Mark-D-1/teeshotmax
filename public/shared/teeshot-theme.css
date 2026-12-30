@@ -76,10 +76,26 @@ body::before,
 }
 :root[data-theme="light"] .icon-btn,
 :root[data-theme="light"] .menu-btn,
-:root[data-theme="light"] .round {
+:root[data-theme="light"] .round:not(:where(.player-foot *, .story-foot *, .p-ctrls *, .story-ctrls *, .vbar *, .reel *)) {
   background: rgba(14, 36, 24, 0.07) !important;
   color: #0E2418 !important;
   border-color: var(--line) !important;
+}
+:root[data-theme="light"] :is(.player-foot, .story-foot, .p-ctrls, .story-ctrls) .round,
+:root[data-theme="light"] .vbar .vbtn,
+:root[data-theme="light"] .reel .vbtn {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+:root[data-theme="light"] :is(.player-foot, .story-foot, .p-ctrls, .story-ctrls) .round svg,
+:root[data-theme="light"] .vbar .vbtn svg,
+:root[data-theme="light"] .reel .vbtn svg {
+  color: #ffffff !important;
+}
+.site-head .head-actions > .ts-theme-toggle,
+header.topbar > .ts-theme-toggle {
+  display: none !important;
 }
 :root[data-theme="light"] .change,
 :root[data-theme="light"] .btn-line,
@@ -490,9 +506,40 @@ body[data-section="mobile"][data-page="shot-result"] main {
    ===================================================================== */
 
 /* --- Original TeeShot.ai logo sizing --- */
+.head > a,
+.site-head .brand,
+.tp-play .top > a {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(168px, 46vw);
+}
 .head img[src*="logo-original"], .site-head img[src*="logo-original"], .topbar img[src*="logo-original"],
 .drawer-panel img[src*="logo-original"], .foot img[src*="logo-original"], .site-foot img[src*="logo-original"],
-.side-brand img[src*="logo-original"] { width: auto; }
+.side-brand img[src*="logo-original"],
+.tp-play .top .logo {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 24px;
+  object-fit: contain;
+  object-position: left center;
+}
+img.logo-light, img.logo-dark { display: block; }
+html[data-theme="light"] img.logo-dark { display: none !important; }
+html[data-theme="dark"] img.logo-light, html:not([data-theme]) img.logo-light { display: none !important; }
+html:not([data-theme]) img.logo-dark { display: block; }
+.site-head .brand img[src*="logo-original"]:only-child,
+.head > a img[src*="logo-original"]:only-child {
+  visibility: hidden;
+}
+html[data-theme="light"] .site-head .brand img[src*="logo-original"]:only-child,
+html[data-theme="dark"] .site-head .brand img[src*="logo-original"]:only-child,
+html[data-theme="light"] .head > a img[src*="logo-original"]:only-child,
+html[data-theme="dark"] .head > a img[src*="logo-original"]:only-child {
+  visibility: visible;
+}
 
 /* --- Mobile top nav: yellow Play button replaces Log in --- */
 .head .ts-head-play {
@@ -504,6 +551,7 @@ body[data-section="mobile"][data-page="shot-result"] main {
 .head .ts-head-play svg { width: 18px; height: 18px; color: #1A1600 !important; }
 .head .ts-head-play:hover { background: #FFE979 !important; }
 .head-right:has(.ts-head-play) { gap: 8px; }
+.head-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
 /* --- Hamburger drawer: previous Clubhouse Light / Augusta Gold styling --- */
 #drawer .drawer-panel, #drawer .panel {
@@ -946,6 +994,38 @@ body.ts-dock-clear .dock.show { transform: translate(-50%, 110%) !important; poi
 /* ================= v10 ================= */
 
 /* v10-1 Inner page titles: match My Swings / My Wins exactly (.tp-play .ph h1 = italic 900 32px/1.02 Archivo, stretch 100%, spacing 0) */
+:root[data-theme="light"] body:is([data-page="login"], [data-page="login-code"], [data-page="register"], [data-page="register-camera"], [data-page="register-face-check"], [data-page="register-profile"], [data-page="register-verified"]) .steps li {
+  color: #355042 !important;
+}
+:root[data-theme="light"] body:is([data-page="login"], [data-page="login-code"], [data-page="register"], [data-page="register-camera"], [data-page="register-face-check"], [data-page="register-profile"], [data-page="register-verified"]) .steps li + li::before {
+  background: #c2d4c8 !important;
+}
+:root[data-theme="light"] body:is([data-page="login"], [data-page="login-code"], [data-page="register"], [data-page="register-camera"], [data-page="register-face-check"], [data-page="register-profile"], [data-page="register-verified"]) .steps .dot {
+  background: #ffffff !important;
+  border-color: #b9ccbf !important;
+  color: #355042 !important;
+}
+:root[data-theme="light"] body:is([data-page="login"], [data-page="login-code"], [data-page="register"], [data-page="register-camera"], [data-page="register-face-check"], [data-page="register-profile"], [data-page="register-verified"]) .steps li.cur {
+  color: #0b2416 !important;
+}
+:root[data-theme="light"] body:is([data-page="login"], [data-page="login-code"], [data-page="register"], [data-page="register-camera"], [data-page="register-face-check"], [data-page="register-profile"], [data-page="register-verified"]) .steps li.cur .dot {
+  background: #0b6b2f !important;
+  border-color: #0b6b2f !important;
+  color: #ffffff !important;
+}
+:root[data-theme="light"] body:is([data-page="login"], [data-page="login-code"], [data-page="register"], [data-page="register-camera"], [data-page="register-face-check"], [data-page="register-profile"], [data-page="register-verified"]) .steps li.done {
+  color: #0b2416 !important;
+}
+:root[data-theme="light"] body:is([data-page="login"], [data-page="login-code"], [data-page="register"], [data-page="register-camera"], [data-page="register-face-check"], [data-page="register-profile"], [data-page="register-verified"]) .steps li.done .dot {
+  background: #ffe14d !important;
+  border-color: #ffe14d !important;
+  color: #0b2416 !important;
+}
+:root[data-theme="light"] body:is([data-page="login"], [data-page="login-code"], [data-page="register"], [data-page="register-camera"], [data-page="register-face-check"], [data-page="register-profile"], [data-page="register-verified"]) .steps li.done::before,
+:root[data-theme="light"] body:is([data-page="login"], [data-page="login-code"], [data-page="register"], [data-page="register-camera"], [data-page="register-face-check"], [data-page="register-profile"], [data-page="register-verified"]) .steps li.cur::before {
+  background: #0b6b2f !important;
+}
+
 body:is([data-page="leaderboard"],[data-page="find-course"],[data-page="how-to-play"],[data-page="coaching"],[data-page="support"],[data-page="checkout"],[data-page="shot-result"],[data-page="login"],[data-page="login-code"],[data-page="register"]) h1 {
   font-family: var(--display, "Archivo") !important;
   font-style: italic !important;

@@ -271,26 +271,59 @@
     });
   }
 
+  function faceImagesForRegister() {
+    var imgs = window.teeshotFaceImages;
+    if (
+      imgs &&
+      imgs.center &&
+      imgs.left &&
+      imgs.right
+    ) {
+      return { center: imgs.center, left: imgs.left, right: imgs.right };
+    }
+    return { center: STUB, left: STUB, right: STUB };
+  }
+
+  window.teeshotFormatAuthPhone = function () {
+    var dial = $("cc-dial");
+    var ph = $("ph");
+    if (dial && ph) return dial.textContent + " " + ph.value;
+    var cc = sessionStorage.getItem("teeshot_auth_cc") || "US";
+    var phone = sessionStorage.getItem("teeshot_auth_phone") || "";
+    return (cc === "IN" ? "+91 " : "+1 ") + fmtPhone(phone, cc);
+  };
+
+  window.teeshotOnFaceEnrollmentComplete = function () {
+    finishRegister().catch(function (err) {
+      window.teeshotToast((err && err.message) || "Could not finish signup");
+    });
+  };
+
   function finishRegister() {
     var phone = sessionStorage.getItem("teeshot_auth_phone");
     var token = sessionStorage.getItem("teeshot_phone_session");
     if (!phone || !token || !window.teeshotApi || !window.teeshotStorage) {
       window.teeshotToast("Start again from Send code");
-      return;
+      return Promise.reject(new Error("missing session"));
     }
     var raw = ($("pname") && $("pname").value.trim().split(/\s+/).filter(Boolean)) || [];
     var first = raw[0] || "Player";
     var last = raw.length > 1 ? raw.slice(1).join(" ") : "Player";
     var cc = sessionStorage.getItem("teeshot_auth_cc") || country;
+    var emailEl = $("email");
+    var zipEl = $("zip");
+    var body = {
+      phone: phone,
+      countryCode: cc,
+      firstName: first,
+      lastName: last,
+      phoneSessionToken: token,
+      faceImages: faceImagesForRegister(),
+    };
+    if (emailEl && emailEl.value.trim()) body.email = emailEl.value.trim();
+    if (zipEl && zipEl.value.trim()) body.postalCode = zipEl.value.trim();
     return window.teeshotApi.auth
-      .register({
-        phone: phone,
-        countryCode: cc,
-        firstName: first,
-        lastName: last,
-        phoneSessionToken: token,
-        faceImages: { center: STUB, left: STUB, right: STUB },
-      })
+      .register(body)
       .then(function (res) {
         window.teeshotStorage.setUserId(res.userId);
         try {
@@ -303,8 +336,13 @@
 
   if ($("to-face")) {
     $("to-face").addEventListener("click", function () {
+      var agree = $("agree");
       if (!$("pname") || !$("pname").value.trim()) {
         $("pname") && $("pname").focus();
+        return;
+      }
+      if (agree && agree.getAttribute("aria-checked") !== "true") {
+        window.teeshotToast("Confirm age and terms to continue");
         return;
       }
       show("face");

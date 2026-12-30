@@ -61,7 +61,8 @@ export function ShareVideo({
     )
       .then(setFile)
       .catch((error: Error) => {
-        if (error.name !== "AbortError") setFailed(true);
+        // Background preload can fail (CORS, expiry). Do not show "Try again" until the player taps share/download.
+        if (error.name !== "AbortError") setFile(null);
       });
     return () => controller.abort();
   }, [videoUrl, canShare, attempt, onRefetchUrl]);

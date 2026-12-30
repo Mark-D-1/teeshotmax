@@ -1,3 +1,4 @@
+import { CoachingPageHydrator } from "@/components/screens/coaching-page-hydrator";
 import { TeeshotBodySetup } from "@/components/teeshot/TeeshotBodySetup";
 import { TeeshotPageHead } from "@/components/teeshot/TeeshotPageHead";
 import { TeeshotPageScripts } from "@/components/teeshot/TeeshotPageScripts";
@@ -9,7 +10,7 @@ import * as mPage from "@/generated/content/m/coaching/page-data";
 
 export function LegacyCoachingPage({
   variant,
-  shotId: _shotId,
+  shotId,
 }: {
   variant: Section;
   shotId: string;
@@ -29,6 +30,7 @@ export function LegacyCoachingPage({
         page={page.pageId}
       />
       <Content />
+      <CoachingPageHydrator variant={variant} shotId={shotId} />
       <TeeshotPageScripts
         pageId={page.pageId}
         inlineBlocks={page.inlineScripts}

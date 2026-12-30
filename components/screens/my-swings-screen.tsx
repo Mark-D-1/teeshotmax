@@ -101,31 +101,31 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
         <p>{subtitle}</p>
       </div>
 
-      <div className="px">
-        <Link
-          className="card wins won"
-          href={`${b}/my-wins`}
-          style={{ color: "inherit", textDecoration: "none" }}
-        >
-          <span className="ico" style={{ color: "var(--money)" }}>
-            <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-              <path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6" />
-            </svg>
-          </span>
-          <div style={{ flex: 1 }}>
-            <div className="small muted" style={{ fontWeight: 600 }}>
-              Won from your swings
+      {wins && wins.totalPayout > 0 ? (
+        <div className="px">
+          <Link
+            className="card wins won"
+            href={`${b}/my-wins`}
+            style={{ color: "inherit", textDecoration: "none" }}
+          >
+            <span className="ico" style={{ color: "var(--money)" }}>
+              <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6" />
+              </svg>
+            </span>
+            <div style={{ flex: 1 }}>
+              <div className="small muted" style={{ fontWeight: 600 }}>
+                Won from your swings
+              </div>
+              <div className="num money" style={{ fontSize: 30, lineHeight: 1.1 }}>
+                {wins.amount}
+              </div>
+              <div className="small muted">{wins.meta}</div>
             </div>
-            <div className="num money" style={{ fontSize: 30, lineHeight: 1.1 }}>
-              {wins?.amount ?? "—"}
-            </div>
-            <div className="small muted">
-              {state.status === "loading" ? "Loading…" : wins?.meta ?? "—"}
-            </div>
-          </div>
-          <span className="link">My wins</span>
-        </Link>
-      </div>
+            <span className="link">My wins</span>
+          </Link>
+        </div>
+      ) : null}
 
       {chips && chips.all > 0 ? (
         <div className="chips mt4" role="tablist" aria-label="Filter swings">
@@ -153,7 +153,21 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
 
       <div className="px mt4">
         <div className="group">
-          {state.status === "loading" ? <TeeshotLoader label="Loading your swings…" /> : null}
+          {state.status === "loading" ? (
+            <>
+              <TeeshotLoader label="Loading your swings…" />
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="item sw swings-skel-row" aria-hidden="true">
+                  <div className="teeshot-skel" style={{ width: 88, height: 66, borderRadius: 10, flexShrink: 0 }} />
+                  <div className="grow" style={{ display: "grid", gap: 8 }}>
+                    <div className="teeshot-skel" style={{ height: 14, width: "72%" }} />
+                    <div className="teeshot-skel" style={{ height: 12, width: "55%" }} />
+                    <div className="teeshot-skel" style={{ height: 22, width: "40%" }} />
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : null}
           {state.status === "error" ? (
             <p className="small muted">{state.message}</p>
           ) : null}
