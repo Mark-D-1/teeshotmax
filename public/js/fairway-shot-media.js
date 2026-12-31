@@ -483,6 +483,7 @@
         feel: readStr(rec, "feel"),
         dose: readStr(rec, "dose"),
         image_url: readStr(rec, "image_url"),
+        video_url: readStr(rec, "video_url"),
         reason: readStr(rec, "reason"),
       });
     }
@@ -704,6 +705,7 @@
                     ? [d.setup]
                     : ["Follow the coach tip on this drill."],
               img: d.image_url || thumbUrl,
+              video: d.video_url || "",
             };
           })
         : [
