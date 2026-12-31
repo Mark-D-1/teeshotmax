@@ -421,6 +421,7 @@
     if (!sec || !model.DRILLS || !model.DRILLS.length) return;
     var head = sec.querySelector(".ph, .h2");
     var sub = sec.querySelector(".sub");
+    var videoHtml = window.teeshotSwingSections && window.teeshotSwingSections.drillVideoHtml;
     var html = "";
     model.DRILLS.forEach(function (d, i) {
       var stepsHtml = (d.steps || [])
@@ -429,10 +430,12 @@
         })
         .join("");
       html +=
-        '<article class="drill">' +
-        '<img src="' +
-        esc(d.img || "") +
-        '" alt="" width="450" height="600" loading="lazy">' +
+        '<article class="drill' +
+        (d.video && videoHtml ? " drill--video" : "") +
+        '">' +
+        (d.video && videoHtml
+          ? videoHtml(d.video, d.img, d.title)
+          : '<img src="' + esc(d.img || "") + '" alt="" width="450" height="600" loading="lazy">') +
         "<div>" +
         '<p class="kick eyebrow" style="margin:0">Drill ' +
         (i + 1) +

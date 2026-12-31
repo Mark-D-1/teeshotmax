@@ -313,6 +313,16 @@ body.signed-in .login{display:none}
 .drill{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:start;margin-top:20px;padding:14px;border-radius:16px;background:var(--pine);border:1.5px solid var(--line)}
 .drill img{width:112px;height:150px;border-radius:10px;object-fit:cover}
 .drill .kick{margin:2px 0 0}
+.drill-video{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#0c1512;cursor:pointer}
+.drill-video video,.drill .drill-video img,.drill-video img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}
+.drill-play{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:rgba(8,16,13,.82);color:#fff;font:inherit;font-weight:800;font-size:.9375rem;cursor:pointer}
+.drill-play svg{width:22px;height:22px;fill:currentColor}
+.drill-play:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.drill-video.on .drill-play{opacity:0}
+.drill-video.on .drill-play:focus-visible{opacity:1}
+.sc-drill-in .drill-video{max-width:320px;margin-top:12px}
+.drill--video{grid-template-columns:minmax(0,1fr)}
+.drill--video .drill-video{width:100%;max-width:400px}
 .drill b{display:block;font-size:1.125rem;margin-top:4px}
 .drill ol{margin:8px 0 0;padding:0 0 0 18px;color:var(--sage)}
 
@@ -378,7 +388,8 @@ body.signed-in .login{display:none}
   .vs-cap p{margin-top:4px;font-size:.9375rem}
   .legend{font-size:.8125rem}
   .saw{padding:16px 16px 16px 26px}
-  .drill{grid-template-columns:96px 1fr;gap:14px;margin-top:16px;padding:12px}
+  .drill:not(.drill--video){grid-template-columns:96px 1fr}
+  .drill{gap:14px;margin-top:16px;padding:12px}
   .drill img{width:96px;height:128px}
   .drill b{font-size:1.0625rem;margin-top:2px}
   .drill ol{font-size:.9375rem}
