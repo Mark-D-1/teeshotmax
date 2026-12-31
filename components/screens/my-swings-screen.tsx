@@ -72,6 +72,12 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
   }, [load, b]);
 
   const subtitle = useMemo(() => {
+    if (variant === "m") {
+      // Mobile v2: no club name in the subtitle.
+      if (state.status !== "ready") return "Your recorded shots & contests";
+      const n = state.shots.length;
+      return `Your recorded shots & contests · ${n} recent swing${n === 1 ? "" : "s"}`;
+    }
     if (state.status !== "ready" || !state.shots[0]) {
       return "Tap a swing for your result and coaching.";
     }
@@ -79,7 +85,7 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
     return c
       ? `${c}. Tap a swing for your result and coaching.`
       : "Tap a swing for your result and coaching.";
-  }, [state]);
+  }, [state, variant]);
 
   const chips = state.status === "ready" ? swingsChipCounts(state.rows) : null;
   const wins =
@@ -202,6 +208,24 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
                           <span className="dur" />
                         </div>
                       )}
+                      {variant === "m" ? (
+                        <div className="grow sw2-info">
+                          <div className="sw2-club">{row.club || "Golf club"}</div>
+                          <div className="sw2-line">
+                            {row.hole ? <b>{row.hole}</b> : null}
+                            {row.hole && row.dateTime ? <span className="sw2-sep"> · </span> : null}
+                            {row.dateTime ? <span>{row.dateTime}</span> : null}
+                          </div>
+                          {row.games.length || row.statusClass === "s-money" ? (
+                            <ul className="sw2-tags" aria-label="Games played">
+                              {row.games.map((g) => (
+                                <li key={g}>{g}</li>
+                              ))}
+                              {row.statusClass === "s-money" ? <li className="won">{row.status}</li> : null}
+                            </ul>
+                          ) : null}
+                        </div>
+                      ) : (
                       <div className="grow">
                         <div className="t">{row.when}</div>
                         <div className="m">{row.tagsLine}</div>
@@ -211,6 +235,7 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
                           </span>
                         </div>
                       </div>
+                      )}
                       <svg className="chev" width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                         <path d="m9 6 6 6-6 6" />
                       </svg>

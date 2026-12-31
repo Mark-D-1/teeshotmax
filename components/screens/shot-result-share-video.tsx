@@ -13,6 +13,7 @@ import {
 } from "@/lib/share-video";
 import { getShotReel } from "@/lib/shot-reel";
 import { getUserId } from "@/lib/storage";
+import { getMobileShot } from "@/lib/mobile-shot-loader";
 
 function toast(message: string) {
   (window as { teeshotToast?: (m: string) => void }).teeshotToast?.(message);
@@ -48,15 +49,17 @@ export function ShotResultShareVideo({
   const preloadedFileRef = useRef<File | null>(null);
   const busyRef = useRef(false);
 
-  const loadReelUrl = useCallback(async (): Promise<string> => {
+  const loadReelUrl = useCallback(async (fresh = false): Promise<string> => {
     const uid = getUserId();
     if (!uid || !shotId) throw new Error("missing shot");
-    const shot = await api.shots.get(uid, shotId);
+    const shot = variant === "m" && !fresh
+      ? await getMobileShot(uid, shotId)
+      : await api.shots.get(uid, shotId);
     const reel = getShotReel(shot);
     if (!reel?.videoUrl) throw new Error("no reel");
     setVideoUrl(reel.videoUrl);
     return reel.videoUrl;
-  }, [shotId]);
+  }, [shotId, variant]);
 
   useEffect(() => {
     if (variant === "web") {
@@ -74,19 +77,48 @@ export function ShotResultShareVideo({
     };
   }, [loadReelUrl]);
 
-  // Mobile v3: preload video silently when native file share is supported, and wire the single #share button in .titlerow.
+  // Keep a file ready for native sharing, but only after the cinematic has had time to start.
   useEffect(() => {
+    preloadedFileRef.current = null;
     if (variant !== "m" || !videoUrl) return;
     if (!supportsVideoFileShare()) return;
     const controller = new AbortController();
-    void downloadVideoFile(videoUrl, () => {}, controller.signal)
-      .then((file) => {
-        preloadedFileRef.current = file;
-      })
-      .catch(() => {
-        preloadedFileRef.current = null;
-      });
-    return () => controller.abort();
+    const main = document.getElementById("rv") as HTMLVideoElement | null;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let fallback: ReturnType<typeof setTimeout> | undefined;
+    let started = false;
+
+    const download = () => {
+      if (started || controller.signal.aborted) return;
+      started = true;
+      void downloadVideoFile(videoUrl, () => {}, controller.signal)
+        .then((file) => {
+          if (!controller.signal.aborted) preloadedFileRef.current = file;
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) preloadedFileRef.current = null;
+        });
+    };
+    const ready = () => {
+      if (timer || started) return;
+      clearTimeout(fallback);
+      timer = setTimeout(download, 3000);
+    };
+    if (main && (!main.paused && main.readyState >= 3)) ready();
+    else {
+      main?.addEventListener("playing", ready);
+      main?.addEventListener("canplay", ready);
+      main?.addEventListener("error", ready);
+      fallback = setTimeout(download, 12000);
+    }
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+      clearTimeout(fallback);
+      main?.removeEventListener("playing", ready);
+      main?.removeEventListener("canplay", ready);
+      main?.removeEventListener("error", ready);
+    };
   }, [variant, videoUrl]);
 
   useEffect(() => {
@@ -119,7 +151,7 @@ export function ShotResultShareVideo({
             } catch (err) {
               const msg = err instanceof Error ? err.message : "";
               if (msg.includes("403")) {
-                const fresh = await loadReelUrl();
+                const fresh = await loadReelUrl(true);
                 file = await downloadVideoFile(fresh, () => {});
               } else {
                 throw err;
@@ -178,9 +210,67 @@ export function ShotResultShareVideo({
     };
 
     btn.addEventListener("click", onClick);
+
+    // 3D Replay share: shares the shot's replay_3d video (falls back to the shot link).
+    const btn3d = document.getElementById("share-3d") as HTMLButtonElement | null;
+    let busy3d = false;
+    const on3d = async (e: Event) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!btn3d || busy3d) return;
+      busy3d = true;
+      btn3d.disabled = true;
+      try {
+        const url = btn3d.dataset.shareUrl || "";
+        let shared = false;
+        if (url) {
+          try {
+            const file = await downloadVideoFile(url, () => {});
+            if (supportsVideoFileShare()) {
+              try {
+                await navigator.share({ files: [file] });
+                shared = true;
+              } catch (err) {
+                if ((err as Error)?.name === "AbortError") shared = true;
+              }
+            }
+            if (!shared) {
+              const href = URL.createObjectURL(file);
+              const link = document.createElement("a");
+              link.href = href;
+              link.download = "golf-shot-3d-replay.mp4";
+              link.click();
+              setTimeout(() => URL.revokeObjectURL(href), 60_000);
+              toast("Video downloaded");
+              shared = true;
+            }
+          } catch {
+            /* fall back to link */
+          }
+        }
+        if (!shared) {
+          const uid = getUserId();
+          if (uid && shotId) {
+            const shot = await api.shots.get(uid, shotId);
+            const message = await shareShotLink(uid, shot);
+            if (message) toast(message);
+          } else if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(location.href);
+            toast("Link copied");
+          }
+        }
+      } catch {
+        /* ignore */
+      } finally {
+        if (btn3d) btn3d.disabled = false;
+        busy3d = false;
+      }
+    };
+    btn3d?.addEventListener("click", on3d);
     return () => {
       btn.removeEventListener("click", onClick);
       delete btn.dataset.mobileShareWired;
+      btn3d?.removeEventListener("click", on3d);
     };
   }, [variant, videoUrl, shotId, loadReelUrl]);
 

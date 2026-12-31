@@ -15,8 +15,13 @@ import {
   pinDisplayHtml,
   totalDistHtml,
 } from "@/lib/shot-result-view";
-import { shotDateIso } from "@/lib/shotsUi";
+import { normalizeValue, shotDateIso, toVideoUrl } from "@/lib/shotsUi";
+import { cutFeet, readBallToPinFt, readTotalDistanceYd } from "@/lib/shotDistances";
 import { getUserId } from "@/lib/storage";
+import { connectToMedia, getMobileShot, releaseMobileShot, takeEarlyAd, type EarlyAd } from "@/lib/mobile-shot-loader";
+import { setupMobileShotScroll } from "@/lib/mobile-shot-scroll";
+import { deferMobileReplay } from "@/lib/mobile-replay-loader";
+import { setupMobileMainPlay } from "@/lib/mobile-main-play";
 
 const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector);
 
@@ -55,7 +60,9 @@ function showNote(message: string, { link, instead }: { link?: { href: string; l
     note.append(" ", a);
   }
   reel.insertAdjacentElement("beforebegin", note);
-  const hide = instead ? [".reel", ".stats", ".sec-h", ".rank", "#share"] : [".reel"];
+  const hide = instead
+    ? [".reel", ".stats", ".sec-h", ".rank", "#share", "#shot-hero", "#shot-peek"]
+    : [".reel"];
   hide.forEach((selector) => show(selector, false));
   return () => {
     note.remove();
@@ -121,9 +128,149 @@ function showNumbers(shot: Shot, variant: Section) {
   if (nmNote) nmNote.hidden = !anyUnmeasured;
 }
 
+
+/* ================= Mobile H4 Your Shot (hybrid) ================= */
+
+const finiteNum = (v: unknown): number | null => {
+  if (v == null || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+};
+
+/** On green when the backend says so, on a hole-in-one, or (when unknown) when a pin distance exists. */
+export function shotIsOnGreen(shot: Shot): boolean {
+  if (shot.ballInHole || shot.holeVerdict === "made") return true;
+  if (typeof shot.ballOnGreen === "boolean") return shot.ballOnGreen;
+  const verdict = String(shot.holeVerdict || "").toLowerCase();
+  if (/off|miss/.test(verdict)) return false;
+  if (/green|on/.test(verdict)) return true;
+  const pin = readBallToPinFt(shot);
+  return pin != null && pin > 0;
+}
+
+function getReplay3d(shot: Shot): { videoUrl: string; posterUrl: string | null } | null {
+  const items = shot.mediaItems ?? [];
+  const video = items.find((m) => normalizeValue(m.mediaKind) === "replay_3d" && m.mediaUrl);
+  if (!video?.mediaUrl) return null;
+  const poster =
+    items.find((m) => normalizeValue(m.mediaKind) === "replay_3d_thumbnail" && m.mediaUrl)?.mediaUrl ?? null;
+  return {
+    videoUrl: toVideoUrl(video.mediaUrl, video.mediaKind) || video.mediaUrl,
+    posterUrl: poster ? toVideoUrl(poster, "replay_3d_thumbnail") || poster : null,
+  };
+}
+
+function shortClub(name: string): string {
+  return name.replace(/\s+(golf\s+club|golf\s+course|country\s+club|golf\s+links|golf)\s*$/i, "").trim() || name;
+}
+
+function renderMobileHeader(shot: Shot) {
+  const eyebrow = find("#shot-eyebrow");
+  const verdict = find("#shot-verdict");
+  const parts: string[] = [];
+  if (shot.courseName) parts.push(shortClub(shot.courseName));
+  if (shot.holeNumber != null) parts.push(`Hole ${shot.holeNumber}`);
+  const iso = shotDateIso(shot);
+  if (iso) {
+    const d = new Date(iso);
+    if (!Number.isNaN(d.getTime())) parts.push(d.toLocaleDateString("en-US", { month: "short", day: "numeric" }));
+  }
+  if (eyebrow) eyebrow.textContent = parts.join(" · ");
+  const on = shotIsOnGreen(shot);
+  if (verdict) {
+    verdict.classList.toggle("off", !on);
+    verdict.classList.toggle("on", on);
+    verdict.innerHTML = on ? `On <span class="ac">Green</span>` : `Off <span class="ac">Green</span>`;
+  }
+  const share3d = find("#share-3d");
+  const replay = on ? getReplay3d(shot) : null;
+  const video = find<HTMLVideoElement>("#r3v");
+  if (replay && video) {
+    if (share3d) share3d.dataset.shareUrl = replay.videoUrl;
+  } else if (share3d) {
+    delete share3d.dataset.shareUrl;
+  }
+  show("#replay3d", Boolean(replay && video));
+
+  // Strictly adaptive metrics: hide anything missing, zero or invalid.
+  const card = find("#shot-metrics-card");
+  const section = find("#shot-metrics");
+  if (!card || !section) return;
+  card.replaceChildren();
+  const pin = readBallToPinFt(shot);
+  const showPin = on && pin != null && pin > 0;
+  const total = readTotalDistanceYd(shot);
+  const speed = finiteNum(shot.ballSpeedMph);
+  const tiles: { label: string; value: string; unit: string }[] = [];
+  if (total != null && total > 0) tiles.push({ label: "Total distance", value: String(Math.round(total)), unit: "yds" });
+  if (speed != null && speed > 0) tiles.push({ label: "Ball speed", value: speed.toFixed(1).replace(/\.0$/, ""), unit: "mph" });
+  const count = (showPin ? 1 : 0) + tiles.length;
+  if (count === 0) {
+    section.hidden = true;
+    return;
+  }
+  section.hidden = false;
+  card.className = `hyb-mcard ${count === 1 ? "one" : count === 2 && !showPin ? "two" : "three"}${showPin && tiles.length === 0 ? " solo-pin" : ""}`;
+  if (showPin && pin != null) {
+    const pinEl = document.createElement("div");
+    pinEl.className = "pin";
+    const left = document.createElement("div");
+    const lbl = document.createElement("div");
+    lbl.className = "lbl";
+    lbl.textContent = "Distance to pin";
+    const v = document.createElement("div");
+    v.className = "v num";
+    v.textContent = cutFeet(pin);
+    const small = document.createElement("small");
+    small.textContent = "ft";
+    v.append(small);
+    left.append(lbl, v);
+    const flag = document.createElement("span");
+    flag.className = "flag";
+    flag.setAttribute("aria-hidden", "true");
+    flag.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-flag"/></svg>';
+    pinEl.append(left, flag);
+    card.append(pinEl);
+  }
+  if (tiles.length) {
+    const grid = document.createElement("div");
+    grid.className = `mgrid${tiles.length === 1 ? " one" : ""}`;
+    for (const t of tiles) {
+      const tile = document.createElement("div");
+      tile.className = "mtile";
+      const lbl = document.createElement("div");
+      lbl.className = "lbl";
+      lbl.textContent = t.label;
+      const v = document.createElement("div");
+      v.className = "v num";
+      v.textContent = t.value;
+      const small = document.createElement("small");
+      small.textContent = t.unit;
+      v.append(small);
+      tile.append(lbl, v);
+      grid.append(tile);
+    }
+    card.append(grid);
+  }
+}
+
+/** Temporary: Check Coaching goes nowhere on mobile. */
+function disableCoachNavigation() {
+  document.querySelectorAll<HTMLAnchorElement>("a.coach").forEach((a) => {
+    a.setAttribute("href", "#");
+    
+    if (a.dataset.noopWired) return;
+    a.dataset.noopWired = "1";
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  });
+}
+
 function showCoach(shot: Shot, href: string, variant: Section) {
   const score = coachGateScore(shot);
-  const visible = score != null || Boolean(shot.aiCoachRequested);
+  const visible = variant === "m" || score != null || Boolean(shot.aiCoachRequested);
   show(".coach", visible);
   show(".coach .ring", score != null);
 
@@ -153,19 +300,42 @@ function showCoach(shot: Shot, href: string, variant: Section) {
   arc?.setAttribute("stroke-dasharray", `${((ringLength * score) / 100).toFixed(2)} ${ringLength.toFixed(2)}`);
 }
 
-function showVideo(shot: Shot): () => void {
+function showVideo(shot: Shot, mobile = false, earlyAd?: Promise<EarlyAd | null>): () => void {
   const video = find<HTMLVideoElement>("#rv");
   const main = getMainVideo(shot);
   if (!video) return () => {};
   if (!main) return showNote("The video of this shot is not ready yet.");
-  video.src = main.videoUrl;
-  if (main.posterUrl) video.poster = main.posterUrl;
+  if (mobile) {
+    connectToMedia(main.videoUrl);
+    connectToMedia(main.posterUrl);
+    if (main.posterUrl) video.poster = main.posterUrl;
+    else video.removeAttribute("poster");
+    video.preload = "auto";
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.setAttribute("fetchpriority", "high");
+    video.src = !main.posterUrl && !main.videoUrl.includes("#")
+      ? main.videoUrl + "#t=0.001"
+      : main.videoUrl;
+  } else {
+    video.src = main.videoUrl;
+    if (main.posterUrl) video.poster = main.posterUrl;
+  }
   video.closest(".reel")?.classList.toggle("reel--camera", !main.isCinematic);
-  const removeAd = main.isCinematic ? playAdBefore(video, ownShotAdUrl(shot.shotId)) : () => {};
+  const removeAd = main.isCinematic ? playAdBefore(video, ownShotAdUrl(shot.shotId), earlyAd) : () => {};
+  delete video.dataset.userPaused;
+  const removeMainPlay = mobile ? setupMobileMainPlay(video) : () => {};
   if (isOnScreen(video) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     void video.play().catch(() => {});
   }
-  return removeAd;
+  return () => {
+    removeAd();
+    if (mobile) video.pause();
+    removeMainPlay();
+  };
 }
 
 export function ShotResultHydrator({
@@ -179,6 +349,7 @@ export function ShotResultHydrator({
     const base = basePath(variant);
     const root = document.documentElement;
     const uid = getUserId();
+    if (variant === "m") disableCoachNavigation();
     if (!uid) {
       setLoaded(true);
       return showNote("Log in to see this shot.", {
@@ -203,8 +374,7 @@ export function ShotResultHydrator({
     };
     shareButton?.addEventListener("click", onShare);
 
-    api.shots
-      .get(uid, shotId)
+    (variant === "m" ? getMobileShot(uid, shotId) : api.shots.get(uid, shotId))
       .then((loaded) => {
         if (cancelled) return;
         shot = loaded;
@@ -214,13 +384,33 @@ export function ShotResultHydrator({
         } catch {
           /* ignore */
         }
-        showNumbers(loaded, variant);
+        if (variant === "m") {
+          // Give the cinematic a head start before rendering the details below it.
+          const cleanupVideo = showVideo(loaded, true, takeEarlyAd(uid, shotId));
+          const cleanupScroll = setupMobileShotScroll();
+          cleanUp = () => {
+            cleanupVideo();
+            cleanupScroll();
+          };
+          renderMobileHeader(loaded);
+          const replay = shotIsOnGreen(loaded) ? getReplay3d(loaded) : null;
+          const cleanupReplay = deferMobileReplay(replay);
+          cleanUp = () => {
+            cleanupVideo();
+            cleanupScroll();
+            cleanupReplay();
+          };
+        } else {
+          showNumbers(loaded, variant);
+        }
         showCoach(loaded, coachingPath(variant, shotId), variant);
-        cleanUp = showVideo(loaded);
+        if (variant === "m") disableCoachNavigation();
+        if (variant !== "m") cleanUp = showVideo(loaded);
       })
       .catch(() => {
         if (cancelled) return;
         setLoaded(true);
+        cleanUp();
         cleanUp = showNote("Could not load this shot. Please try again.", { instead: true });
       })
       .finally(() => {
@@ -230,6 +420,7 @@ export function ShotResultHydrator({
     return () => {
       cancelled = true;
       cleanUp();
+      if (variant === "m") releaseMobileShot();
       shareButton?.removeEventListener("click", onShare);
       root.classList.remove("teeshot-shot-pending");
       setLoaded(false);

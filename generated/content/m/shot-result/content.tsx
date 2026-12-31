@@ -26,67 +26,79 @@ export default function MShotResultContent() {
             <MobileNav />
           </header>
           <main>
-            <div id="shot-skel" className="optb-skel" role="status" aria-label="Loading your shot">
-              <div className="optb-skel-video">
-                <div className="ts-skel-bleed" aria-hidden="true" />
-                <span className="vback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 6-6 6 6 6" /></svg></span>
-                <span className="vmenu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg></span>
-                <div className="ts-skel-status">
-                  <span className="ts-skel-spin" aria-hidden="true" />
-                  <div><b>Loading your shot…</b><small>Fetching the video and shot data</small></div>
-                </div>
-              </div>
-              <div className="sheet optb-skel-sheet">
-                <span className="ts-shimmer ts-shimmer-pill" style={{height: 26, width: 220}} />
-                <div className="ts-skel-titlerow">
-                  <span className="ts-shimmer" style={{height: 34, width: 168}} />
-                  <span className="ts-shimmer" style={{height: 44, width: 44, borderRadius: 12}} />
-                </div>
-                <span className="ts-shimmer" style={{height: 14, width: 180}} />
-              </div>
-            </div>
-            <div id="shot-stage" className="reel">
-              <video id="rv" muted loop playsInline preload="metadata" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay" />
+            <div className="hyb-topnav">
               <a className="vback" href="/m/my-swings" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></a>
               <button className="vmenu" type="button" id="shot-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
-              <div className="vbar ctrls">
-                <div className="seek">
-                  <span className="vtime" id="rv-cur">0:00</span>
-                  <div className="track" id="rv-track" role="slider" tabIndex={0} aria-label="Seek" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}><span><i id="rv-bar" /></span><b className="thumb" id="rv-thumb" aria-hidden="true" /></div>
-                  <span className="vtime" id="rv-dur">0:00</span>
+            </div>
+            <div id="shot-skel" className="optb-skel hyb-skel" role="status" aria-label="Loading your shot">
+              <div className="hyb-hero">
+                <div className="optb-skel-video">
+                  <div className="ts-skel-bleed" aria-hidden="true" />
+                  <div className="ts-skel-status">
+                    <span className="ts-skel-spin" aria-hidden="true" />
+                    <div><b>Loading your shot…</b><small>Fetching the video and shot data</small></div>
+                  </div>
                 </div>
-                <div className="crow">
-                  <button className="vbtn" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
-                  <div className="cgrp">
-                    <button className="vbtn" type="button" id="rv-sound" aria-label="Turn sound on"><svg aria-hidden="true"><use href="#i-mute" /></svg></button>
-                    <button className="vbtn" type="button" id="rv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
+                <div className="hyb-peek" aria-hidden="true"><span className="hyb-handle"><span /></span><span className="hyb-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6" /></svg><span>Scroll to see shot details</span></span></div>
+              </div>
+            </div>
+            <section className="hyb-hero" id="shot-hero" aria-label="Shot video">
+              <div id="shot-stage" className="reel">
+                <video id="rv" muted loop playsInline preload="auto" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay" />
+                <div className="hyb-rail">
+                  <button className="hyb-railbtn primary" type="button" id="rv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
+                  <button className="hyb-railbtn" type="button" id="share" aria-label="Share this shot"><svg aria-hidden="true"><use href="#i-share" /></svg></button>
+                </div>
+                <div className="vbar ctrls hyb-slim">
+                    <button className="hyb-rbtn play main-play" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
+                  <div className="seek">
+                    <span className="vtime" id="rv-cur">0:00</span>
+                    <div className="track" id="rv-track" role="slider" tabIndex={0} aria-label="Seek" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}><span><i id="rv-bar" /></span><b className="thumb" id="rv-thumb" aria-hidden="true" /></div>
+                    <span className="vtime" id="rv-dur">0:00</span>
+                  </div>
+                  <div className="crow hyb-hidden-ctrls" hidden>
+                    <div className="cgrp">
+                      <button className="vbtn" type="button" id="rv-sound" aria-label="Turn sound on"><svg aria-hidden="true"><use href="#i-mute" /></svg></button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div id="shot-data" className="sheet" hidden>
-              <div className="sheet-top">
-                <span className="eyebrow-pill" id="shot-pill"><i className="dot" aria-hidden="true" /><span id="shot-pill-text">Tee shot</span></span>
+              <div className="hyb-peek" id="shot-peek">
+                <button className="hyb-handle" type="button" data-hyb-scroll aria-label="Scroll to see shot details"><span /></button>
+                <button className="hyb-cue" type="button" data-hyb-scroll=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6" /></svg><span>Scroll to see shot details</span></button>
               </div>
-              <div className="titlerow">
-                <h1 className="display">Your <span className="red-word">shot</span></h1>
-                <button className="sharebtn" type="button" id="share" aria-label="Share this shot"><svg aria-hidden="true"><use href="#i-share" /></svg></button>
-              </div>
-              <p className="meta" />
-              <h2 className="display sec-h">Shot <span className="red-word">data</span></h2>
-              <section className="stats" aria-label="Shot data">
-                <div className="pin">
-                  <div><small>Distance to pin</small><b className="display" /></div>
-                  <span className="flag" aria-hidden="true"><svg><use href="#i-flag" /></svg></span>
+            </section>
+            <div id="shot-data" className="sheet hyb-details" hidden>
+              <header className="hyb-head" id="shot-head">
+                <p className="hyb-eyebrow" id="shot-eyebrow" />
+                <h1 className="display hyb-verdict" id="shot-verdict" />
+              </header>
+              <section className="hyb-replaysec" id="replay3d" hidden aria-label="3D replay">
+                <div className="hyb-replay">
+                  <div className="hyb-rstage">
+                    <video id="r3v" muted loop playsInline preload="none" aria-label="3D replay of the ball flight" />
+                    <span className="hyb-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L11 6z" fill="currentColor" /></svg><span>3D Replay</span></span>
+                    <div className="hyb-rail hyb-rrail">
+                      <button className="hyb-railbtn primary" type="button" id="r3-full" aria-label="Full screen 3D replay"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
+                      <button className="hyb-railbtn" type="button" id="share-3d" data-share-kind="replay3d" aria-label="Share 3D replay"><svg aria-hidden="true"><use href="#i-share" /></svg></button>
+                    </div>
+                    <div className="hyb-rctrls">
+                      <button className="hyb-rbtn play" type="button" id="r3-play" aria-label="Play 3D replay"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
+                      <div className="seek">
+                        <span className="vtime" id="r3-cur">0:00</span>
+                        <div className="track" id="r3-track" role="slider" tabIndex={0} aria-label="Seek 3D replay" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}><span><i id="r3-bar" /></span><b className="thumb" id="r3-thumb" aria-hidden="true" /></div>
+                        <span className="vtime" id="r3-dur">0:00</span>
+                      </div>
+                      <button className="hyb-rbtn" type="button" id="r3-sound" aria-label="Turn sound on"><svg aria-hidden="true"><use href="#i-mute" /></svg></button>
+                    </div>
+                  </div>
                 </div>
-                <div className="trio">
-                  <div><small>Ball speed</small><b className="display">—</b></div>
-                  <div><small>Total distance</small><b className="display">—</b></div>
-                  <div><small>Launch angle</small><b className="display">—</b></div>
-                </div>
-                <p className="nm-note">Not measured on this shot</p>
               </section>
-              <a className="coach coachcta" href="/m/coaching" hidden aria-labelledby="coach-title">
+              <section className="hyb-msec stats" id="shot-metrics" hidden aria-labelledby="shot-metrics-h">
+                <h2 className="hyb-mh" id="shot-metrics-h">Shot <span className="red-word">Metrics</span></h2>
+                <div className="hyb-mcard" id="shot-metrics-card" />
+              </section>
+              <a className="coach coachcta hyb-coach" href="#" aria-labelledby="coach-title" data-coach-noop={1}>
                 <div className="coach-top">
                   <div className="ring" role="img" aria-label="Swing score">
                     <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx={30} cy={30} r={25} fill="none" stroke="#1E4A30" strokeWidth={5} /><circle cx={30} cy={30} r={25} fill="none" stroke="#FFE14D" strokeWidth={5} strokeLinecap="round" strokeDasharray="0 157.08" /></svg>
@@ -100,7 +112,6 @@ export default function MShotResultContent() {
                 </div>
                 <span className="coach-go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span>
               </a>
-              <a className="btn btn-red" href="/m/play">Enter Contest <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
             </div>
           </main>
           <p className="toast" id="toast" role="status" aria-live="polite" />

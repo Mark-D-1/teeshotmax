@@ -191,7 +191,7 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
 .optb-skel-sheet .ts-skel-titlerow{margin-top:2px}
 
 
-#shot-skel:not([hidden]) ~ #shot-stage{display:none!important}
+#shot-skel:not([hidden]) ~ #shot-hero{display:none!important}
 `,
 ];
 export const inlineScripts: string[] = [
@@ -201,13 +201,14 @@ export const inlineScripts: string[] = [
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const v = $('rv'), play = $('rv-play'), sound = $('rv-sound'), full = $('rv-full'), bar = $('rv-bar'), track = $('rv-track');
   if (!v || !play) return;
-  let userPaused = calm;
+  let userPaused = v.dataset.userPaused ? v.dataset.userPaused === '1' : calm;
   const sync = () => {
-    const p = !v.paused;
+    const p = !v.paused && !v.ended;
     play.setAttribute('aria-label', p ? 'Pause video' : 'Play video');
     play.innerHTML = '<svg aria-hidden="true"><use href="#' + (p ? 'i-pause' : 'i-tri') + '"/></svg>';
   };
   v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  v.addEventListener('playing', sync); v.addEventListener('ended', sync); v.addEventListener('emptied', sync);
   v.addEventListener('timeupdate', () => {
     if (!v.duration) return;
     const p = (v.currentTime / v.duration) * 100;
@@ -217,7 +218,8 @@ export const inlineScripts: string[] = [
     const thumb = $('rv-thumb'); if (thumb) thumb.style.left = p + '%';
     track.setAttribute('aria-valuenow', Math.round(p));
   });
-  play.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
+  play.dataset.legacyPlayReady = '1';
+  play.addEventListener('click', e => { e.stopPropagation(); const paused = !v.paused && !v.ended; userPaused = paused; v.dataset.userPaused = paused ? '1' : '0'; if (paused) { v.pause(); } else { if (v.ended) v.currentTime = 0; if (v.getAttribute('src')) v.play().catch(() => {}); } sync(); });
   v.addEventListener('click', () => play.click());
   sound.addEventListener('click', () => {
     v.muted = !v.muted;
@@ -228,7 +230,7 @@ export const inlineScripts: string[] = [
   const seekTo = x => { const r = track.getBoundingClientRect(); if (v.duration) v.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * v.duration; };
   track.addEventListener('click', e => seekTo(e.clientX));
   track.addEventListener('keydown', e => { if (!v.duration) return; const d = e.key === 'ArrowRight' ? 2 : e.key === 'ArrowLeft' ? -2 : 0; if (d) { v.currentTime = Math.min(Math.max(v.currentTime + d, 0), v.duration); e.preventDefault(); } });
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !userPaused) v.play().catch(() => {}); else if (!e.isIntersecting && !v.paused) v.pause(); }), {threshold: .4}).observe(v);
+  new IntersectionObserver(es => es.forEach(e => { if (v.dataset.userPaused) userPaused = v.dataset.userPaused === '1'; if (e.isIntersecting && !userPaused) v.play().catch(() => {}); else if (!e.isIntersecting && !v.paused) v.pause(); }), {threshold: .4}).observe(v);
   sync();
 })();
 `,
@@ -240,6 +242,49 @@ export const inlineScripts: string[] = [
     const menu = document.getElementById('ts-menu-btn');
     if (menu) menu.click();
   });
+})();
+`,
+  `
+(() => {
+  document.querySelectorAll('[data-hyb-scroll]').forEach(b => b.addEventListener('click', () => {
+    const d = document.getElementById('shot-data');
+    if (d && !d.hidden) d.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }));
+  const $ = id => document.getElementById(id);
+  const v = $('r3v'); if (!v) return;
+  const play = $('r3-play'), sound = $('r3-sound'), full = $('r3-full'), bar = $('r3-bar'), track = $('r3-track'), thumb = $('r3-thumb');
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+  const sync = () => {
+    const p = !v.paused;
+    play.setAttribute('aria-label', p ? 'Pause 3D replay' : 'Play 3D replay');
+    play.innerHTML = '<svg aria-hidden="true"><use href="#' + (p ? 'i-pause' : 'i-tri') + '"/></svg>';
+  };
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  v.addEventListener('timeupdate', () => {
+    if (!v.duration) return;
+    const p = (v.currentTime / v.duration) * 100;
+    $('r3-cur').textContent = fmt(v.currentTime); $('r3-dur').textContent = fmt(v.duration);
+    bar.style.width = p + '%'; thumb.style.left = p + '%';
+    track.setAttribute('aria-valuenow', Math.round(p));
+  });
+  v.addEventListener('loadedmetadata', () => { $('r3-dur').textContent = fmt(v.duration); });
+  const toggle = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  play.addEventListener('click', toggle);
+  v.addEventListener('click', toggle);
+  sound.addEventListener('click', () => {
+    v.muted = !v.muted;
+    sound.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Mute 3D replay');
+    sound.innerHTML = '<svg aria-hidden="true"><use href="#' + (v.muted ? 'i-mute' : 'i-sound') + '"/></svg>';
+  });
+  full.addEventListener('click', () => {
+    const stage = v.parentElement;
+    if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
+    const f = stage.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen;
+    if (f) { try { (f === v.webkitEnterFullscreen ? v : stage)[f === v.webkitEnterFullscreen ? 'webkitEnterFullscreen' : 'requestFullscreen'](); } catch (e) {} }
+  });
+  const seekTo = x => { const r = track.getBoundingClientRect(); if (v.duration) v.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * v.duration; };
+  track.addEventListener('click', e => seekTo(e.clientX));
+  sync();
 })();
 `,
 ];

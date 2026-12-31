@@ -155,7 +155,7 @@ function showAd(ad: CinematicAd, frame: HTMLElement, done: () => void): () => vo
 }
 
 /** Holds `video` back on its first start until the ad (if any) is over. Returns a function that removes it all. */
-export function playAdBefore(video: HTMLVideoElement, adUrl: string | null): () => void {
+export function playAdBefore(video: HTMLVideoElement, adUrl: string | null, earlyAd?: Promise<CinematicAd | null>): () => void {
   const frame = video.parentElement;
   if (!adUrl || !frame) return () => {};
   let phase: "waiting" | "asking" | "ad" | "done" = "waiting";
@@ -171,7 +171,7 @@ export function playAdBefore(video: HTMLVideoElement, adUrl: string | null): () 
     video.pause();
     if (phase !== "waiting") return;
     phase = "asking";
-    void askForAd(adUrl).then((ad) => {
+    void (earlyAd ?? askForAd(adUrl)).then((ad) => {
       if (phase !== "asking") return;
       if (!ad) return finish();
       phase = "ad";

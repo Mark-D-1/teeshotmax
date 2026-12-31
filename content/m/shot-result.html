@@ -189,7 +189,7 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
 .optb-skel-sheet .ts-skel-titlerow{margin-top:2px}
 
 
-#shot-skel:not([hidden]) ~ #shot-stage{display:none!important}
+#shot-skel:not([hidden]) ~ #shot-hero{display:none!important}
 </style>
 <script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
 <link rel="stylesheet" href="/shared/teeshot-theme.css?v=14">
@@ -215,71 +215,85 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
 </header>
 
 <main>
-  <div id="shot-skel" class="optb-skel" role="status" aria-label="Loading your shot">
-    <div class="optb-skel-video">
-      <div class="ts-skel-bleed" aria-hidden="true"></div>
-      <span class="vback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></span>
-      <span class="vmenu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
-      <div class="ts-skel-status">
-        <span class="ts-skel-spin" aria-hidden="true"></span>
-        <div><b>Loading your shot…</b><small>Fetching the video and shot data</small></div>
+  <div class="hyb-topnav">
+    <a class="vback" href="/m/my-swings" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <button class="vmenu" type="button" id="shot-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+
+  <div id="shot-skel" class="optb-skel hyb-skel" role="status" aria-label="Loading your shot">
+    <div class="hyb-hero">
+      <div class="optb-skel-video">
+        <div class="ts-skel-bleed" aria-hidden="true"></div>
+        <div class="ts-skel-status">
+          <span class="ts-skel-spin" aria-hidden="true"></span>
+          <div><b>Loading your shot…</b><small>Fetching the video and shot data</small></div>
+        </div>
       </div>
-    </div>
-    <div class="sheet optb-skel-sheet">
-      <span class="ts-shimmer ts-shimmer-pill" style="height:26px;width:220px"></span>
-      <div class="ts-skel-titlerow">
-        <span class="ts-shimmer" style="height:34px;width:168px"></span>
-        <span class="ts-shimmer" style="height:44px;width:44px;border-radius:12px"></span>
-      </div>
-      <span class="ts-shimmer" style="height:14px;width:180px"></span>
+      <div class="hyb-peek" aria-hidden="true"><span class="hyb-handle"><span></span></span><span class="hyb-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg><span>Scroll to see shot details</span></span></div>
     </div>
   </div>
 
-  <div id="shot-stage" class="reel">
-    <video id="rv" muted loop playsinline preload="metadata" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay"></video>
-    <a class="vback" href="/m/my-swings" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
-    <button class="vmenu" type="button" id="shot-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="vbar ctrls">
-      <div class="seek">
-        <span class="vtime" id="rv-cur">0:00</span>
-        <div class="track" id="rv-track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><i id="rv-bar"></i></span><b class="thumb" id="rv-thumb" aria-hidden="true"></b></div>
-        <span class="vtime" id="rv-dur">0:00</span>
+  <section class="hyb-hero" id="shot-hero" aria-label="Shot video">
+    <div id="shot-stage" class="reel">
+      <video id="rv" muted loop playsinline preload="auto" aria-label="Your shot reel: the swing, the shot tracer and a slow-motion replay"></video>
+      <div class="hyb-rail">
+        <button class="hyb-railbtn primary" type="button" id="rv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+        <button class="hyb-railbtn" type="button" id="share" aria-label="Share this shot"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
       </div>
-      <div class="crow">
-        <button class="vbtn" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
-        <div class="cgrp">
-          <button class="vbtn" type="button" id="rv-sound" aria-label="Turn sound on"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
-          <button class="vbtn" type="button" id="rv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+      <div class="vbar ctrls hyb-slim">
+          <button class="hyb-rbtn play main-play" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
+        <div class="seek">
+          <span class="vtime" id="rv-cur">0:00</span>
+          <div class="track" id="rv-track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><i id="rv-bar"></i></span><b class="thumb" id="rv-thumb" aria-hidden="true"></b></div>
+          <span class="vtime" id="rv-dur">0:00</span>
+        </div>
+        <div class="crow hyb-hidden-ctrls" hidden>
+          <div class="cgrp">
+            <button class="vbtn" type="button" id="rv-sound" aria-label="Turn sound on"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-
-  <div id="shot-data" class="sheet" hidden>
-    <div class="sheet-top">
-      <span class="eyebrow-pill" id="shot-pill"><i class="dot" aria-hidden="true"></i><span id="shot-pill-text">Tee shot</span></span>
+    <div class="hyb-peek" id="shot-peek">
+      <button class="hyb-handle" type="button" data-hyb-scroll aria-label="Scroll to see shot details"><span></span></button>
+      <button class="hyb-cue" type="button" data-hyb-scroll><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg><span>Scroll to see shot details</span></button>
     </div>
-    <div class="titlerow">
-      <h1 class="display">Your <span class="red-word">shot</span></h1>
-      <button class="sharebtn" type="button" id="share" aria-label="Share this shot"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
-    </div>
-    <p class="meta"></p>
+  </section>
 
-    <h2 class="display sec-h">Shot <span class="red-word">data</span></h2>
-    <section class="stats" aria-label="Shot data">
-      <div class="pin">
-        <div><small>Distance to pin</small><b class="display"></b></div>
-        <span class="flag" aria-hidden="true"><svg><use href="#i-flag"/></svg></span>
+  <div id="shot-data" class="sheet hyb-details" hidden>
+    <header class="hyb-head" id="shot-head">
+      <p class="hyb-eyebrow" id="shot-eyebrow"></p>
+      <h1 class="display hyb-verdict" id="shot-verdict"></h1>
+    </header>
+
+    <section class="hyb-replaysec" id="replay3d" hidden aria-label="3D replay">
+      <div class="hyb-replay">
+        <div class="hyb-rstage">
+          <video id="r3v" muted loop playsinline preload="none" aria-label="3D replay of the ball flight"></video>
+          <span class="hyb-badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L11 6z" fill="currentColor"/></svg><span>3D Replay</span></span>
+          <div class="hyb-rail hyb-rrail">
+            <button class="hyb-railbtn primary" type="button" id="r3-full" aria-label="Full screen 3D replay"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+            <button class="hyb-railbtn" type="button" id="share-3d" data-share-kind="replay3d" aria-label="Share 3D replay"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
+          </div>
+          <div class="hyb-rctrls">
+            <button class="hyb-rbtn play" type="button" id="r3-play" aria-label="Play 3D replay"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
+            <div class="seek">
+              <span class="vtime" id="r3-cur">0:00</span>
+              <div class="track" id="r3-track" role="slider" tabindex="0" aria-label="Seek 3D replay" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span><i id="r3-bar"></i></span><b class="thumb" id="r3-thumb" aria-hidden="true"></b></div>
+              <span class="vtime" id="r3-dur">0:00</span>
+            </div>
+            <button class="hyb-rbtn" type="button" id="r3-sound" aria-label="Turn sound on"><svg aria-hidden="true"><use href="#i-mute"/></svg></button>
+          </div>
+        </div>
       </div>
-      <div class="trio">
-        <div><small>Ball speed</small><b class="display">—</b></div>
-        <div><small>Total distance</small><b class="display">—</b></div>
-        <div><small>Launch angle</small><b class="display">—</b></div>
-      </div>
-      <p class="nm-note">Not measured on this shot</p>
     </section>
 
-    <a class="coach coachcta" href="/m/coaching.html" hidden aria-labelledby="coach-title">
+    <section class="hyb-msec stats" id="shot-metrics" hidden aria-labelledby="shot-metrics-h">
+      <h2 class="hyb-mh" id="shot-metrics-h">Shot <span class="red-word">Metrics</span></h2>
+      <div class="hyb-mcard" id="shot-metrics-card"></div>
+    </section>
+
+    <a class="coach coachcta hyb-coach" href="#" aria-labelledby="coach-title" data-coach-noop="1">
       <div class="coach-top">
         <div class="ring" role="img" aria-label="Swing score">
           <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="none" stroke="#1E4A30" stroke-width="5"/><circle cx="30" cy="30" r="25" fill="none" stroke="#FFE14D" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 157.08"/></svg>
@@ -293,8 +307,6 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
       </div>
       <span class="coach-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
     </a>
-
-    <a class="btn btn-red" href="/m/play.html">Enter Contest <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </main>
 
@@ -307,13 +319,14 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const v = $('rv'), play = $('rv-play'), sound = $('rv-sound'), full = $('rv-full'), bar = $('rv-bar'), track = $('rv-track');
   if (!v || !play) return;
-  let userPaused = calm;
+  let userPaused = v.dataset.userPaused ? v.dataset.userPaused === '1' : calm;
   const sync = () => {
-    const p = !v.paused;
+    const p = !v.paused && !v.ended;
     play.setAttribute('aria-label', p ? 'Pause video' : 'Play video');
     play.innerHTML = '<svg aria-hidden="true"><use href="#' + (p ? 'i-pause' : 'i-tri') + '"/></svg>';
   };
   v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  v.addEventListener('playing', sync); v.addEventListener('ended', sync); v.addEventListener('emptied', sync);
   v.addEventListener('timeupdate', () => {
     if (!v.duration) return;
     const p = (v.currentTime / v.duration) * 100;
@@ -323,7 +336,8 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
     const thumb = $('rv-thumb'); if (thumb) thumb.style.left = p + '%';
     track.setAttribute('aria-valuenow', Math.round(p));
   });
-  play.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(() => {}); } else { userPaused = true; v.pause(); } });
+  play.dataset.legacyPlayReady = '1';
+  play.addEventListener('click', e => { e.stopPropagation(); const paused = !v.paused && !v.ended; userPaused = paused; v.dataset.userPaused = paused ? '1' : '0'; if (paused) { v.pause(); } else { if (v.ended) v.currentTime = 0; if (v.getAttribute('src')) v.play().catch(() => {}); } sync(); });
   v.addEventListener('click', () => play.click());
   sound.addEventListener('click', () => {
     v.muted = !v.muted;
@@ -334,7 +348,7 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
   const seekTo = x => { const r = track.getBoundingClientRect(); if (v.duration) v.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * v.duration; };
   track.addEventListener('click', e => seekTo(e.clientX));
   track.addEventListener('keydown', e => { if (!v.duration) return; const d = e.key === 'ArrowRight' ? 2 : e.key === 'ArrowLeft' ? -2 : 0; if (d) { v.currentTime = Math.min(Math.max(v.currentTime + d, 0), v.duration); e.preventDefault(); } });
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !userPaused) v.play().catch(() => {}); else if (!e.isIntersecting && !v.paused) v.pause(); }), {threshold: .4}).observe(v);
+  new IntersectionObserver(es => es.forEach(e => { if (v.dataset.userPaused) userPaused = v.dataset.userPaused === '1'; if (e.isIntersecting && !userPaused) v.play().catch(() => {}); else if (!e.isIntersecting && !v.paused) v.pause(); }), {threshold: .4}).observe(v);
   sync();
 })();
 </script>
@@ -346,6 +360,49 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
     const menu = document.getElementById('ts-menu-btn');
     if (menu) menu.click();
   });
+})();
+</script>
+<script>
+(() => {
+  document.querySelectorAll('[data-hyb-scroll]').forEach(b => b.addEventListener('click', () => {
+    const d = document.getElementById('shot-data');
+    if (d && !d.hidden) d.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }));
+  const $ = id => document.getElementById(id);
+  const v = $('r3v'); if (!v) return;
+  const play = $('r3-play'), sound = $('r3-sound'), full = $('r3-full'), bar = $('r3-bar'), track = $('r3-track'), thumb = $('r3-thumb');
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+  const sync = () => {
+    const p = !v.paused;
+    play.setAttribute('aria-label', p ? 'Pause 3D replay' : 'Play 3D replay');
+    play.innerHTML = '<svg aria-hidden="true"><use href="#' + (p ? 'i-pause' : 'i-tri') + '"/></svg>';
+  };
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  v.addEventListener('timeupdate', () => {
+    if (!v.duration) return;
+    const p = (v.currentTime / v.duration) * 100;
+    $('r3-cur').textContent = fmt(v.currentTime); $('r3-dur').textContent = fmt(v.duration);
+    bar.style.width = p + '%'; thumb.style.left = p + '%';
+    track.setAttribute('aria-valuenow', Math.round(p));
+  });
+  v.addEventListener('loadedmetadata', () => { $('r3-dur').textContent = fmt(v.duration); });
+  const toggle = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  play.addEventListener('click', toggle);
+  v.addEventListener('click', toggle);
+  sound.addEventListener('click', () => {
+    v.muted = !v.muted;
+    sound.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Mute 3D replay');
+    sound.innerHTML = '<svg aria-hidden="true"><use href="#' + (v.muted ? 'i-mute' : 'i-sound') + '"/></svg>';
+  });
+  full.addEventListener('click', () => {
+    const stage = v.parentElement;
+    if (document.fullscreenElement) { document.exitFullscreen?.(); return; }
+    const f = stage.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen;
+    if (f) { try { (f === v.webkitEnterFullscreen ? v : stage)[f === v.webkitEnterFullscreen ? 'webkitEnterFullscreen' : 'requestFullscreen'](); } catch (e) {} }
+  });
+  const seekTo = x => { const r = track.getBoundingClientRect(); if (v.duration) v.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * v.duration; };
+  track.addEventListener('click', e => seekTo(e.clientX));
+  sync();
 })();
 </script>
 <script src="/shared/teeshot-theme.js?v=16" defer></script>

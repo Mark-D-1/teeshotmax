@@ -18,6 +18,11 @@ export type SwingsRowView = {
   statusClass: "s-ready" | "s-money" | "s-muted";
   poster?: string;
   processing: boolean;
+  /** Mobile v2 card fields. */
+  club: string;
+  hole: string;
+  dateTime: string;
+  games: string[];
   filter: { won: boolean; ai: boolean; ctp: boolean };
 };
 
@@ -91,6 +96,35 @@ export function buildSwingsRowView(
 
   const poster = processing ? undefined : pickListPosterUrl(shot);
 
+  const extra = shot as Shot & {
+    clubName?: string | null;
+    facilityName?: string | null;
+    longestPutt?: boolean | null;
+    longestPuttContest?: boolean | null;
+  };
+  const club = (shot.courseName || extra.clubName || extra.facilityName || "").trim();
+  const hole = shot.holeNumber != null ? `Hole ${shot.holeNumber}` : "";
+  let dateTime = "";
+  const iso = shotDateIso(shot);
+  if (iso) {
+    const dt = new Date(iso);
+    if (!Number.isNaN(dt.getTime())) {
+      const day = dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      const time = dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      dateTime = `${day} · ${time}`;
+    }
+  }
+  const games: string[] = [];
+  if (shot.betAmount != null && shot.betAmount > 0) games.push("Hole-in-One");
+  if (shot.dailyContest) games.push("Closest to Pin");
+  if (extra.longestPutt || extra.longestPuttContest) games.push("Longest Putt");
+  if (shot.aiCoachRequested) games.push("AI Coaching");
+  if (!games.length) {
+    // Older shots without entry flags: fall back to the contest the swing counted for.
+    if (isHio) games.push("Hole-in-One");
+    else if (shot.contestFee != null && shot.contestFee > 0) games.push("Closest to Pin");
+  }
+
   return {
     shotId,
     href: shotId ? `${basePath}/shot-result/${encodeURIComponent(shotId)}` : "#",
@@ -100,6 +134,10 @@ export function buildSwingsRowView(
     statusClass,
     poster,
     processing: processing && !poster,
+    club,
+    hole,
+    dateTime,
+    games,
     filter: {
       won: Boolean(won || wonText),
       ai: tags.ai,

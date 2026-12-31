@@ -9,7 +9,8 @@
       const saved = localStorage.getItem(KEY);
       if (saved === 'light' || saved === 'dark') return saved;
     } catch {}
-    return mq.matches ? 'light' : 'dark';
+    // Default to Day (light) mode unless the user picked a theme.
+    return 'light';
   };
 
   const swapLogos = (theme) => {
@@ -150,7 +151,8 @@
   if (mq.addEventListener) {
     mq.addEventListener('change', (e) => {
       try { if (localStorage.getItem(KEY)) return; } catch {}
-      applyTheme(e.matches ? 'light' : 'dark', false);
+      // No saved choice: stay on the Day default instead of following the OS.
+      applyTheme('light', false);
     });
   }
   window.addEventListener('storage', (e) => {
