@@ -331,14 +331,8 @@
     sec.hidden = false;
   }
 
-  /* ---- How to land it closer: one thing to do next time, on a photo of where the ball ended up ---- */
-  var LC_W = 600;
-  var LC_H = 400;
-
-  function pt(v) {
-    return Array.isArray(v) && isFinite(v[0]) && isFinite(v[1]) && v[0] !== null && v[1] !== null ? [Number(v[0]), Number(v[1])] : null;
-  }
-
+  /* ---- How to land it closer: one thing to do next time, on a picture of where the ball ended up ----
+     The server draws the ring, the arrow and the labels into the picture, so here it is a plain image. */
   function filterLandCloser(card) {
     if (!card || typeof card !== "object") return null;
     var ok = ["title", "headline", "whatHappened", "closer", "nextShot"].every(function (k) {
@@ -347,110 +341,104 @@
     return ok ? card : null;
   }
 
-  /** The 3:2 part of the frame that holds the ball and the flag, and how its pixels map onto the drawing. */
-  function lcView(pic) {
-    var sw = pic.size[0], sh = pic.size[1], ball = pic.ball, other = pic.flag || ball;
-    var closest = (pic.camera === "hole" ? 1150 : 1000) * (sw / 3840);
-    var w = Math.min(sw, sh * 1.5, Math.max(closest, Math.abs(ball[0] - other[0]) * 1.5, Math.abs(ball[1] - other[1]) * 3.4));
-    var h = w / 1.5;
-    var clamp = function (v, max) { return Math.min(Math.max(v, 0), max); };
-    var x = clamp((ball[0] + other[0]) / 2 - w / 2, sw - w);
-    var y = clamp((ball[1] + other[1]) / 2 - h * (pic.camera === "hole" ? 0.58 : 0.52), sh - h);
-    var k = LC_W / w;
-    return { x: x, y: y, k: k, at: function (p) { return [(p[0] - x) * k, (p[1] - y) * k]; } };
-  }
-
-  function lcPill(x, y, text, fill) {
-    var w = text.length * 12.4 + 26;
-    var cx = Math.min(Math.max(x, w / 2 + 6), LC_W - w / 2 - 6);
-    var cy = Math.min(Math.max(y, 22), LC_H - 22);
-    return '<rect x="' + (cx - w / 2) + '" y="' + (cy - 19) + '" width="' + w + '" height="38" rx="19" fill="' + fill + '"/>' +
-      '<text x="' + cx + '" y="' + (cy + 8) + '" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">' + esc(text) + "</text>";
-  }
-
-  /** Ball to flag only. Never a tee-to-flag line: we do not know where the golfer aimed. */
-  function lcArrow(from, to) {
-    var d = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    if (d < 54) return "";
-    var ux = (to[0] - from[0]) / d, uy = (to[1] - from[1]) / d;
-    var tx = to[0] - ux * 8, ty = to[1] - uy * 8;
-    return '<path d="M' + (from[0] + ux * 20) + " " + (from[1] + uy * 20) + "L" + (tx - ux * 14) + " " + (ty - uy * 14) +
-      '" stroke="#ffd34d" stroke-width="5" stroke-dasharray="11 8"/><path fill="#ffd34d" d="M' + tx + " " + ty +
-      "L" + (tx - ux * 18 - uy * 9) + " " + (ty - uy * 18 + ux * 9) + "L" + (tx - ux * 18 + uy * 9) + " " + (ty - uy * 18 - ux * 9) + 'z"/>';
-  }
-
-  function lcPicture(card) {
-    var raw = card.picture;
-    if (!raw || !raw.videoUrl || !pt(raw.size) || !pt(raw.ball) || !isFinite(raw.at)) return "";
-    var pic = { camera: raw.camera, size: pt(raw.size), ball: pt(raw.ball), flag: pt(raw.flag), flagTop: pt(raw.flagTop) };
-    var view = lcView(pic);
-    var b = view.at(pic.ball);
-    var f = pic.flag ? view.at(pic.flag) : null;
-    var top = pic.flagTop ? view.at(pic.flagTop) : null;
-    var fall = (Array.isArray(raw.path) ? raw.path : []).map(pt).filter(Boolean).map(function (p) {
-      return view.at(p).map(function (n) { return n.toFixed(1); }).join(",");
-    });
-    var above = f && b[1] < f[1] - 4 && Math.abs(b[0] - f[0]) < 190;
-    var label = pic.camera === "tee" ? "Landed here" : card.distanceFt == null ? "Your ball" : Math.round(card.distanceFt) + " ft from the flag";
-    var line = function (color, width) {
-      return '<polyline points="' + fall.join(" ") + '" stroke="' + color + '" stroke-width="' + width + '" stroke-linejoin="round" stroke-linecap="round"/>';
-    };
-    var pct = function (v, of) { return ((v * view.k) / of) * 100 + "%"; };
-    return (
-      '<figure class="lc-pic"><div class="lc-frame"><video src="' + esc(raw.videoUrl) + '" muted playsinline preload="metadata" aria-hidden="true" data-at="' + Number(raw.at) +
-      '" style="width:' + pct(pic.size[0], LC_W) + ";left:" + pct(-view.x, LC_W) + ";top:" + pct(-view.y, LC_H) + '"></video>' +
-      '<svg viewBox="0 0 ' + LC_W + " " + LC_H + '" fill="none" role="img" aria-label="' +
-      (pic.camera === "hole" ? "Photo of the green with your ball and the flag marked" : "Photo from the tee with your landing spot and the flag marked") + '">' +
-      (fall.length > 1 ? line("#0b1f14", 7) + line("#fff", 4) : "") +
-      (f ? lcArrow(b, f) : "") +
-      '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="15" stroke="#fff" stroke-width="4"/>' +
-      lcPill(b[0], above ? b[1] - 40 : b[1] + 40, label, "#0f2a1b") +
-      (top ? lcPill(top[0], top[1] - 18, "Flag", "#c8362f") : "") +
-      '</svg><span class="lc-wait">Loading the picture…</span></div>' +
-      (pic.camera === "hole" ? "<figcaption>Seen from behind the green, so left and right are swapped.</figcaption>" : "") +
-      "</figure>"
-    );
-  }
-
-  function wireLcPicture(mount) {
-    var fig = mount.querySelector(".lc-pic");
-    var v = fig && fig.querySelector("video");
-    if (!v) return;
-    var at = Number(v.dataset.at);
-    var seek = function () {
-      if (!isFinite(v.duration)) return;
-      v.currentTime = Math.min(Math.max(at < 0 ? v.duration + at : at, 0.01), Math.max(v.duration - 0.05, 0));
-    };
-    v.addEventListener("seeked", function () { fig.classList.add("on"); });
-    v.addEventListener("error", function () { fig.remove(); });
-    v.addEventListener("loadedmetadata", seek);
-    if (v.readyState >= 1) seek();
-  }
-
   function fact(label, text) {
     return text ? '<div class="sc-fact"><dt>' + esc(label) + "</dt><dd>" + esc(text) + "</dd></div>" : "";
   }
 
-  function renderLandCloser(raw) {
+  function lcFigure(kind, url, alt, note) {
+    return (
+      '<figure class="lc-fig lc-fig--' + kind + '"' + (url ? "" : ' data-wait="1"') + '>' +
+      '<button type="button" class="lc-open" aria-label="Open the picture full screen"' + (url ? "" : " disabled") + ">" +
+      "<img" + (url ? ' src="' + esc(url) + '"' : "") + ' alt="' + esc(alt) + '"></button>' +
+      (url ? "" : '<p class="lc-wait" role="status">Making your picture…</p>') +
+      (note ? "<figcaption>" + esc(note) + "</figcaption>" : "") +
+      "</figure>"
+    );
+  }
+
+  /** Puts a picture in its place; the figure goes away when there is no picture to show. */
+  function lcShow(fig, url) {
+    if (!url) {
+      fig.remove();
+      return;
+    }
+    fig.removeAttribute("data-wait");
+    var wait = fig.querySelector(".lc-wait");
+    if (wait) wait.remove();
+    fig.querySelector(".lc-open").disabled = false;
+    fig.querySelector("img").src = url;
+  }
+
+  /**
+   * One request serves both pictures: it waits for the one still being made, and brings new links
+   * when the old ones have run out. Each picture gets one second chance, then it is left out.
+   */
+  function wireLandCloser(mount, shotId, userId) {
+    var asked = null;
+    var fresh = function () {
+      if (!asked) {
+        asked = shotId && userId && global.teeshotApi
+          ? global.teeshotApi.shots.landCloser(userId, shotId).catch(function () { return null; })
+          : Promise.resolve(null);
+      }
+      return asked;
+    };
+    var urlOf = {
+      green: function (card) { return card && card.picture && card.picture.imageUrl; },
+      posture: function (card) { return card && card.postureImageUrl; },
+    };
+    Object.keys(urlOf).forEach(function (kind) {
+      var fig = mount.querySelector(".lc-fig--" + kind);
+      if (!fig) return;
+      var img = fig.querySelector("img");
+      var retried = false;
+      var again = function () {
+        retried = true;
+        fresh().then(function (card) { lcShow(fig, urlOf[kind](card)); });
+      };
+      img.addEventListener("error", function () {
+        if (retried) fig.remove();
+        else again();
+      });
+      fig.querySelector(".lc-open").addEventListener("click", function () {
+        openFs(img.currentSrc || img.src, img.alt);
+      });
+      if (fig.dataset.wait) again();
+    });
+  }
+
+  /** The page's heading look: the last word in the accent colour. */
+  function lcHeadline(text) {
+    var words = String(text).trim().split(/\s+/);
+    var last = words.pop();
+    return (words.length ? esc(words.join(" ")) + " " : "") + '<span class="red-word">' + esc(last) + "</span>";
+  }
+
+  function renderLandCloser(raw, shotId, userId) {
     var sec = document.getElementById("land-closer");
     var mount = document.getElementById("land-closer-mount");
     if (!sec || !mount) return null;
-    var card = filterLandCloser(raw);
+    // phone pages only: the desktop page does not show this card
+    var card = /^\/m(\/|$)/.test(location.pathname) ? filterLandCloser(raw) : null;
     sec.hidden = !card;
     mount.innerHTML = "";
     if (!card) return null;
-    var title = document.getElementById("land-closer-title");
-    if (title) title.textContent = card.title;
-    var drill = card.drill && card.drill.title && card.drill.text
-      ? '<details class="sc-drill"><summary>Drill: ' + esc(card.drill.title) + '</summary><div class="sc-drill-in"><p>' + esc(card.drill.text) + "</p></div></details>"
-      : "";
+    var pic = card.picture && (card.picture.imageUrl || card.picture.pending) ? card.picture : null;
+    var drill = card.drill && card.drill.title && card.drill.text ? card.drill : null;
+    var say = function (label, text) {
+      return '<div class="lc-say"><h4>' + esc(label) + "</h4><p>" + esc(text) + "</p></div>";
+    };
     mount.innerHTML =
-      '<div class="lc-grid">' + lcPicture(card) +
-      '<div class="lc-words"><div class="lc-next"><span>On your next shot</span><b>' + esc(card.headline) + "</b><p>" + esc(card.nextShot) + "</p>" +
-      (card.aimNote ? "<p>" + esc(card.aimNote) + "</p>" : "") + "</div>" +
-      '<dl class="sc-facts">' + fact("What happened", card.whatHappened) + fact("What would have been closer", card.closer) + "</dl>" +
-      drill + "</div></div>";
-    wireLcPicture(mount);
+      '<article class="lc">' +
+      '<header class="lc-head"><p class="eyebrow">' + esc(card.title) + '</p><h2 class="display" id="land-closer-title">' + lcHeadline(card.headline) + "</h2></header>" +
+      (pic ? lcFigure("green", pic.imageUrl, pic.alt || "Where your ball finished and the flag", pic.note) : "") +
+      '<div class="lc-words">' + say("What happened", card.whatHappened) + say("What would have landed it closer", card.closer) +
+      '<div class="lc-next"><h4>On your next shot</h4><p>' + esc(card.nextShot) + "</p>" +
+      (card.aimNote ? '<p class="lc-aim">' + esc(card.aimNote) + "</p>" : "") + "</div></div>" +
+      (card.postureImageUrl ? lcFigure("posture", card.postureImageUrl, "Your back angle at setup and at impact", "") : "") +
+      (drill ? '<p class="lc-drill">Practise it: <b>' + esc(drill.title.replace(/[.\s]+$/, "")) + ".</b> " + esc(drill.text) + "</p>" : "") +
+      "</article>";
+    wireLandCloser(mount, shotId, userId);
     return card;
   }
 
@@ -514,7 +502,7 @@
 
   function apply(shot, shotId, userId) {
     var ai = shot && shot.aiCoach;
-    renderShotReview(ai && ai.shotReview, Boolean(renderLandCloser(ai && ai.landCloser)));
+    renderShotReview(ai && ai.shotReview, Boolean(renderLandCloser(ai && ai.landCloser, shotId, userId)));
     var fix = renderFixFirst(ai && ai.fixFirst, shotId, userId);
     renderCompare(withoutPicture(ai && ai.swingCompare, fix && fix.picture && fix.picture.key), shotId, userId);
     renderPattern(ai && ai.swingPattern);

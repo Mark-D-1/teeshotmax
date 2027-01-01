@@ -54,7 +54,7 @@ export function DetailSkeleton({
             <span className="ts-skel-spin" aria-hidden="true" />
             <div>
               <b>Analyzing your swing…</b>
-              <small>Scoring your 5 swing steps</small>
+              <small>Scoring your swing</small>
               <div className="ts-skel-prog5" aria-hidden="true">
                 <i className="on" /><i className="on" /><i /><i /><i />
               </div>

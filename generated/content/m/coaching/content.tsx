@@ -34,7 +34,7 @@ export default function MCoachingContent({ shotId }: { shotId?: string } = {}) {
                   <span className="ts-skel-spin" aria-hidden="true" />
                   <div>
                     <b>Analyzing your swing…</b>
-                    <small>Scoring your 5 swing steps</small>
+                    <small>Scoring your swing</small>
                     <div className="ts-skel-prog5" aria-hidden="true"><i className="on" /><i className="on" /><i /><i /><i /></div>
                   </div>
                 </div>
@@ -53,7 +53,6 @@ export default function MCoachingContent({ shotId }: { shotId?: string } = {}) {
                   <input className="coach-seek" type="range" min={0} max={1000} step={1} defaultValue={0} aria-label="Coaching video progress" />
                   <button className="vbtn coach-full" type="button" id="sv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
                 </div>
-                <div id="segs" hidden />
               </div>
               {/* compact swing score */}
               <section className="score compact" aria-label="Swing score">
@@ -84,28 +83,12 @@ export default function MCoachingContent({ shotId }: { shotId?: string } = {}) {
               </section>
               {/* this shot */}
               <section className="blk" id="land-closer" hidden aria-labelledby="land-closer-title">
-                <h2 className="display h2" id="land-closer-title">How to land it closer</h2>
                 <div id="land-closer-mount" />
               </section>
               <section className="blk" id="shot-review" hidden aria-labelledby="shot-review-title">
                 <h2 className="display h2" id="shot-review-title">Shot <span className="red-word">review</span></h2>
                 <p className="sub">What your ball and body did on this shot.</p>
                 <div id="shot-review-mount" />
-              </section>
-              {/* step by step */}
-              <section className="blk" id="steps" aria-labelledby="steps-title">
-                <p className="eyebrow">Your swing in 5 steps</p>
-                <h2 className="display h2" id="steps-title">Step by <span className="red-word">step</span></h2>
-                <div className="steps-rail" id="rail" role="tablist" aria-label="Swing steps" />
-                <article className="tip" id="tip" role="tabpanel" aria-live="polite">
-                  <div className="tip-top"><span className="kind" id="tip-kind" hidden /><span className="count" id="tip-count" /></div>
-                  <h3 className="display" id="tip-title" />
-                  <p id="tip-cue" />
-                </article>
-                <div className="nav3">
-                  <button className="sq" type="button" id="prev" aria-label="Previous step"><svg aria-hidden="true"><use href="#i-left" /></svg></button>
-                  <button className="sq" type="button" id="next" aria-label="Next step"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
-                </div>
               </section>
               {/* swing trace */}
               <section className="blk" id="trace" aria-labelledby="trace-title">

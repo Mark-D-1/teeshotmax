@@ -6,7 +6,7 @@
     var controller = new AbortController();
     var timer = setTimeout(function () {
       controller.abort();
-    }, TIMEOUT_MS);
+    }, init.timeoutMs || TIMEOUT_MS);
 
     return fetch(path, {
       method: init.method || "GET",
@@ -110,6 +110,18 @@
           if (data.shot) return data.shot;
           if (data.shotId) return data;
           throw new Error("Shot not found");
+        });
+      },
+      /** The "How to land it closer" card. The server finishes its picture first, so this can take longer. */
+      landCloser: function (userId, shotId) {
+        return request(
+          "/api/shots/" +
+            encodeURIComponent(shotId) +
+            "/land-closer?userId=" +
+            encodeURIComponent(userId),
+          { timeoutMs: 45000 },
+        ).then(function (data) {
+          return data.landCloser || null;
         });
       },
     },
