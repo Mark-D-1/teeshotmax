@@ -133,6 +133,15 @@ h1.display{margin:4px 0 0;font-size:32px;line-height:1.04}
 .drill{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:start;margin-top:14px;padding:12px;border-radius:16px;background:var(--pine-2);border:1px solid var(--line)}
 .drill img{width:92px;height:122px;border-radius:12px;object-fit:cover}
 .drill b{display:block;font-size:17px;margin-top:2px}
+.drill-video{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#0c1512;cursor:pointer}
+.drill-video video,.drill .drill-video img,.drill-video img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}
+.drill-play{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:rgba(8,16,13,.82);color:#fff;font:inherit;font-weight:800;font-size:.9375rem;cursor:pointer}
+.drill-play svg{width:22px;height:22px;fill:currentColor}
+.drill-play:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.drill-video.on .drill-play{opacity:0}
+.drill-video.on .drill-play:focus-visible{opacity:1}
+.sc-drill-in .drill-video{max-width:320px;margin-top:12px}
+.drill--video{grid-template-columns:minmax(0,1fr)}
 .drill ol{margin:6px 0 0;padding:0 0 0 18px;color:var(--sage);font-size:14px;line-height:1.45}
 
 .shot-note{margin:16px 0;padding:16px;border-radius:14px;background:var(--pine-2);border:1px solid var(--line);color:var(--sage);font-size:15px}

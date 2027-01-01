@@ -61,6 +61,60 @@
     return card;
   }
 
+  /**
+   * A drill's 3D video with its picture as the cover. Nothing is downloaded until it is tapped; if the video cannot
+   * play, the picture stays. Also used by teeshot-static-coaching.js.
+   */
+  function drillVideoHtml(url, poster, title) {
+    return (
+      '<div class="drill-video"><video src="' +
+      esc(url) +
+      '"' +
+      (poster ? ' poster="' + esc(poster) + '"' : "") +
+      ' preload="none" muted loop playsinline aria-label="' +
+      esc((title || "Drill") + " video") +
+      '"></video><button type="button" class="drill-play" aria-label="' +
+      esc("Play " + (title || "drill") + " video") +
+      '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Watch the drill</span></button></div>'
+    );
+  }
+
+  document.addEventListener("click", function (e) {
+    var box = e.target && e.target.closest ? e.target.closest(".drill-video") : null;
+    if (!box) return;
+    var video = box.querySelector("video");
+    if (!video) return;
+    if (!video.paused) {
+      video.pause();
+      return;
+    }
+    document.querySelectorAll(".drill-video video").forEach(function (other) {
+      if (other !== video) other.pause();
+    });
+    video.play().catch(function () {});
+  });
+  ["play", "pause"].forEach(function (name) {
+    document.addEventListener(
+      name,
+      function (e) {
+        var box = e.target && e.target.closest ? e.target.closest(".drill-video") : null;
+        if (box) box.classList.toggle("on", name === "play");
+      },
+      true,
+    );
+  });
+  document.addEventListener(
+    "error",
+    function (e) {
+      var box = e.target && e.target.closest ? e.target.closest(".drill-video") : null;
+      if (!box || e.target.tagName !== "VIDEO") return;
+      var poster = e.target.getAttribute("poster");
+      box.innerHTML = poster ? '<img src="' + esc(poster) + '" alt="">' : "";
+      box.classList.remove("on");
+    },
+    true,
+  );
+
   function drillBody(d) {
     if (!d || typeof d !== "object") return "";
     var parts = [];
@@ -85,7 +139,9 @@
     if (eq.length) {
       parts.push("<p class=\"small muted\">Equipment: " + esc(eq.join(", ")) + "</p>");
     }
-    if (d.imageUrl) {
+    if (d.videoUrl) {
+      parts.push(drillVideoHtml(d.videoUrl, d.imageUrl, d.title));
+    } else if (d.imageUrl) {
       parts.push(
         '<img class="sc-drill-img" src="' +
           esc(d.imageUrl) +
@@ -283,5 +339,5 @@
     renderPattern(ai && ai.swingPattern);
   }
 
-  global.teeshotSwingSections = { apply: apply, filterCompare: filterCompare };
+  global.teeshotSwingSections = { apply: apply, filterCompare: filterCompare, drillVideoHtml: drillVideoHtml };
 })(window);
