@@ -5,10 +5,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { MySwingsListSkeleton } from "@/components/screens/my-swings-skeleton";
 import { TpPlayShell } from "@/components/tp-play/tp-play-shell";
 import { TeeshotLoader } from "@/components/ui/teeshot-loader";
-import { api } from "@/lib/api";
+import { getSwings } from "@/lib/early-swings";
 import type { Section } from "@/lib/section-paths";
 import { basePath } from "@/lib/section-paths";
 import { getUserId } from "@/lib/storage";
+import { readSavedSwings, saveSwings } from "@/lib/swings-cache";
 import {
   buildSwingsRowView,
   groupSwingsByMonth,
@@ -22,7 +23,7 @@ import type { Shot } from "@/lib/api";
 type LoadState =
   | { status: "loading" }
   | { status: "error"; message: string }
-  | { status: "ready"; shots: Shot[]; rows: SwingsRowView[] };
+  | { status: "ready"; shots: Shot[]; rows: SwingsRowView[]; old?: boolean };
 
 function rowVisible(row: SwingsRowView, chip: SwingsChipKey) {
   if (chip === "all") return true;
@@ -43,13 +44,19 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
       setState({ status: "error", message: "Sign in to see your swings." });
       return;
     }
-    setState({ status: "loading" });
+    const ready = (shots: Shot[], old = false) =>
+      setState({ status: "ready", old, shots, rows: shots.map((s) => buildSwingsRowView(s, b)) });
+    const saved = readSavedSwings(uid);
+    if (saved) ready(saved);
+    else setState({ status: "loading" });
     try {
-      const res = await api.shots.list(uid, 50, 0);
+      const res = await getSwings(uid);
       const shots = res.shots || [];
-      const rows = shots.map((s) => buildSwingsRowView(s, b));
-      setState({ status: "ready", shots, rows });
+      ready(shots);
+      saveSwings(uid, shots);
     } catch (e) {
+      // No connection: keep the saved list, and say it may be old.
+      if (saved && (e as { status?: number })?.status == null) return ready(saved, true);
       setState({
         status: "error",
         message: e instanceof Error ? e.message : "Could not load swings",
@@ -75,6 +82,7 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
     if (variant === "m") {
       // Mobile v2: no club name in the subtitle.
       if (state.status !== "ready") return "Your recorded shots & contests";
+      if (state.old) return "Could not refresh. These are the swings from your last visit.";
       const n = state.shots.length;
       return `Your recorded shots & contests · ${n} recent swing${n === 1 ? "" : "s"}`;
     }
@@ -201,7 +209,7 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
                       ) : (
                         <div className="media th">
                           {row.poster ? (
-                            <img src={row.poster} alt="" />
+                            <img src={row.poster} alt="" loading="lazy" decoding="async" />
                           ) : (
                             <div className="teeshot-skel" style={{ width: "100%", height: "100%" }} />
                           )}

@@ -342,11 +342,11 @@ export const api = {
   shots: {
     list: (userId: string, limit = 50, offset = 0) =>
       request<{ shots: Shot[]; total: number }>(
-        `/api/shots?userId=${encodeURIComponent(userId)}&limit=${limit}&offset=${offset}`
+        `/api/shots?userId=${encodeURIComponent(userId)}&limit=${limit}&offset=${offset}&view=player`
       ),
     get: async (userId: string, shotId: string) => {
       const data = await request<{ shot?: Shot } & Shot>(
-        `/api/shots/${encodeURIComponent(shotId)}?userId=${encodeURIComponent(userId)}`
+        `/api/shots/${encodeURIComponent(shotId)}?userId=${encodeURIComponent(userId)}&view=player`
       )
       if (data.shot && typeof data.shot === "object") return data.shot
       if (typeof data.shotId === "string") return data as Shot

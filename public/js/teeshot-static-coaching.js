@@ -351,7 +351,8 @@
     var tv = $("tv");
     var traceSec = document.getElementById("trace");
     if (model.hasSwingTrace && tv && model.swingTraceUrl) {
-      tv.src = model.swingTraceUrl;
+      if (window.teeshotLazyVideo) window.teeshotLazyVideo(tv, model.swingTraceUrl);
+      else tv.src = model.swingTraceUrl;
     } else if (traceSec && !model.hasSwingTrace) {
       traceSec.hidden = true;
     }

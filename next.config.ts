@@ -24,6 +24,15 @@ const PHONE = { type: "header" as const, key: "user-agent", value: ".*(?:Mobi|An
 
 const nextConfig: NextConfig = {
   cacheComponents: false,
+  async headers() {
+    // Fonts never change under the same name; without this the browser asks again on every page.
+    return [
+      {
+        source: "/shared/fonts/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
+  },
   async redirects() {
     return Object.entries(OLD_ADDRESSES).flatMap(([source, path]) => [
       { source, has: [PHONE], destination: `/m${path}`, permanent: false },

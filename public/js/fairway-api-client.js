@@ -97,16 +97,28 @@
             "&limit=" +
             limit +
             "&offset=" +
-            offset,
+            offset +
+            "&view=player",
         );
       },
       get: function (userId, shotId) {
-        return request(
+        var path =
           "/api/shots/" +
-            encodeURIComponent(shotId) +
-            "?userId=" +
-            encodeURIComponent(userId),
-        ).then(function (data) {
+          encodeURIComponent(shotId) +
+          "?userId=" +
+          encodeURIComponent(userId) +
+          "&view=player";
+        // The page asked for this shot while its HTML was still loading (lib/mobile-shot-loader.ts): use that answer.
+        var early = window.__teeshotEarlyShot;
+        if (early && early.path === path) {
+          delete window.__teeshotEarlyShot;
+          if (Date.now() - early.created < 15000) {
+            return early.promise.catch(function () {
+              return window.teeshotApi.shots.get(userId, shotId);
+            });
+          }
+        }
+        return request(path).then(function (data) {
           if (data.shot) return data.shot;
           if (data.shotId) return data;
           throw new Error("Shot not found");

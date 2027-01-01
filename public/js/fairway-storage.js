@@ -67,6 +67,7 @@
   function clearUserId() {
     localStorage.removeItem(USER_ID_KEY);
     localStorage.removeItem(PROFILE_KEY);
+    localStorage.removeItem("teeshot_swings");
     setAuthCookie(false);
   }
 

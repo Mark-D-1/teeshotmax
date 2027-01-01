@@ -68,12 +68,12 @@
 
   /**
    * A drill's 3D video. It shows its own first frame and plays only when the player taps it: no picture is used.
-   * preload="metadata" fetches just the start of the file; "#t=0.1" makes iPhones paint that frame.
+   * The file is not touched until the player scrolls near it (see below). preload="metadata" fetches just its start; "#t=0.1" makes iPhones paint that frame.
    * Also used by teeshot-static-coaching.js.
    */
   function drillVideoHtml(url, title) {
     return (
-      '<div class="drill-video"><video src="' +
+      '<div class="drill-video"><video data-lazy-src="' +
       esc(String(url).split("#")[0] + "#t=0.1") +
       '" preload="metadata" muted loop playsinline aria-label="' +
       esc((title || "Drill") + " video") +
@@ -82,6 +82,51 @@
       '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Watch the drill</span></button></div>'
     );
   }
+
+  /*
+   * Videos further down the page get their address only when they come near the screen, or at once when the player
+   * touches them. Otherwise every video competes with the one at the top of the page for the connection.
+   */
+  function loadLazyVideo(video) {
+    var url = video && video.getAttribute("data-lazy-src");
+    if (!url) return;
+    video.removeAttribute("data-lazy-src");
+    video.src = url;
+  }
+  var nearby =
+    typeof IntersectionObserver === "undefined"
+      ? null
+      : new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              nearby.unobserve(entry.target);
+              loadLazyVideo(entry.target);
+            });
+          },
+          { rootMargin: "600px 0px" },
+        );
+  function watchLazyVideos() {
+    document.querySelectorAll("video[data-lazy-src]").forEach(function (video) {
+      if (nearby) nearby.observe(video);
+      else loadLazyVideo(video);
+    });
+  }
+  function lazyVideo(video, url) {
+    video.setAttribute("data-lazy-src", url);
+    watchLazyVideos();
+  }
+  new MutationObserver(watchLazyVideos).observe(document.body, { childList: true, subtree: true });
+  ["pointerdown", "click", "keydown"].forEach(function (name) {
+    window.addEventListener(
+      name,
+      function (e) {
+        var box = e.target && e.target.closest ? e.target.closest(".drill-video, .vid") : null;
+        if (box) loadLazyVideo(box.querySelector("video"));
+      },
+      true,
+    );
+  });
 
   document.addEventListener("click", function (e) {
     var box = e.target && e.target.closest ? e.target.closest(".drill-video") : null;
@@ -508,5 +553,6 @@
     renderPattern(ai && ai.swingPattern);
   }
 
+  global.teeshotLazyVideo = lazyVideo;
   global.teeshotSwingSections = { apply: apply, filterCompare: filterCompare, drillVideoHtml: drillVideoHtml };
 })(window);
