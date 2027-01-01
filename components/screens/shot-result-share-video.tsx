@@ -13,6 +13,7 @@ import {
 } from "@/lib/share-video";
 import { getShotReel } from "@/lib/shot-reel";
 import { getUserId } from "@/lib/storage";
+import { prefersMobileLinkShare, shareMobileShotLink, shareMobileShotVideo } from "@/lib/mobile-shot-share";
 import { getMobileShot } from "@/lib/mobile-shot-loader";
 
 function toast(message: string) {
@@ -140,6 +141,11 @@ export function ShotResultShareVideo({
       btn.disabled = true;
 
       try {
+        if (prefersMobileLinkShare()) {
+          const file = supportsVideoFileShare() ? preloadedFileRef.current : null;
+          await shareMobileShotVideo(file, shotId);
+          return;
+        }
         const url = videoUrl || (await loadReelUrl().catch(() => ""));
         if (url) {
           const canNativeFileShare = supportsVideoFileShare();
@@ -221,6 +227,10 @@ export function ShotResultShareVideo({
       busy3d = true;
       btn3d.disabled = true;
       try {
+        if (prefersMobileLinkShare()) {
+          await shareMobileShotLink(shotId);
+          return;
+        }
         const url = btn3d.dataset.shareUrl || "";
         let shared = false;
         if (url) {

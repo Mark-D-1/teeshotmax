@@ -147,72 +147,13 @@ h1.display{margin-top:12px;font-size:clamp(3rem,15vw,4rem)}
 .toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translate(-50%,20px);padding:12px 16px;border-radius:10px;background:var(--white);color:var(--pine);font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.checkout-paused{margin-top:32px;padding:28px 22px;background:var(--pine-2);border-color:var(--line);color:var(--white)}
+.checkout-paused-label{margin:0;color:var(--turf);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.checkout-paused h1.display{color:var(--white);font-size:3rem;line-height:.95}
+.checkout-paused-copy{margin:16px 0 26px;color:var(--sage);font-size:1rem;line-height:1.6}
+.checkout-paused-back{display:flex;background:#FFE14D;color:#0B2416;font-weight:800}
 `,
 ];
 export const inlineScripts: string[] = [
-  `
-(() => {
-  const $ = id => document.getElementById(id);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* this design demo sends nothing: on the live site these fields are Stripe's own secure inputs */
-  const digits = el => el.value.replace(/\\D/g, '');
-  const brand = d => /^3[47]/.test(d) ? 'amex' : /^(5[1-5]|2[2-7])/.test(d) ? 'mc' : /^4/.test(d) ? 'visa' : '';
-  const luhn = d => { let s = 0, alt = false; for (let i = d.length - 1; i >= 0; i--) { let n = +d[i]; if (alt) { n *= 2; if (n > 9) n -= 9; } s += n; alt = !alt; } return s % 10 === 0; };
-  const fieldErr = (k, on, msg) => { $('e-' + k).hidden = !on; $('b-' + k).classList.toggle('bad', on); $(k).setAttribute('aria-invalid', on); if (msg && $('e-' + k + '-t')) $('e-' + k + '-t').textContent = msg; };
 
-  $('num').addEventListener('input', () => {
-    const d = digits($('num')).slice(0, 19), b = brand(d);
-    $('num').value = b === 'amex' ? d.replace(/^(\\d{0,4})(\\d{0,6})(\\d{0,5}).*/, (m, a, c, e) => [a, c, e].filter(Boolean).join(' ')) : d.replace(/(\\d{4})(?=\\d)/g, '$1 ');
-    document.querySelectorAll('.brands i').forEach(i => i.classList.toggle('dim', !!b && i.dataset.b !== b));
-    $('cvc').placeholder = b === 'amex' ? '1234' : 'CVC';
-    if (numOk()) { fieldErr('num', false); if (d.length === (b === 'amex' ? 15 : 16)) $('exp').focus(); }
-  });
-  const numOk = () => { const d = digits($('num')), b = brand(d); return d.length === (b === 'amex' ? 15 : 16) && luhn(d); };
-  $('exp').addEventListener('input', e => {
-    let d = digits($('exp')).slice(0, 4);
-    if (d.length === 1 && d > '1') d = '0' + d;
-    $('exp').value = d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d;
-    if (expOk() === true) { fieldErr('exp', false); if (d.length === 4) $('cvc').focus(); }
-  });
-  const expOk = () => {
-    const d = digits($('exp')); if (d.length !== 4) return 'Your card’s expiration date is incomplete.';
-    const m = +d.slice(0, 2), y = 2000 + +d.slice(2); if (m < 1 || m > 12) return 'Check the month.';
-    const now = new Date(); if (y < now.getFullYear() || (y === now.getFullYear() && m < now.getMonth() + 1)) return 'Your card has expired.';
-    return true;
-  };
-  $('cvc').addEventListener('input', () => { $('cvc').value = digits($('cvc')).slice(0, 4); if (cvcOk()) fieldErr('cvc', false); });
-  const cvcOk = () => digits($('cvc')).length === (brand(digits($('num'))) === 'amex' ? 4 : 3);
-  const ZIP = {US: [/^\\d{5}(-\\d{4})?$/, 'ZIP', '12345', 'Enter a 5-digit ZIP code.'], CA: [/^[A-Z]\\d[A-Z] ?\\d[A-Z]\\d$/, 'Postal code', 'A1A 1A1', 'Enter a postal code like A1A 1A1.']};
-  $('country').addEventListener('change', () => { const z = ZIP[$('country').value]; $('zip-l').textContent = z[1]; $('zip').placeholder = z[2]; $('zip').value = ''; fieldErr('zip', false); });
-  $('zip').addEventListener('input', () => {
-    let z = $('zip').value.toUpperCase().replace(/[^A-Z0-9 -]/g, '');
-    if ($('country').value === 'CA' && /^[A-Z]\\d[A-Z]\\d[A-Z]\\d$/.test(z)) z = z.slice(0, 3) + ' ' + z.slice(3);
-    $('zip').value = z; if (zipOk()) fieldErr('zip', false);
-  });
-  const zipOk = () => ZIP[$('country').value][0].test($('zip').value.trim());
-
-  const finish = how => {
-    $('pay-view').hidden = true; $('paid').hidden = false; $('paid-how').textContent = how;
-    document.querySelector('.chy span:last-child').textContent = 'Done';
-    scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'}); $('paid-h').focus({preventScroll: true});
-  };
-  $('form').addEventListener('submit', e => {
-    e.preventDefault();
-    const bad = [];
-    if (!numOk()) { fieldErr('num', true); bad.push($('num')); }
-    const ex = expOk(); if (ex !== true) { fieldErr('exp', true, ex); bad.push($('exp')); }
-    if (!cvcOk()) { fieldErr('cvc', true); bad.push($('cvc')); }
-    if (!zipOk()) { fieldErr('zip', true, ZIP[$('country').value][3]); bad.push($('zip')); }
-    if (bad.length) { bad[0].focus(); return; }
-    const b = $('pay'); b.setAttribute('aria-busy', 'true'); b.innerHTML = '<span class="spin" aria-hidden="true"></span>Processing…';
-    setTimeout(() => finish('Paid by card ending ' + digits($('num')).slice(-4)), 1200);
-  });
-  document.querySelectorAll('.wallet').forEach(w => w.addEventListener('click', () => finish('Paid with ' + w.dataset.wallet)));
-
-  /* menu */
-  let lastFocus = null;
-  const open = s => { lastFocus = document.activeElement; s.classList.add('open'); document.body.style.overflow = 'hidden'; s.querySelector('[data-close].icon-btn').focus(); $('open-menu').setAttribute('aria-expanded', 'true'); };
-  const close = s => { s.classList.remove('open'); document.body.style.overflow = ''; $('open-menu').setAttribute('aria-expanded', 'false'); if (lastFocus) lastFocus.focus(); };
-})();
-`,
 ];

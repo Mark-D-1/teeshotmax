@@ -95,7 +95,7 @@ export default function WebForCoursesContent() {
           <section className="numbers on-light" aria-label="The numbers">
             <div className="wrap">
               <div className="cards4">
-                <div className="stat stat-hero"><b>$15,500+</b><p>a month for your club from one par 3, in peak season*</p></div>
+                <div className="stat stat-hero"><b>$15,500+</b><p>a month for your club from one hole, in peak season*</p></div>
                 <div className="stat"><b>45%+</b><p>of golfers enter on our pilot courses</p></div>
                 <div className="stat"><b>$0</b><p>to install, run or insure. We fund every prize, up to $1M.</p></div>
                 <div className="stat stat-plus"><b>$20K+</b><p>a month in added clubhouse and pro shop sales, from real-time offers to your golfers**</p></div>
@@ -158,7 +158,7 @@ export default function WebForCoursesContent() {
                 <div className="result" aria-live="polite">
                   <small>Your club’s share</small>
                   <p className="big-num" id="o-month">$15,680</p>
-                  <p className="per">a month, from one par 3</p>
+                  <p className="per">a month, from one hole</p>
                   <p className="eq" id="o-eq" />
                 </div>
               </div>
@@ -171,7 +171,7 @@ export default function WebForCoursesContent() {
               <div>
                 <p className="eyebrow">Next step</p>
                 <h2 className="display h2" id="demo-title">See it for <span className="red-word">your course</span></h2>
-                <p className="lead">We show you the system and the numbers for your course, then walk your par 3s and recommend where to start. Book this winter and open the 2027 season with it live.</p>
+                <p className="lead">We show you the system and the numbers for your course, then walk your holes and recommend where to start. Book this winter and open the 2027 season with it live.</p>
                 <div className="included" id="offer">
                   <p>Everything included, $0 to your club:</p>
                   <ul>
@@ -184,7 +184,7 @@ export default function WebForCoursesContent() {
                 </div>
                 <div className="qa" id="faq">
                   <div><b>Does it slow down play?</b><span>No. Golfers enter before they tee off and never stop or wait.</span></div>
-                  <div><b>What does it cost the club?</b><span>Nothing to install, run or insure. No staff hours.</span></div>
+                  <div><b>What does it cost the club?</b><span>Minimal to install and start earning revenue share.</span></div>
                   <div><b>Who pays the winners?</b><span>We do, up to the $1,000,000 hole-in-one. No prize liability for the club.</span></div>
                 </div>
               </div>
@@ -197,7 +197,7 @@ export default function WebForCoursesContent() {
                     <div className="field"><label htmlFor="f-name">Your name</label><input id="f-name" name="name" autoComplete="name" required /></div>
                     <div className="field"><label htmlFor="f-email">Email</label><input id="f-email" name="email" type="email" autoComplete="email" required /></div>
                     <div className="field"><label htmlFor="f-phone">Phone <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" autoComplete="tel" /></div>
-                    <div className="field"><label htmlFor="f-par3">Par 3s on your course</label><select id="f-par3" name="par3"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+                    <div className="field"><label htmlFor="f-hole">Holes on your course</label><select id="f-hole" name="hole"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
                   </div>
                   <button className="btn btn-red" type="submit">Book a demo <svg className="i" aria-hidden="true"><use href="#i-arrow" /></svg></button>
                   <p className="form-note">Opens your email app with your details filled in, addressed to sales@TEESHOT.ai. We reply within one business day.</p>

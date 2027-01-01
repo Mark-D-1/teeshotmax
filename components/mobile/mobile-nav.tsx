@@ -81,6 +81,16 @@ export function MobileNav() {
   }, []);
 
   useEffect(() => {
+    if (!pathname.startsWith("/m/shot-result")) return;
+    const openShotMenu = (e: Event) => {
+      e.preventDefault();
+      openMenu();
+    };
+    window.addEventListener("teeshot:open-shot-menu", openShotMenu);
+    return () => window.removeEventListener("teeshot:open-shot-menu", openShotMenu);
+  });
+
+  useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus({ preventScroll: true });

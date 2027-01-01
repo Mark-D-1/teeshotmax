@@ -7,6 +7,7 @@ type Props = {
   pageId: string;
   inlineBlocks: string[];
   externalSrcs: string[];
+  checkoutDisabled?: boolean;
 };
 
 function normalizeScriptSrc(src: string): string {
@@ -37,8 +38,12 @@ export function TeeshotPageScripts({
   pageId,
   inlineBlocks,
   externalSrcs,
+  checkoutDisabled = false,
 }: Props) {
-  const apiScripts = useMemo(() => apiScriptUrls(pageId), [pageId]);
+  const apiScripts = useMemo(
+    () => apiScriptUrls(pageId).filter((src) => !checkoutDisabled || (src !== "/js/teeshot-static-checkout.js" && src !== "/js/fairway-stripe.js")),
+    [pageId, checkoutDisabled],
+  );
   const inline = useMemo(
     () => stripDemoOnlyScripts(inlineBlocks),
     [inlineBlocks],

@@ -50,8 +50,10 @@ export function deferMobileReplay(
     if (!loaded && (e.target === video || !video.getAttribute("src"))) load();
   };
   const onIntent = () => load();
+  window.addEventListener("teeshot:load-replay", onIntent);
 
   function cleanupListeners() {
+    window.removeEventListener("teeshot:load-replay", onIntent);
     observer?.disconnect();
     clearTimeout(timer);
     clearTimeout(posterTimer);

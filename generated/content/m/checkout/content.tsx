@@ -26,65 +26,11 @@ export default function MCheckoutContent() {
             <MobileNav />
           </header>
           <main>
-            <a className="back" href="/m/play"><svg aria-hidden="true"><use href="#i-left" /></svg>Back to contest</a>
-            <p className="chy"><span>Step 2 of 2</span><span>Payment</span></p>
-            <h1 className="display" id="title" tabIndex={-1}>Check<span className="red-word">out</span></h1>
-            <p className="where"><b>Glen Eagle Golf Club</b> · Hole 7 · Par 3</p>
-            <div id="pay-view">
-              <section className="card" aria-labelledby="order-h">
-                <div className="lbl-h"><h2 id="order-h">Your games</h2><a href="/m/play">Edit</a></div>
-                <ul className="items">
-                  <li><img src="/media/game-closest-to-pin.jpg" alt="" /><span><b>Closest to the Pin</b><small>Daily pool</small></span><span className="p">$10.00</span></li>
-                  <li><img src="/media/game-longest-putt.jpg" alt="" /><span><b>Longest Putt</b><small>Daily pool</small></span><span className="p">$10.00</span></li>
-                  <li><img src="/media/game-ai-coaching.jpg" alt="" /><span><b>AI Coach and Drills</b><small>Swing score, tips &amp; drills</small></span><span className="p">$2.00</span></li>
-                </ul>
-                <div className="total"><span>Total</span><b className="display">$22.00</b></div>
-              </section>
-              <section className="card" aria-labelledby="pay-h">
-                <div className="lbl-h"><h2 id="pay-h">Pay</h2></div>
-                <div className="express">
-                  <div className="wallets">
-                    <button className="wallet apple" type="button" data-wallet="Apple Pay" aria-label="Pay with Apple Pay"><svg aria-hidden="true"><use href="#i-apple" /></svg>Pay</button>
-                    <button className="wallet google" type="button" data-wallet="Google Pay" aria-label="Pay with Google Pay"><svg aria-hidden="true"><use href="#i-g" /></svg>Pay</button>
-                  </div>
-                  <p className="note">Quick wallets appear when this phone supports them.</p>
-                </div>
-                <p className="or">Or pay with card</p>
-                <form className="form" id="form" noValidate>
-                  <label className="field"><span className="ft">Card number</span>
-                    <span className="box" id="b-num"><input id="num" inputMode="numeric" autoComplete="cc-number" placeholder="1234 1234 1234 1234" aria-describedby="e-num" maxLength={23} />
-                      <span className="brands" aria-hidden="true"><i data-b="visa">VISA</i><i data-b="mc">MC</i><i data-b="amex">AMEX</i></span></span></label>
-                  <p className="err" id="e-num" hidden><svg aria-hidden="true"><use href="#i-alert" /></svg><span>Your card number is incomplete.</span></p>
-                  <div className="row2">
-                    <div><label className="field"><span className="ft">Expiration</span><span className="box" id="b-exp"><input id="exp" inputMode="numeric" autoComplete="cc-exp" placeholder="MM / YY" aria-describedby="e-exp" maxLength={7} /></span></label>
-                      <p className="err" id="e-exp" hidden><svg aria-hidden="true"><use href="#i-alert" /></svg><span id="e-exp-t">Check the date.</span></p></div>
-                    <div><label className="field"><span className="ft">CVC</span><span className="box" id="b-cvc"><input id="cvc" inputMode="numeric" autoComplete="cc-csc" placeholder="CVC" aria-describedby="e-cvc" maxLength={4} /></span></label>
-                      <p className="err" id="e-cvc" hidden><svg aria-hidden="true"><use href="#i-alert" /></svg><span>Check the CVC.</span></p></div>
-                  </div>
-                  <div className="row2">
-                    <label className="field"><span className="ft">Country</span><span className="box"><select id="country" autoComplete="country" defaultValue="US"><option value="US">United States</option><option value="CA">Canada</option></select><svg className="chev" aria-hidden="true"><use href="#i-chev" /></svg></span></label>
-                    <div><label className="field"><span className="ft" id="zip-l">ZIP</span><span className="box" id="b-zip"><input id="zip" autoComplete="postal-code" autoCapitalize="characters" placeholder="12345" aria-describedby="e-zip" maxLength={10} /></span></label>
-                      <p className="err" id="e-zip" hidden><svg aria-hidden="true"><use href="#i-alert" /></svg><span id="e-zip-t">Check the ZIP.</span></p></div>
-                  </div>
-                  <button className="pay btn-red" type="submit" id="pay">Pay $22.00 <svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
-                  <p className="secure"><svg aria-hidden="true"><use href="#i-lock" /></svg>Payments are processed securely by Stripe. TeeShot.ai never sees your card number.</p>
-                </form>
-              </section>
-            </div>
-            <section className="paid" id="paid" hidden aria-labelledby="paid-h">
-              <span className="ok" aria-hidden="true"><svg><use href="#i-tick" /></svg></span>
-              <h2 className="display" id="paid-h" tabIndex={-1}>You’re <span className="red-word">entered</span></h2>
-              <p>Pay, walk to the hole, take your shot.</p>
-              <div className="amt"><span id="paid-how">Paid by card</span><span>$22.00</span></div>
-              <ol className="steps">
-                <li><span className="n">1</span><span>Walk to the tee on Hole 7.</span></li>
-                <li><span className="n">2</span><span>Take your shot. Our cameras film and measure it.</span></li>
-                <li><span className="n">3</span><span>We will text you when results are ready.</span></li>
-              </ol>
-              <div className="links">
-                <a className="btn btn-red" href="/m/my-swings">Go to My Swings <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
-                <a className="btn btn-line" href="/m/leaderboard">See today’s leaderboard</a>
-              </div>
+            <section className="card checkout-paused" aria-labelledby="title">
+              <p className="checkout-paused-label">Checkout</p>
+              <h1 className="display" id="title" tabIndex={-1}>Checkout is temporarily paused</h1>
+              <p className="checkout-paused-copy">We’re setting up Stripe payment handling. Please check back soon. In the meantime, you can still browse games on Play.</p>
+              <a className="btn checkout-paused-back" href="/m/play">Back to Play</a>
             </section>
           </main>
           <footer className="foot">

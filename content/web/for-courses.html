@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TeeShot.ai · For golf courses</title>
-<meta name="description" content="Camera stations on one par 3 run paid skill contests. Your club earns up to 35% of every entry. $0 to install, no staff time, no prize liability.">
+<meta name="description" content="Camera stations on one hole run paid skill contests. Your club earns up to 35% of every entry. $0 to install, no staff time, no prize liability.">
 <meta name="theme-color" content="#0B2416">
 <style>
 @font-face{font-family:"Archivo";font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/shared/fonts/Archivo-italic.woff2) format("woff2")}
@@ -440,7 +440,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 <section class="numbers on-light" aria-label="The numbers">
   <div class="wrap">
     <div class="cards4">
-      <div class="stat stat-hero"><b>$15,500+</b><p>a month for your club from one par 3, in peak season*</p></div>
+      <div class="stat stat-hero"><b>$15,500+</b><p>a month for your club from one hole, in peak season*</p></div>
       <div class="stat"><b>45%+</b><p>of golfers enter on our pilot courses</p></div>
       <div class="stat"><b>$0</b><p>to install, run or insure. We fund every prize, up to $1M.</p></div>
       <div class="stat stat-plus"><b>$20K+</b><p>a month in added clubhouse and pro shop sales, from real-time offers to your golfers**</p></div>
@@ -506,7 +506,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <div class="result" aria-live="polite">
         <small>Your club’s share</small>
         <p class="big-num" id="o-month">$15,680</p>
-        <p class="per">a month, from one par 3</p>
+        <p class="per">a month, from one hole</p>
         <p class="eq" id="o-eq"></p>
       </div>
     </div>
@@ -520,7 +520,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     <div>
       <p class="eyebrow">Next step</p>
       <h2 class="display h2" id="demo-title">See it for <span class="red-word">your course</span></h2>
-      <p class="lead">We show you the system and the numbers for your course, then walk your par 3s and recommend where to start. Book this winter and open the 2027 season with it live.</p>
+      <p class="lead">We show you the system and the numbers for your course, then walk your holes and recommend where to start. Book this winter and open the 2027 season with it live.</p>
       <div class="included" id="offer">
         <p>Everything included, $0 to your club:</p>
         <ul>
@@ -533,7 +533,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       </div>
       <div class="qa" id="faq">
         <div><b>Does it slow down play?</b><span>No. Golfers enter before they tee off and never stop or wait.</span></div>
-        <div><b>What does it cost the club?</b><span>Nothing to install, run or insure. No staff hours.</span></div>
+        <div><b>What does it cost the club?</b><span>Minimal to install and start earning revenue share.</span></div>
         <div><b>Who pays the winners?</b><span>We do, up to the $1,000,000 hole-in-one. No prize liability for the club.</span></div>
       </div>
     </div>
@@ -546,7 +546,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
           <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="f-phone">Phone <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="f-par3">Par 3s on your course</label><select id="f-par3" name="par3"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5+</option></select></div>
+          <div class="field"><label for="f-hole">Holes on your course</label><select id="f-hole" name="hole"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5+</option></select></div>
         </div>
         <button class="btn btn-red" type="submit">Book a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <p class="form-note">Opens your email app with your details filled in, addressed to sales@TEESHOT.ai. We reply within one business day.</p>
@@ -639,7 +639,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     const done = $('form-done');
     if (bad) { bad.focus(); done.style.display = 'block'; done.textContent = bad.type === 'email' ? 'Enter an email address like name@yourclub.com.' : 'Fill in ' + bad.previousElementSibling.textContent.replace(/\(optional\)/, '').trim().toLowerCase() + ' to book your demo.'; return; }
     const d = Object.fromEntries(new FormData(form));
-    const body = [`Course: ${d.course}`, `Name: ${d.name}`, `Email: ${d.email}`, d.phone ? `Phone: ${d.phone}` : '', `Par 3s: ${d.par3}`, '', `Calculator on the page: ${$('o-golfers').textContent} golfers a week, ${$('o-enter').textContent} enter = ${$('o-month').textContent} a month`].filter(Boolean).join('\n');
+    const body = [`Course: ${d.course}`, `Name: ${d.name}`, `Email: ${d.email}`, d.phone ? `Phone: ${d.phone}` : '', `Holes: ${d.hole}`, '', `Calculator on the page: ${$('o-golfers').textContent} golfers a week, ${$('o-enter').textContent} enter = ${$('o-month').textContent} a month`].filter(Boolean).join('\n');
     location.href = 'mailto:sales@TEESHOT.ai?subject=' + encodeURIComponent('Demo request: ' + d.course) + '&body=' + encodeURIComponent(body);
     done.style.display = 'block'; done.textContent = 'Your email app should open with your details filled in. Send it and we’ll reply within one business day.';
   });

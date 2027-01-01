@@ -35,11 +35,9 @@ export const inlineScripts: string[] = [
       var on=sel[g.id];
       c.classList.toggle('sel',on);
       c.setAttribute('aria-checked',on?'true':'false');
-      c.setAttribute('aria-expanded',on?'true':'false');
+      if(g.id==='hio') c.setAttribute('aria-expanded',on?'true':'false');
       var gx=c.querySelector('.gx'); if(gx) gx.setAttribute('aria-hidden',on?'false':'true');
       if(gx) gx.inert=!on;
-      var note=c.querySelector('.gsel span');
-      if(note) note.textContent=(on?'Selected · ':'Not selected · ')+note.textContent.replace(/^(Not selected|Selected) · /,'');
       if(on){n++;total+=(g.id==='hio'?entry:g.price);codes+='<span class="code" title="'+g.label+'">'+g.code+'</span>';}
     });
     var hio=cards.hio;

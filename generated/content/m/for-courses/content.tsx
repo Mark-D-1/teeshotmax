@@ -57,7 +57,7 @@ export default function MForCoursesContent() {
             </section>
             {/* the numbers */}
             <section className="sec on-light nums" aria-label="The numbers">
-              <div className="stat stat-hero" style={{marginTop: 0}}><b>$15,500+</b><p>a month for your club from one par 3, in peak season*</p></div>
+              <div className="stat stat-hero" style={{marginTop: 0}}><b>$15,500+</b><p>a month for your club from one hole, in peak season*</p></div>
               <div className="pair">
                 <div className="stat"><b>45%+</b><p>of golfers enter on our pilot courses</p></div>
                 <div className="stat"><b>$0</b><p>to install, run or insure. We fund every prize, up to $1M.</p></div>
@@ -100,7 +100,7 @@ export default function MForCoursesContent() {
               <p className="share-note"><b>Free marketing, too.</b> Every golfer gets four videos with your club's name on them. Each post puts your course in their friends' feeds.</p>
               <div className="calc-box" id="math">
                 <h3>Run your numbers</h3>
-                <div className="result" aria-live="polite"><div><small>Your club’s share</small><p>a month, from one par 3</p></div><output id="o-month">$15,680</output></div>
+                <div className="result" aria-live="polite"><div><small>Your club’s share</small><p>a month, from one hole</p></div><output id="o-month">$15,680</output></div>
                 <div className="slider"><label htmlFor="golfers">Golfers a week <output id="o-golfers">1,400</output></label><input type="range" id="golfers" min={200} max={3000} step={50} defaultValue={1400} /></div>
                 <div className="slider"><label htmlFor="enter">Golfers who enter <output id="o-enter">40%</output></label><input type="range" id="enter" min={10} max={45} step={1} defaultValue={40} /><div className="presets" role="group" aria-label="Quick picks"><button type="button" data-enter={20} aria-pressed="false">20% cautious</button><button type="button" data-enter={40} aria-pressed="true">40% our plan</button><button type="button" data-enter={45} aria-pressed="false">45% pilot rate</button></div></div>
                 <p className="assume">Uses a $20 entry, the top club share of 35% and 4 weeks a month. Pilot courses see 45%+ enter.</p>
@@ -112,7 +112,7 @@ export default function MForCoursesContent() {
             <section className="sec next" id="demo" aria-labelledby="demo-title">
               <p className="eyebrow">Next step</p>
               <h2 className="display h2" id="demo-title">See it for <span className="red-word">your course</span></h2>
-              <p className="lead" style={{color: 'var(--sage)'}}>We show you the system and the numbers for your course, then walk your par 3s and recommend where to start. Book this winter and open the 2027 season with it live.</p>
+              <p className="lead" style={{color: 'var(--sage)'}}>We show you the system and the numbers for your course, then walk your holes and recommend where to start. Book this winter and open the 2027 season with it live.</p>
               <div className="included" id="offer">
                 <p>Everything included, $0 to your club:</p>
                 <ul>
@@ -131,7 +131,7 @@ export default function MForCoursesContent() {
                   <div className="field"><label htmlFor="f-name">Your name</label><input id="f-name" name="name" autoComplete="name" required /></div>
                   <div className="field"><label htmlFor="f-email">Email</label><input id="f-email" name="email" type="email" autoComplete="email" inputMode="email" required /></div>
                   <div className="field"><label htmlFor="f-phone">Phone <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" autoComplete="tel" /></div>
-                  <div className="field"><label htmlFor="f-par3">Par 3s on your course</label><select id="f-par3" name="par3"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+                  <div className="field"><label htmlFor="f-hole">Holes on your course</label><select id="f-hole" name="hole"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
                 </div>
                 <button className="btn btn-red" type="submit">Book a demo <svg className="i" aria-hidden="true"><use href="#i-arrow" /></svg></button>
                 <p className="form-note">Opens your email app with your details filled in, addressed to sales@TEESHOT.ai. We reply within one business day.</p>
@@ -140,7 +140,7 @@ export default function MForCoursesContent() {
               <a className="pdf" href="/media/TeeShotAI_ForCourses_OnePage_Summary.pdf" download><svg aria-hidden="true"><use href="#i-doc" /></svg><span><b>Not ready for a demo?</b>Get the one-page summary (PDF) to share with your owners or board.</span></a>
               <div className="qa3" id="faq">
                 <div><b>Does it slow down play?</b><span>No. Golfers enter before they tee off and never stop or wait.</span></div>
-                <div><b>What does it cost the club?</b><span>Nothing to install, run or insure. No staff hours.</span></div>
+                <div><b>What does it cost the club?</b><span>Minimal to install and start earning revenue share.</span></div>
                 <div><b>Who pays the winners?</b><span>We do, up to the $1,000,000 hole-in-one. No prize liability for the club.</span></div>
               </div>
             </section>

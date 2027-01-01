@@ -1,6 +1,6 @@
 /* Auto-generated */
 export const title = "TeeShot.ai · For golf courses";
-export const description = "Camera stations on one par 3 run paid skill contests. Your club earns up to 35% of every entry. $0 to install, no staff time, no prize liability.";
+export const description = "Camera stations on one hole run paid skill contests. Your club earns up to 35% of every entry. $0 to install, no staff time, no prize liability.";
 export const bodyClass = "anim hero-page";
 export const section = "web";
 export const pageId = "for-courses";
@@ -403,7 +403,7 @@ export const inlineScripts: string[] = [
     const done = $('form-done');
     if (bad) { bad.focus(); done.style.display = 'block'; done.textContent = bad.type === 'email' ? 'Enter an email address like name@yourclub.com.' : 'Fill in ' + bad.previousElementSibling.textContent.replace(/\\(optional\\)/, '').trim().toLowerCase() + ' to book your demo.'; return; }
     const d = Object.fromEntries(new FormData(form));
-    const body = [\`Course: \${d.course}\`, \`Name: \${d.name}\`, \`Email: \${d.email}\`, d.phone ? \`Phone: \${d.phone}\` : '', \`Par 3s: \${d.par3}\`, '', \`Calculator on the page: \${$('o-golfers').textContent} golfers a week, \${$('o-enter').textContent} enter = \${$('o-month').textContent} a month\`].filter(Boolean).join('\\n');
+    const body = [\`Course: \${d.course}\`, \`Name: \${d.name}\`, \`Email: \${d.email}\`, d.phone ? \`Phone: \${d.phone}\` : '', \`Holes: \${d.hole}\`, '', \`Calculator on the page: \${$('o-golfers').textContent} golfers a week, \${$('o-enter').textContent} enter = \${$('o-month').textContent} a month\`].filter(Boolean).join('\\n');
     location.href = 'mailto:sales@TEESHOT.ai?subject=' + encodeURIComponent('Demo request: ' + d.course) + '&body=' + encodeURIComponent(body);
     done.style.display = 'block'; done.textContent = 'Your email app should open with your details filled in. Send it and we’ll reply within one business day.';
   });

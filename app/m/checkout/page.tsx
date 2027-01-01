@@ -28,6 +28,7 @@ export default function Page() {
         pageId={page.pageId}
         inlineBlocks={page.inlineScripts}
         externalSrcs={[...page.externalScripts]}
+        checkoutDisabled
       />
     </>
   );

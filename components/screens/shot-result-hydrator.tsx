@@ -21,6 +21,7 @@ import { getUserId } from "@/lib/storage";
 import { connectToMedia, getMobileShot, releaseMobileShot, takeEarlyAd, type EarlyAd } from "@/lib/mobile-shot-loader";
 import { setupMobileShotScroll } from "@/lib/mobile-shot-scroll";
 import { deferMobileReplay } from "@/lib/mobile-replay-loader";
+import { setupMobileShotControls } from "@/lib/mobile-shot-controls";
 import { setupMobileMainPlay } from "@/lib/mobile-main-play";
 
 const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector);
@@ -345,6 +346,10 @@ export function ShotResultHydrator({
   variant: Section;
   shotId: string;
 }) {
+  useEffect(() => {
+    if (variant === "m") return setupMobileShotControls();
+  }, [variant]);
+
   useEffect(() => {
     const base = basePath(variant);
     const root = document.documentElement;

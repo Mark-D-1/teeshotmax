@@ -1,4 +1,6 @@
 (function () {
+  // Temporary: mobile custom checkout is disabled while Stripe payment handling is being set up.
+  if (/^\/m\/checkout(?:\.html)?\/?$/.test(window.location.pathname)) return;
   if (document.body.dataset.page !== "checkout") return;
 
   function money(n) {
