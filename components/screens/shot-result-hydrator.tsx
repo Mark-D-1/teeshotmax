@@ -255,23 +255,9 @@ function renderMobileHeader(shot: Shot) {
   }
 }
 
-/** Temporary: Check Coaching goes nowhere on mobile. */
-function disableCoachNavigation() {
-  document.querySelectorAll<HTMLAnchorElement>("a.coach").forEach((a) => {
-    a.setAttribute("href", "#");
-    
-    if (a.dataset.noopWired) return;
-    a.dataset.noopWired = "1";
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-    });
-  });
-}
-
 function showCoach(shot: Shot, href: string, variant: Section) {
   const score = coachGateScore(shot);
-  const visible = variant === "m" || score != null || Boolean(shot.aiCoachRequested);
+  const visible = score != null || Boolean(shot.aiCoachRequested);
   show(".coach", visible);
   show(".coach .ring", score != null);
 
@@ -354,7 +340,6 @@ export function ShotResultHydrator({
     const base = basePath(variant);
     const root = document.documentElement;
     const uid = getUserId();
-    if (variant === "m") disableCoachNavigation();
     if (!uid) {
       setLoaded(true);
       return showNote("Log in to see this shot.", {
@@ -409,7 +394,6 @@ export function ShotResultHydrator({
           showNumbers(loaded, variant);
         }
         showCoach(loaded, coachingPath(variant, shotId), variant);
-        if (variant === "m") disableCoachNavigation();
         if (variant !== "m") cleanUp = showVideo(loaded);
       })
       .catch(() => {

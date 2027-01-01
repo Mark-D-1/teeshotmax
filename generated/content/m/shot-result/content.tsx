@@ -98,7 +98,7 @@ export default function MShotResultContent() {
                 <h2 className="hyb-mh" id="shot-metrics-h">Shot <span className="red-word">Metrics</span></h2>
                 <div className="hyb-mcard" id="shot-metrics-card" />
               </section>
-              <a className="coach coachcta hyb-coach" href="#" aria-labelledby="coach-title" data-coach-noop={1}>
+              <a className="coach coachcta hyb-coach" href="#" aria-labelledby="coach-title">
                 <div className="coach-top">
                   <div className="ring" role="img" aria-label="Swing score">
                     <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx={30} cy={30} r={25} fill="none" stroke="#1E4A30" strokeWidth={5} /><circle cx={30} cy={30} r={25} fill="none" stroke="#FFE14D" strokeWidth={5} strokeLinecap="round" strokeDasharray="0 157.08" /></svg>

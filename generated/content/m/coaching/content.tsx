@@ -24,7 +24,7 @@ export default function MCoachingContent() {
           <main>
             <div className="topbar">
               <a className="back" href="/m/shot-result"><svg aria-hidden="true"><use href="#i-left" /></svg>Back to shot result</a>
-              <span className="eyebrow-pill" id="coach-pill"><i className="dot" aria-hidden="true" /><span id="coach-pill-text">AI Coach · Ready</span></span>
+              <span className="eyebrow-pill" id="coach-pill"><i className="dot" aria-hidden="true" /><span id="coach-pill-text">AI Coach</span></span>
             </div>
             <h1 className="display">AI <span className="red-word">coaching</span></h1>
             <div id="coach-skel" className="ts-skel-page ts-skel-v3" role="status" aria-label="Loading your coaching">
@@ -41,7 +41,9 @@ export default function MCoachingContent() {
               <div className="ts-shimmer" style={{height: 152, borderRadius: 16}} />
             </div>
             <div id="coach-data" hidden>
-              {/* full-bleed coaching video FIRST */}
+              <section className="coach-wait" id="coach-wait" hidden role="status"><b /><p /></section>
+              <section id="fix-first" hidden aria-labelledby="fix-first-title" />
+              {/* full-bleed coaching video */}
               <div className="coach-vid-wrap" id="steps-vid">
                 <video id="sv" muted loop playsInline preload="metadata" aria-label="AI coaching video of your swing" />
                 <div className="vbar">
@@ -77,19 +79,28 @@ export default function MCoachingContent() {
                   <ul className="chips" aria-label="Key areas" />
                 </div>
               </section>
+              {/* this shot */}
+              <section className="blk" id="land-closer" hidden aria-labelledby="land-closer-title">
+                <h2 className="display h2" id="land-closer-title">How to land it closer</h2>
+                <div id="land-closer-mount" />
+              </section>
+              <section className="blk" id="shot-review" hidden aria-labelledby="shot-review-title">
+                <h2 className="display h2" id="shot-review-title">Shot <span className="red-word">review</span></h2>
+                <p className="sub">What your ball and body did on this shot.</p>
+                <div id="shot-review-mount" />
+              </section>
               {/* step by step */}
               <section className="blk" id="steps" aria-labelledby="steps-title">
                 <p className="eyebrow">Your swing in 5 steps</p>
                 <h2 className="display h2" id="steps-title">Step by <span className="red-word">step</span></h2>
                 <div className="steps-rail" id="rail" role="tablist" aria-label="Swing steps" />
                 <article className="tip" id="tip" role="tabpanel" aria-live="polite">
-                  <div className="tip-top"><span className="kind" id="tip-kind" /><span className="count" id="tip-count" /></div>
+                  <div className="tip-top"><span className="kind" id="tip-kind" hidden /><span className="count" id="tip-count" /></div>
                   <h3 className="display" id="tip-title" />
                   <p id="tip-cue" />
                 </article>
                 <div className="nav3">
                   <button className="sq" type="button" id="prev" aria-label="Previous step"><svg aria-hidden="true"><use href="#i-left" /></svg></button>
-                  <a className="btn btn-red" href="#trace">See the fix <svg aria-hidden="true"><use href="#i-down" /></svg></a>
                   <button className="sq" type="button" id="next" aria-label="Next step"><svg aria-hidden="true"><use href="#i-right" /></svg></button>
                 </div>
               </section>

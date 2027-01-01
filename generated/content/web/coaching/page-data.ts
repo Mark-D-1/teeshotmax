@@ -194,15 +194,31 @@ body.signed-in .login{display:none}
 .chips li{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:700;font-size:.875rem}
 .chips b{color:var(--gold)}
 
+/* loading, and a swing with no coaching yet */
+#coach-status:empty{display:none}
+.coach-skel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(32px,3.6vw,48px)}
+.coach-skel-grid .ts-shimmer{height:420px;border-radius:20px;background:var(--pine-2);animation:coach-load 1.3s ease-in-out infinite alternate}
+@keyframes coach-load{to{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.coach-skel-grid .ts-shimmer{animation:none}}
+.coach-wait,#coach-skel.shot-note{margin-top:clamp(32px,3.6vw,48px);padding:28px;border-radius:20px;background:var(--pine-2);border:1.5px solid var(--line)}
+.coach-wait b{display:block;font-size:1.375rem;line-height:1.25}
+.coach-wait p{margin:8px 0 0;color:var(--sage);font-size:1.0625rem;line-height:1.5}
+.coach-wait[hidden]{display:none}
+#coach-skel.shot-note a{font-weight:800;text-decoration:underline}
+/* one of the two top blocks missing: the other takes the full width */
+@media (min-width:901px){
+  .dash:has(>#trace[hidden]) #steps,.dash:has(>#steps[hidden]) #trace{grid-column:1/-1}
+  .dash:has(>#trace[hidden]) #steps .split,.dash:has(>#steps[hidden]) #trace .split{grid-template-columns:minmax(220px,300px) minmax(0,1fr)}
+}
+
 /* dashboard */
 .dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:
   "steps steps steps steps steps steps trace trace trace trace trace trace"
   "swing-compare swing-compare swing-compare swing-compare swing-compare swing-compare swing-compare swing-compare swing-compare swing-compare swing-compare swing-compare"
   "swing-pattern swing-pattern swing-pattern swing-pattern swing-pattern swing-pattern swing-pattern swing-pattern swing-pattern swing-pattern swing-pattern swing-pattern"
-  "vs vs vs vs vs vs vs vs drills drills drills drills";gap:24px;margin-top:clamp(32px,3.6vw,48px)}
+  "drills drills drills drills drills drills drills drills drills drills drills drills";gap:24px;margin-top:clamp(32px,3.6vw,48px)}
 #steps{grid-area:steps}
 #trace{grid-area:trace}
-#vs{grid-area:vs}
 #drills{grid-area:drills}
 #swing-compare{grid-area:swing-compare}
 #swing-pattern{grid-area:swing-pattern}
@@ -236,6 +252,50 @@ body.signed-in .login{display:none}
 .sc-pattern-card{margin-top:16px;padding:18px;border-radius:16px;background:var(--pine);border:1.5px solid var(--line)}
 .sc-pattern-head{margin:12px 0 8px;font-size:1.375rem;font-weight:800}
 .sc-try{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:rgba(242,201,76,.1);border:1px solid rgba(242,201,76,.35);font-weight:600;line-height:1.45}
+/* how to land it closer + shot review */
+/* fix this first */
+.kind[hidden],.chips[hidden],.focus-row[hidden]{display:none}
+.ff{overflow:hidden;border-radius:18px;background:var(--pine-2);border:1.5px solid var(--line)}
+.ff header{padding:16px;background:#FFE14D;color:#14241A}
+.ff--keep header{background:#CFEBD7}
+.ff header span{font-size:.9375rem;font-weight:800;color:#14241A}
+.ff header h2{margin:4px 0 8px;font-size:2rem;line-height:1.04;color:#14241A!important}
+.ff header p{margin:0;font-size:1rem;line-height:1.45;color:#14241A}
+.ff-part{padding:16px;border-top:1.5px solid var(--line);min-width:0}
+.ff-see,.ff--keep:not(.ff--pic) .ff-part:first-child{border-top:0}
+.ff-part h3,.ff-good h3{margin:0 0 10px;font-size:1.0625rem;font-weight:800;line-height:1.25}
+.ff .ff-img{margin:0;display:block;width:100%;padding:0;border:0;background:transparent;border-radius:12px;overflow:hidden;cursor:zoom-in}
+.ff-img img{display:block;width:100%;height:auto;border-radius:12px}
+.ff-key{margin:8px 0 0;font-size:.875rem;line-height:1.4;color:var(--sage)}
+.ff-feel{margin:0;font-size:1.375rem;font-weight:800;line-height:1.25}
+.ff-drill{margin:12px 0 0;font-size:1rem;line-height:1.45}
+.ff-drill b{display:block;font-size:1.125rem}
+.ff-good--box{margin-top:14px;padding:16px;border-radius:18px;background:var(--pine-2);border:1.5px solid var(--line)}
+.ff-good ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ff-good li{position:relative;padding-left:26px;font-size:1rem;line-height:1.4}
+.ff-good li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--turf)}
+#fix-first{margin-top:clamp(28px,3vw,40px)}
+@media (min-width:901px){.ff header{padding:22px 28px}.ff header h2{font-size:3rem}.ff-part{padding:24px 28px}.ff-body{border-top:0}.ff--pic .ff-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ff--pic .ff-side{border-left:1.5px solid var(--line)}.ff-side>.ff-part:first-child{border-top:0}.ff--fix:not(.ff--pic) .ff-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ff--fix:not(.ff--pic) .ff-part+.ff-part{border-top:0;border-left:1.5px solid var(--line)}.ff-img{max-width:440px}.ff .drill-video{max-width:340px}.ff-feel{font-size:1.625rem}.ff-good--box{padding:22px 28px}.ff-good--box ul{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.lc-grid{display:grid;gap:16px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+.lc-pic{margin:0;min-width:0}
+.lc-frame{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:16px;background:#1c4a2e}
+.lc-frame video{position:absolute;max-width:none;height:auto}
+.lc-frame svg{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.lc-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#1c4a2e;color:#fff;font-size:.9375rem}
+.lc-pic.on svg{visibility:visible}
+.lc-pic.on .lc-wait{display:none}
+.lc-pic figcaption{margin-top:6px;color:var(--sage);font-size:.8125rem}
+.lc-words{min-width:0}
+.lc-next{padding:16px;border-radius:16px;background:#FFE14D;color:#14241A}
+.lc-next span{display:block;font-size:.875rem;font-weight:700}
+.lc-next b{display:block;margin:2px 0 6px;font-size:1.5rem;line-height:1.15;font-weight:800;color:#14241A}
+.lc-next p{margin:6px 0 0;font-size:1rem;line-height:1.45;color:#14241A}
+.sc-facts{margin:16px 0 0;display:grid;gap:12px}
+.sc-fact dt{color:var(--sage);font-size:.875rem;font-weight:700}
+.sc-fact dd{margin:2px 0 0;font-size:1rem;line-height:1.45}
+.shot-advice{display:grid;gap:24px;margin-top:clamp(32px,3.6vw,48px)}
+.shot-advice:not(:has(>section:not([hidden]))){display:none}
+@media (min-width:901px){.lc-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}.lc-words>.sc-facts{margin-top:18px}#shot-review .sc-facts{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 .sc-fs{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px 16px}
 .sc-fs img{max-width:100%;max-height:100%;object-fit:contain;touch-action:pinch-zoom}
 .sc-fs-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.75rem;line-height:1;cursor:pointer}
@@ -265,6 +325,11 @@ body.signed-in .login{display:none}
 .steps-rail button span{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pine-3);color:var(--white);font-size:.75rem}
 .steps-rail button[aria-selected="true"]{background:var(--white);border-color:var(--white);color:var(--pine)}
 .steps-rail button[aria-selected="true"] span{background:var(--fairway);color:var(--white)}
+:root[data-theme="light"] .steps-rail button{color:#355042;border-color:#B9CCBF}
+:root[data-theme="light"] .steps-rail button span{background:#E1ECE4;color:#0E2418}
+:root[data-theme="light"] .steps-rail button[aria-selected="true"]{background:#0E2418;border-color:#0E2418;color:#FFFFFF}
+:root[data-theme="light"] .steps-rail button[aria-selected="true"] span{background:#FFE14D;color:#0E2418}
+:root[data-theme="light"] #trace .legend{color:#355042}
 .tip{position:relative;padding:16px 16px 18px 22px;border-radius:16px;background:var(--pine);border:1.5px solid var(--line);overflow:hidden}
 .tip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gold)}
 .tip-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -272,14 +337,11 @@ body.signed-in .login{display:none}
 .count{font:800 .75rem/1 var(--body);letter-spacing:.08em;color:var(--muted)}
 .tip h3{margin-top:12px;font-size:clamp(1.875rem,2.3vw,2.25rem)}
 .tip p{margin:8px 0 0;font-size:1.0625rem;font-weight:600;line-height:1.4}
-.nav3{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;margin-top:auto}
-.sq{height:52px;border-radius:12px;background:rgba(255,255,255,.07);border:1.5px solid var(--line);display:grid;place-items:center;transition:border-color .2s}
+.nav3{display:flex;justify-content:space-between;gap:8px;margin-top:auto}
+.sq{width:52px;height:52px;border-radius:12px;background:rgba(255,255,255,.07);border:1.5px solid var(--line);display:grid;place-items:center;transition:border-color .2s}
 .sq:hover{border-color:var(--sage)}
 .sq svg{width:20px;height:20px}
 .sq[aria-disabled="true"]{opacity:.35;pointer-events:none}
-.nav3 .btn{min-height:52px;padding:0 12px;font-size:1rem}
-.nav3 .btn .i{width:18px;height:18px}
-.nav3 .btn:hover .i{transform:translateY(3px)}
 
 /* swing trace */
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.875rem;font-weight:700;color:var(--sage)}
@@ -290,29 +352,12 @@ body.signed-in .login{display:none}
 .saw .kick{margin:0}
 .saw p:last-child{margin:8px 0 0;font-size:1.0625rem;line-height:1.55}
 
-/* you vs pro */
-#vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"txt pair" "cap pair";grid-template-rows:auto 1fr;gap:0 32px}
-.vs-txt{grid-area:txt}
-.vs-wrap{grid-area:pair;position:relative;align-self:start}
-.vs-cap{grid-area:cap;align-self:end;padding-top:20px}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.side-pic{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--pine-3);border:1.5px solid var(--line);margin:0}
-.side-pic img{width:100%;height:100%;object-fit:cover}
-.side-pic .chy{position:absolute;left:10px;top:10px}
-.side-pic.pro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;border-style:dashed;text-align:center;background:none}
-.side-pic.pro svg{width:60px;height:60px;color:var(--line)}
-.side-pic.pro b{font-size:1rem}
-.side-pic.pro small{color:var(--muted);font-size:.875rem;line-height:1.4}
-.vs-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);z-index:2;padding:5px 12px 4px;border-radius:6px;background:var(--fairway);font-family:var(--display);font-style:italic;font-weight:900;font-stretch:62%;font-size:1.75rem;line-height:1;box-shadow:0 0 0 3px var(--pine-2)}
-.pos-cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
-.pos-cap b{font-size:1.0625rem}
-.pos-cap span{color:var(--muted);font-size:.875rem;font-weight:700}
-.vs-cap p{margin:6px 0 0;color:var(--sage)}
-
 /* drills */
 .drill{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:start;margin-top:20px;padding:14px;border-radius:16px;background:var(--pine);border:1.5px solid var(--line)}
 .drill img{width:112px;height:150px;border-radius:10px;object-fit:cover}
 .drill .kick{margin:2px 0 0}
+.drill b{display:block;font-size:1.125rem;margin-top:4px}
+.drill ol{margin:8px 0 0;padding:0 0 0 18px;color:var(--sage)}
 .drill-video{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#0c1512;cursor:pointer}
 .drill-video video,.drill .drill-video img,.drill-video img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}
 .drill-play{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:rgba(8,16,13,.82);color:#fff;font:inherit;font-weight:800;font-size:.9375rem;cursor:pointer}
@@ -323,23 +368,25 @@ body.signed-in .login{display:none}
 .sc-drill-in .drill-video{max-width:320px;margin-top:12px}
 .drill--video{grid-template-columns:minmax(0,1fr)}
 .drill--video .drill-video{width:100%;max-width:400px}
-.drill b{display:block;font-size:1.125rem;margin-top:4px}
-.drill ol{margin:8px 0 0;padding:0 0 0 18px;color:var(--sage)}
+.drill.drill--video,.drill.drill--text{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1181px){
+  #drills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+  #drills[hidden]{display:none}
+  #drills>.ph,#drills>.sub{grid-column:1/-1}
+  #drills>.drill{align-content:start}
+}
 
 @media (max-width:1180px){
   .co-top{grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:28px 40px}
-  .dash{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"steps steps" "trace vs" "swing-compare swing-compare" "swing-pattern swing-pattern" "trace drills"}
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"steps steps" "trace drills" "swing-compare swing-compare" "swing-pattern swing-pattern"}
   #steps .split{grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:28px}
   #trace .split{grid-template-columns:minmax(0,1fr);gap:16px}
   #trace .vid{width:min(100%,320px);margin-inline:auto}
-  #vs{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "pair" "cap";grid-template-rows:auto;align-content:start}
-  .vs-wrap{margin-top:18px}
-  .vs-cap{align-self:start;padding-top:16px}
 }
 @media (max-width:900px){
   .co-top{grid-template-columns:1fr;align-items:start}
   .page-h1{margin-top:14px}
-  .dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"steps" "vs" "trace" "swing-compare" "swing-pattern" "drills";gap:20px;margin-top:20px}
+  .dash{grid-template-columns:minmax(0,1fr);grid-template-areas:"steps" "trace" "swing-compare" "swing-pattern" "drills";gap:20px;margin-top:20px}
   .split,#steps .split,#trace .split{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
   .vid{width:min(100%,calc(72svh * .5625));margin-inline:auto}
   .side{gap:12px}
@@ -347,10 +394,7 @@ body.signed-in .login{display:none}
   .steps-rail::-webkit-scrollbar{display:none}
   .steps-rail button{flex:none;min-height:38px;gap:7px;padding:0 12px 0 6px;font-size:.8125rem}
   .steps-rail button span{width:26px;height:26px}
-  .nav3{grid-template-columns:52px 1fr 52px;margin-top:0}
-  .vs-wrap{margin-top:16px}
-  .vs-cap{padding-top:10px}
-  .pos-cap{padding-top:0;border-top:0}
+  .nav3{margin-top:0}
   #trace .vid{width:min(100%,calc(72svh * .5625))}
 }
 /* phones: blocks sit on the page like the app, only the score keeps its card */
@@ -376,20 +420,9 @@ body.signed-in .login{display:none}
   .ph{font-size:clamp(2.5rem,12vw,3rem)}
   .sub{font-size:.9375rem}
   .tip h3{font-size:2.25rem}
-  .side-pic .chy{left:8px;top:8px}
-  .side-pic.pro{padding:16px}
-  .side-pic.pro svg{width:54px;height:54px}
-  .side-pic.pro b{font-size:.9375rem}
-  .side-pic.pro small{font-size:.8125rem}
-  .vs{gap:8px}
-  .vs-badge{font-size:1.5rem;padding:4px 10px 3px;box-shadow:0 0 0 3px var(--pine)}
-  .pos-cap b{font-size:1rem}
-  .pos-cap span{font-size:.8125rem}
-  .vs-cap p{margin-top:4px;font-size:.9375rem}
   .legend{font-size:.8125rem}
   .saw{padding:16px 16px 16px 26px}
-  .drill:not(.drill--video){grid-template-columns:96px 1fr}
-  .drill{gap:14px;margin-top:16px;padding:12px}
+  .drill{grid-template-columns:96px 1fr;gap:14px;margin-top:16px;padding:12px}
   .drill img{width:96px;height:128px}
   .drill b{font-size:1.0625rem;margin-top:2px}
   .drill ol{font-size:.9375rem}
@@ -415,82 +448,6 @@ export const inlineScripts: string[] = [
   addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setMenu(false); });
   const inst = document.querySelector('.install');
   if (inst) inst && inst.querySelector('.install-x') && inst.querySelector('.install-x').addEventListener('click', () => inst.hidden = true);
-})();
-
-(() => {
-  const $ = id => document.getElementById(id);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* the 5 coaching steps and their cues, as shown in this swing's coaching video */
-  const STEPS = [
-    {name: 'Setup', label: 'Setup', from: 0, at: 1.2, cue: 'Stand tall, then tip from the hips and let arms hang'},
-    {name: 'Takeaway', label: 'Takeaway', from: 4.75, at: 5.1, cue: 'Take the club back low, like sweeping a floor'},
-    {name: 'Backswing', label: 'Backswing', from: 7.25, at: 7.6, cue: 'Wind your shoulders against steady hips, then settle'},
-    {name: 'Impact', label: 'Downswing + impact', from: 9.75, at: 10.1, cue: 'Stay long through your spine as your hips open'},
-    {name: 'Finish', label: 'Follow through + finish', from: 13, at: 13.6, cue: 'Hold the pose until you count to three'}
-  ];
-  const v = $('sv');
-  let cur = 0, shown = -1, dur = 17.73;
-
-  /* segmented progress + step tabs */
-  const segs = $('segs'), rail = $('rail');
-  const vertical = matchMedia('(min-width: 901px)');
-  const ends = () => STEPS.map((s, i) => i < STEPS.length - 1 ? STEPS[i + 1].from : dur);
-  const buildSegs = () => {
-    const e = ends();
-    segs.innerHTML = STEPS.map((s, i) => \`<button type="button" aria-label="Go to step \${i + 1}, \${s.name}" style="flex:\${(e[i] - s.from).toFixed(2)}"><i></i></button>\`).join('');
-    [...segs.children].forEach((b, i) => b.addEventListener('click', () => go(i, true)));
-  };
-  rail.innerHTML = STEPS.map((s, i) => \`<button type="button" role="tab" id="tab-\${i}" aria-selected="\${i === 0}" aria-controls="tip" tabindex="\${i === 0 ? 0 : -1}"><span>\${i + 1}</span>\${s.name}</button>\`).join('');
-  const chips = [...rail.children];
-  const orient = () => rail.setAttribute('aria-orientation', vertical.matches ? 'vertical' : 'horizontal');
-  vertical.addEventListener('change', orient); orient();
-  chips.forEach((b, i) => {
-    b.addEventListener('click', () => go(i, true));
-    b.addEventListener('keydown', e => {
-      const d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
-      const to = e.key === 'Home' ? 0 : e.key === 'End' ? STEPS.length - 1 : i + d;
-      if ((d || e.key === 'Home' || e.key === 'End') && STEPS[to]) { go(to, true); chips[to].focus(); e.preventDefault(); }
-    });
-  });
-  buildSegs();
-  v.addEventListener('loadedmetadata', () => { if (isFinite(v.duration)) { dur = v.duration; buildSegs(); } });
-
-  const show = i => {
-    if (i === shown) return;
-    cur = shown = i; const s = STEPS[i];
-    $('tip-count').textContent = \`Step \${i + 1} of \${STEPS.length}\`;
-    $('tip-title').textContent = s.label; $('tip-cue').textContent = s.cue;
-    $('tip').setAttribute('aria-labelledby', \`tab-\${i}\`);
-    chips.forEach((c, j) => { c.setAttribute('aria-selected', j === i); c.tabIndex = j === i ? 0 : -1; });
-    if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({left: chips[i].offsetLeft - (rail.clientWidth - chips[i].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth'});
-    $('prev').setAttribute('aria-disabled', i === 0); $('next').setAttribute('aria-disabled', i === STEPS.length - 1);
-  };
-  function go(i, seek) { show(i); if (seek) { v.currentTime = STEPS[i].at; paint(); } }
-  $('prev').addEventListener('click', () => cur > 0 && go(cur - 1, true));
-  $('next').addEventListener('click', () => cur < STEPS.length - 1 && go(cur + 1, true));
-
-  const paint = () => {
-    const t = v.currentTime, e = ends();
-    [...segs.children].forEach((b, i) => b.style.setProperty('--p', t >= e[i] ? '100%' : t <= STEPS[i].from ? '0%' : ((t - STEPS[i].from) / (e[i] - STEPS[i].from) * 100).toFixed(1) + '%'));
-    let k = 0; STEPS.forEach((s, i) => { if (t >= s.from) k = i; }); show(k);
-  };
-  v.addEventListener('timeupdate', paint); v.addEventListener('seeked', paint);
-  show(0);
-
-  /* play / pause / full screen for both videos; play while on screen unless the golfer paused */
-  const wire = (vid, btn, full, onTime) => {
-    let userPaused = calm;
-    const sync = () => { const p = !vid.paused; btn.setAttribute('aria-label', p ? 'Pause video' : 'Play video'); btn.innerHTML = \`<svg aria-hidden="true"><use href="#\${p ? 'i-pause' : 'i-tri'}"/></svg>\`; };
-    vid.addEventListener('play', sync); vid.addEventListener('pause', sync);
-    btn.addEventListener('click', () => { if (vid.paused) { userPaused = false; vid.play().catch(() => {}); } else { userPaused = true; vid.pause(); } });
-    vid.addEventListener('click', () => btn.click());
-    full.addEventListener('click', () => { const f = vid.requestFullscreen || vid.webkitRequestFullscreen || vid.webkitEnterFullscreen; if (f) f.call(vid); });
-    if (onTime) vid.addEventListener('timeupdate', onTime);
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !userPaused) vid.play().catch(() => {}); else if (!e.isIntersecting && !vid.paused) vid.pause(); }), {threshold: .5}).observe(vid);
-  };
-  wire(v, $('sv-play'), $('sv-full'));
-  const tv = $('tv');
-  wire(tv, $('tv-play'), $('tv-full'), () => { if (tv.duration) $('tv-bar').style.width = (tv.currentTime / tv.duration * 100) + '%'; });
 })();
 `,
 ];

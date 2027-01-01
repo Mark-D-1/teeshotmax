@@ -10,8 +10,6 @@
   var cur = 0;
   var shown = -1;
   var dur = 18;
-  var posIndex = 0;
-  var posSlides = [];
   var playerReady = false;
 
   function esc(s) {
@@ -60,7 +58,12 @@
     var tipCue = $("tip-cue");
     if (tipCue) tipCue.textContent = s.cue;
     var tipKind = $("tip-kind");
-    if (tipKind) tipKind.textContent = s.kind || "COACH";
+    if (tipKind) {
+      // Only a real result ("Fix", "Good") gets a label. "Work on" stood on every step, also the fine ones.
+      var label = /^(fix|good)$/i.test(String(s.kind || "")) ? s.kind : "";
+      tipKind.textContent = label;
+      tipKind.hidden = !label;
+    }
     var tip = $("tip");
     if (tip) tip.setAttribute("aria-labelledby", "tab-" + i);
     var rail = $("rail");
@@ -259,110 +262,6 @@
     });
   }
 
-  function picCls() {
-    return /^\/m(\/|$)/.test(location.pathname) ? "side" : "side-pic";
-  }
-
-  function youFigure(pos) {
-    var label = pos.name || pos.title || "Position";
-    var cls = picCls();
-    return (
-      '<figure class="' +
-      cls +
-      '" style="margin:0">' +
-      '<img src="' +
-      esc(pos.youImg) +
-      '" alt="You at ' +
-      esc(label) +
-      '" width="450" height="600" loading="lazy" decoding="async">' +
-      '<figcaption class="chy"><span>You</span><span>' +
-      esc(label) +
-      "</span></figcaption></figure>"
-    );
-  }
-
-  function proFigure(pos) {
-    var label = pos.name || pos.title || "Position";
-    var proLabel = pos.proLabel || "Pro · " + label;
-    var cls = picCls();
-    if (pos.hasProImage && pos.proImg) {
-      return (
-        '<figure class="' +
-        cls +
-        '" style="margin:0">' +
-        '<img src="' +
-        esc(pos.proImg) +
-        '" alt="Tour pro at ' +
-        esc(label) +
-        '" width="450" height="600" loading="lazy" decoding="async">' +
-        '<figcaption class="chy"><span>Pro</span><span>' +
-        esc(label) +
-        "</span></figcaption></figure>"
-      );
-    }
-    return (
-      '<div class="' +
-      cls +
-      ' pro">' +
-      '<svg aria-hidden="true"><use href="#i-golfer"/></svg>' +
-      "<b>" +
-      esc(proLabel) +
-      "</b>" +
-      "<small>The tour pro reference shows here when it is ready.</small></div>"
-    );
-  }
-
-  function renderPos(i) {
-    posIndex = i;
-    var pos = posSlides[i];
-    if (!pos) return;
-    var wrap = document.querySelector("#vs .vs");
-    if (wrap) wrap.innerHTML = youFigure(pos) + proFigure(pos);
-    var capTitle = document.querySelector("#vs .pos-cap b, #vs .vs-cap .pos-cap b");
-    var capCount = document.querySelector("#vs .pos-cap span, #vs .vs-cap .pos-cap span");
-    if (capTitle) capTitle.textContent = pos.name || pos.title || "Setup";
-    if (capCount) {
-      capCount.textContent = "Position " + (i + 1) + " of " + posSlides.length;
-    }
-    var capP =
-      document.querySelector("#vs .vs-cap p") ||
-      document.querySelector("#vs .pos-cap + p");
-    if (capP && pos.text) capP.textContent = pos.text;
-    var dots = $("pos-dots");
-    if (dots) {
-      var dch = dots.children;
-      for (var d = 0; d < dch.length; d++) {
-        dch[d].setAttribute("aria-selected", d === i);
-      }
-    }
-    var prev = $("pos-prev");
-    var next = $("pos-next");
-    if (prev) prev.disabled = i === 0;
-    if (next) next.disabled = i >= posSlides.length - 1;
-  }
-
-  function ensurePosNav() {
-    if ($("pos-nav") || !document.getElementById("vs")) return;
-    var nav = document.createElement("div");
-    nav.className = "nav3";
-    nav.id = "pos-nav";
-    nav.style.marginTop = "12px";
-    nav.innerHTML =
-      '<button class="sq" type="button" id="pos-prev" aria-label="Previous position"><svg aria-hidden="true"><use href="#i-left"/></svg></button>' +
-      '<span id="pos-dots" role="tablist" aria-label="Positions"></span>' +
-      '<button class="sq" type="button" id="pos-next" aria-label="Next position"><svg aria-hidden="true"><use href="#i-right"/></svg></button>';
-    var vs = document.getElementById("vs");
-    var cap = vs.querySelector(".vs-cap") || vs.querySelector(".pos-cap");
-    if (cap && cap.parentNode) cap.parentNode.insertBefore(nav, cap.nextSibling);
-    else vs.appendChild(nav);
-    $("pos-prev").addEventListener("click", function () {
-      if (posIndex > 0) renderPos(posIndex - 1);
-    });
-    $("pos-next").addEventListener("click", function () {
-      if (posIndex < posSlides.length - 1) renderPos(posIndex + 1);
-    });
-  }
-
   function applyScore(model) {
     var isMobile = /^\/m(\/|$)/.test(location.pathname);
     var scoreNum = model.scoreValue && model.scoreValue !== "—" ? Number(model.scoreValue) : null;
@@ -377,7 +276,9 @@
     var marker = document.querySelector(".score .marker");
     if (marker && scoreNum != null) marker.style.left = Math.min(100, Math.max(0, scoreNum)) + "%";
     var arc = document.querySelector(".score-top .ring circle:last-of-type, .score-row .ring circle:last-of-type");
-    if (isMobile && scoreNum != null && arc) {
+    var ring = document.querySelector(".score .ring");
+    if (ring && scoreNum != null) ring.setAttribute("aria-label", "Swing score " + Math.round(scoreNum) + " out of 100");
+    if (scoreNum != null && arc) {
       var r = Number(arc.getAttribute("r") || 25);
       var circ = 2 * Math.PI * r;
       arc.setAttribute("stroke-dasharray", ((circ * scoreNum) / 100).toFixed(2) + " " + circ.toFixed(2));
@@ -388,28 +289,16 @@
     }
     var chips = document.querySelector(".score .chips");
     var focusRow = document.getElementById("focus-row");
-    if (chips && model.scoreChips && model.scoreChips.length) {
-      if (isMobile) {
-        var workOn = model.scoreChips.filter(function (c) {
-          return /work|focus|fix/i.test(String(c.status || ""));
-        });
-        var list = workOn.length ? workOn.slice(0, 3) : model.scoreChips.slice(0, 3);
-        chips.innerHTML = list
-          .map(function (c) {
-            return "<li>" + esc(c.label) + "</li>";
-          })
-          .join("");
-        if (focusRow) focusRow.hidden = false;
-      } else {
-        chips.innerHTML = model.scoreChips
-          .map(function (c) {
-            return "<li>" + esc(c.label) + " · <b>" + esc(c.status) + "</b></li>";
-          })
-          .join("");
-      }
-    } else if (isMobile && focusRow) {
-      focusRow.hidden = true;
+    var workOn = (model.scoreChips || []).slice(0, 3);
+    if (chips) {
+      chips.innerHTML = workOn
+        .map(function (c) {
+          return "<li>" + esc(c.label) + (isMobile ? "" : " · <b>" + esc(c.status) + "</b>") + "</li>";
+        })
+        .join("");
+      chips.hidden = !workOn.length;
     }
+    if (focusRow) focusRow.hidden = !workOn.length;
     var chy = document.querySelector(".chy span:last-child");
     if (chy && model.coachStatusLabel) chy.textContent = model.coachStatusLabel;
     var pill = document.getElementById("coach-pill-text");
@@ -431,11 +320,9 @@
         .join("");
       html +=
         '<article class="drill' +
-        (d.video && videoHtml ? " drill--video" : "") +
+        (d.video && videoHtml ? " drill--video" : " drill--text") +
         '">' +
-        (d.video && videoHtml
-          ? videoHtml(d.video, d.img, d.title)
-          : '<img src="' + esc(d.img || "") + '" alt="" width="450" height="600" loading="lazy">') +
+        (d.video && videoHtml ? videoHtml(d.video, d.title) : "") +
         "<div>" +
         '<p class="kick eyebrow" style="margin:0">Drill ' +
         (i + 1) +
@@ -471,9 +358,31 @@
     var narrative =
       (typeof shot.aiCoach === "object" && shot.aiCoach && shot.aiCoach.narrative) ||
       "";
-    if (!narrative && model.TIPS && model.TIPS[0]) narrative = model.TIPS[0].what || "";
+    if (!narrative && model.hasTips && model.TIPS[0]) narrative = model.TIPS[0].what || "";
     var saw = document.querySelector("#trace .saw p:last-child, #trace .saw > p:not(.kick):not(.eyebrow)");
     if (saw && narrative) saw.textContent = narrative;
+  }
+
+  /* no score, no video and no tips: say why instead of showing empty blocks */
+  function showWaiting(waiting, model) {
+    var box = $("coach-wait");
+    if (!box) return;
+    box.hidden = !waiting;
+    if (!waiting) return;
+    var failed = /^(failed|cancelled|skipped)$/.test(model.status || "");
+    var words = !model.requested
+      ? ["No AI Coaching on this swing", "AI Coaching was not added to this swing."]
+      : failed
+        ? ["No coaching for this swing", "We could not make the coaching for this swing."]
+        : ["Your coaching is being prepared", "It will show here when it is ready. Check back soon."];
+    if (failed) {
+      var status = $("coach-status");
+      var pill = $("coach-pill-text");
+      if (status) status.textContent = "Not available";
+      if (pill) pill.textContent = "AI Coach · Not available";
+    }
+    box.querySelector("b").textContent = words[0];
+    box.querySelector("p").textContent = words[1];
   }
 
   function hydrate(shot, model) {
@@ -496,48 +405,21 @@
     if (steps.length) buildStepUi();
     else paintSegs();
 
-    // mobile: a section this swing has no data for stays out of the page
-    var mobile = /^\/m(\/|$)/.test(location.pathname);
+    // a section this swing has no data for stays out of the page
     var drop = function (selector, gone) {
       var el = document.querySelector(selector);
-      if (el && mobile && gone) el.hidden = true;
+      if (el) el.hidden = Boolean(gone);
     };
     var noScore = !model.scoreValue || model.scoreValue === "—";
     drop(".score", noScore);
     drop("#tip", !steps.length);
     drop("#rail", !steps.length);
-    drop("#steps .nav3", steps.length < 2 && !model.hasSwingTrace);
+    drop("#steps .nav3", steps.length < 2);
     drop("#steps-vid", !model.videoUrl);
-    drop("#steps", !model.videoUrl && !steps.length);
-    drop("#vs", !model.hasPositions);
+    var waiting = noScore && !model.videoUrl && !model.hasTips;
+    drop("#steps", waiting || (!model.videoUrl && !steps.length));
+    showWaiting(waiting, model);
     drop("#drills", !model.hasDrills);
-
-    posSlides = document.getElementById("vs") ? (model.POS || []) : [];
-    if (posSlides.length) {
-      ensurePosNav();
-      var dots = $("pos-dots");
-      if (dots) {
-        dots.innerHTML = posSlides
-          .map(function (_, i) {
-            return (
-              '<button type="button" role="tab" aria-selected="' +
-              (i === 0) +
-              '" aria-label="Position ' +
-              (i + 1) +
-              '"></button>'
-            );
-          })
-          .join("");
-        for (var i = 0; i < dots.children.length; i++) {
-          (function (idx) {
-            dots.children[idx].addEventListener("click", function () {
-              renderPos(idx);
-            });
-          })(i);
-        }
-      }
-      renderPos(0);
-    }
 
     applyTrace(model, shot);
     if (window.teeshotSwingSections && window.teeshotSwingSections.apply) {
@@ -558,10 +440,8 @@
     drop("#trace", !model.hasSwingTrace && !(saw && saw.textContent.trim()));
     drop("#trace .vid", !model.hasSwingTrace);
     drop("#trace .legend", !model.hasSwingTrace);
-    var fix = document.querySelector('#steps a[href="#trace"]');
-    if (fix && mobile) fix.style.visibility = model.hasSwingTrace ? "" : "hidden";
 
-    if (model.showPending) {
+    if (model.showPending && !waiting) {
       window.teeshotToast("AI coaching is still preparing for this swing.");
     }
   }

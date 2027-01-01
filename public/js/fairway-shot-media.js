@@ -462,10 +462,14 @@
     var block = asRecord(aiCoach && aiCoach.fixItDrills);
     var drills = (block && block.drills) || (aiCoach && aiCoach.fixItDrills);
     if (!Array.isArray(drills)) return [];
+    // The drill in "Fix this first" is not listed again.
+    var fix = asRecord(aiCoach && aiCoach.fixFirst);
+    var shownDrill = fix && asRecord(fix.drill) ? fix.drill.id : null;
     var out = [];
     for (var i = 0; i < drills.length; i++) {
       var rec = asRecord(drills[i]);
       if (!rec) continue;
+      if (shownDrill && rec.id === shownDrill) continue;
       var title = readStr(rec, "title");
       if (!title) continue;
       var stepsRaw = rec.steps;
@@ -704,7 +708,6 @@
                   : d.setup
                     ? [d.setup]
                     : ["Follow the coach tip on this drill."],
-              img: d.image_url || thumbUrl,
               video: d.video_url || "",
             };
           })
@@ -717,18 +720,15 @@
                 "Drills will show here when your coach package includes them.",
               reps: "",
               steps: ["Review your tips above and hit a few focused reps."],
-              img: thumbUrl,
             },
           ];
 
-    var scoreChips = tips.slice(0, 3).map(function (tip) {
-      var ui = tipKindUi(tip.kind);
-      return {
-        label: tip.label,
-        status: ui.chipLabel,
-        color: ui.chipColor,
-      };
-    });
+    // "Work on": the faults the coach found in this swing. None found = no list.
+    var fixBlock = asRecord(ai.fixFirst);
+    var workOn = fixBlock && Array.isArray(fixBlock.workOn) ? fixBlock.workOn : [];
+    var scoreChips = workOn
+      .filter(function (label) { return typeof label === "string" && label.trim(); })
+      .map(function (label) { return { label: label, status: "Work on" }; });
 
     var posPreloadSeen = {};
     var posPreloadUrls = [];
@@ -756,6 +756,7 @@
       STEPS: STEPS,
       hasPositions: yvp.length > 0,
       hasDrills: drills.length > 0,
+      hasTips: tips.length > 0,
       narrative: narrative,
       POS: POS,
       TIPS: TIPS,
