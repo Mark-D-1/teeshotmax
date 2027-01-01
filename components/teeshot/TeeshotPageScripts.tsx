@@ -55,14 +55,8 @@ export function TeeshotPageScripts({
     (async () => {
       try {
         // Run only after React hydrate — legacy scripts mutate the DOM (theme, drawer, etc.).
-        for (const src of apiScripts) {
-          if (cancelled) return;
-          await loadScriptSrc(src);
-        }
-        for (const src of externalSrcs) {
-          if (cancelled) return;
-          await loadScriptSrc(src);
-        }
+        // All are requested together; `async = false` still runs them one after another in this order.
+        await Promise.allSettled([...apiScripts, ...externalSrcs].map(loadScriptSrc));
         if (!cancelled) setApiReady(true);
       } catch {
         if (!cancelled) setApiReady(true);
@@ -87,5 +81,12 @@ export function TeeshotPageScripts({
     };
   }, [apiReady, inline]);
 
-  return null;
+  // Lets the browser download the scripts while the page itself is still starting.
+  return (
+    <>
+      {[...apiScripts, ...externalSrcs].map(normalizeScriptSrc).map((src) => (
+        <link key={src} rel="preload" as="script" href={src} />
+      ))}
+    </>
+  );
 }

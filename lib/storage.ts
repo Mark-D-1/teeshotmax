@@ -54,8 +54,12 @@ export const setUserId = (userId: string) => {
   window.localStorage.setItem(USER_ID_KEY, userId)
 }
 
+/** The saved swings list (lib/swings-cache.ts); also cleared in public/js/fairway-storage.js. */
+export const SWINGS_CACHE_KEY = "teeshot_swings"
+
 export const clearUserId = () => {
   window.localStorage.removeItem(USER_ID_KEY)
+  window.localStorage.removeItem(SWINGS_CACHE_KEY)
 }
 
 export const clearSession = () => {

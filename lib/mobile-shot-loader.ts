@@ -27,7 +27,7 @@ let current: {
 let releaseTimer: ReturnType<typeof setTimeout> | undefined;
 
 const shotPath = (uid: string, shotId: string) =>
-  `/api/shots/${encodeURIComponent(shotId)}?userId=${encodeURIComponent(uid)}`;
+  `/api/shots/${encodeURIComponent(shotId)}?userId=${encodeURIComponent(uid)}&view=player`;
 
 /** The player and the share control use the same initial response. */
 export function getMobileShot(uid: string, shotId: string): Promise<Shot> {
@@ -84,13 +84,16 @@ export function connectToMedia(url: string | null | undefined) {
 
 const safeJson = (value: string) => JSON.stringify(value).replace(/</g, "\\u003c");
 
-/** Runs as the initial HTML arrives, before React has downloaded and hydrated. */
-export function mobileShotBootstrap(shotId: string): string {
+/**
+ * Runs as the initial HTML arrives, before React has downloaded and hydrated.
+ * `cinematic`: the page plays the shot's cinematic, so its ad is fetched as well.
+ */
+export function mobileShotBootstrap(shotId: string, { cinematic = true } = {}): string {
   return `(function(){try{
 var uid=localStorage.getItem('userId');
 if(!uid||!/^(US|IN)_\\+[1-9]\\d{6,14}$/.test(uid))return;
 var id=${safeJson(shotId)};
-var path='/api/shots/'+encodeURIComponent(id)+'?userId='+encodeURIComponent(uid);
+var path='/api/shots/'+encodeURIComponent(id)+'?userId='+encodeURIComponent(uid)+'&view=player';
 var controller=new AbortController();
 var timer=setTimeout(function(){controller.abort();},12000);
 var entry={path:path,created:Date.now()};
@@ -107,7 +110,7 @@ entry.promise=fetch(path,{cache:'no-store',signal:controller.signal,headers:{'Co
   var items=Array.isArray(s.mediaItems)?s.mediaItems:[];
   var video=items.find(function(m){return kind(m.mediaKind)==='shot_reel'&&m.mediaUrl;});
   var poster=items.find(function(m){return kind(m.mediaKind)==='shot_reel_thumbnail'&&m.mediaUrl;});
-  if(video){
+  if(${cinematic}&&video){
    hint('dns-prefetch',convert(video.mediaUrl));hint('preconnect',convert(video.mediaUrl));
    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     entry.ad=fetch('/api/ads/pre-roll?placement=personal_cinematic&shotId='+encodeURIComponent(id),{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(2500):undefined})
@@ -116,7 +119,7 @@ entry.promise=fetch(path,{cache:'no-store',signal:controller.signal,headers:{'Co
      .catch(function(){return null;});
    }
   }
-  if(video&&poster){
+  if(${cinematic}&&video&&poster){
    var p=convert(poster.mediaUrl);hint('dns-prefetch',p);hint('preconnect',p);
   }
  }catch(e){}
