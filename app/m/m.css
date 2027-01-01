@@ -224,18 +224,6 @@ html[data-theme="light"] body[data-page="coaching"] .score .marker {
 html[data-theme="light"] body[data-page="coaching"] .score .chips li {
   background: #ffe14d !important; color: #1a1600 !important;
 }
-html[data-theme="light"] body[data-page="coaching"] .steps-rail button {
-  background: #ffffff !important; border-color: #c2d4c8 !important; color: #0e2418 !important;
-}
-html[data-theme="light"] body[data-page="coaching"] .steps-rail button span {
-  background: #edf3ef !important; color: #0e2418 !important;
-}
-html[data-theme="light"] body[data-page="coaching"] .steps-rail button[aria-selected="true"] {
-  background: #0e2418 !important; border-color: #0e2418 !important; color: #ffffff !important;
-}
-html[data-theme="light"] body[data-page="coaching"] .steps-rail button[aria-selected="true"] span {
-  background: #ffe14d !important; color: #1a1600 !important;
-}
 html[data-theme="light"] body[data-page="coaching"] .kind {
   background: #ffe14d !important; color: #1a1600 !important;
 }
@@ -821,12 +809,12 @@ html .coach-expanded-close {
 }
 
 /* Cards */
-html .coach-h4.coach-h4 main :is(.score, .ff, .ff-good--box, #land-closer-mount, #shot-review-mount, .saw, .sc-card, .sc-pattern-card, .drill, .shot-note, .coach-wait),
+html .coach-h4.coach-h4 main :is(.score, .ff, .ff-good--box, #shot-review-mount, .saw, .sc-card, .sc-pattern-card, .drill, .shot-note, .coach-wait),
 html .coach-h4.coach-h4 #coach-skel.shot-note {
   background: var(--c-card) !important; border: 1px solid var(--c-line); border-radius: 18px;
   color: var(--c-ink); box-shadow: none; min-width: 0;
 }
-html .coach-h4.coach-h4 main :is(.score, #land-closer-mount, #shot-review-mount, .saw, .sc-card, .sc-pattern-card, .drill, .ff-good--box, .coach-wait),
+html .coach-h4.coach-h4 main :is(.score, #shot-review-mount, .saw, .sc-card, .sc-pattern-card, .drill, .ff-good--box, .coach-wait),
 html .coach-h4.coach-h4 #coach-skel.shot-note { padding: 16px; }
 html .coach-h4.coach-h4 .score { margin-top: 16px; }
 html .coach-h4.coach-h4 .score .ring b { color: var(--c-ink) !important; font-size: 26px; }
@@ -891,18 +879,12 @@ html .coach-h4.coach-h4 .ff-good li::before {
   content: "✓"; position: absolute; left: 0; font-weight: 800; color: var(--c-accent);
 }
 
-/* Landing advice and shot review */
-html .coach-h4.coach-h4 :is(#land-closer-mount, #shot-review-mount) { margin-top: 12px; }
-html .coach-h4.coach-h4 .lc-frame { border-radius: 14px; background: #04130B; }
-html .coach-h4.coach-h4 .lc-pic figcaption { color: var(--c-sub); }
-html .coach-h4.coach-h4 main :is(.lc-next, .sc-try, .sc-fix, .sc-drill) {
+/* Shot review (How to land it closer has its own stylesheet: public/shared/land-closer.css) */
+html .coach-h4.coach-h4 #shot-review-mount { margin-top: 12px; }
+html .coach-h4.coach-h4 main :is(.sc-try, .sc-fix, .sc-drill) {
   background: var(--c-inner); border: 1px solid var(--c-line); border-radius: 14px;
   color: var(--c-ink);
 }
-html .coach-h4.coach-h4 .lc-next { padding: 14px; }
-html .coach-h4.coach-h4 .lc-next > span { color: var(--c-accent) !important; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-html .coach-h4.coach-h4 .lc-next > b { color: var(--c-ink) !important; font-size: 20px; margin-top: 5px; }
-html .coach-h4.coach-h4 .lc-next p { color: var(--c-sub) !important; font-size: 15px; }
 html .coach-h4.coach-h4 .sc-facts { margin: 14px 0 0; gap: 0; }
 html .coach-h4.coach-h4 #shot-review-mount > .sc-facts { margin: 0; }
 html .coach-h4.coach-h4 .sc-fact { padding: 12px 0; }
@@ -911,36 +893,6 @@ html .coach-h4.coach-h4 .sc-facts > .sc-fact:last-child { padding-bottom: 0; }
 html .coach-h4.coach-h4 #shot-review-mount .sc-fact:first-child { padding-top: 0; }
 html .coach-h4.coach-h4 .sc-fact dt { color: var(--c-sub); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 html .coach-h4.coach-h4 .sc-fact dd { margin-top: 4px; color: var(--c-ink); font-size: 15px; line-height: 1.5; }
-
-/* Five-step coaching */
-html .coach-h4.coach-h4 .steps-rail {
-  position: relative; margin: 12px 0 0; padding: 14px 14px 12px; gap: 6px;
-  background: var(--c-card); border: 1px solid var(--c-line); border-bottom: 0;
-  border-radius: 18px 18px 0 0;
-}
-html .coach-h4.coach-h4 .steps-rail button {
-  height: 40px; padding: 0 11px 0 6px; gap: 6px; border-radius: 12px;
-  background: var(--c-inner) !important; border-color: var(--c-line) !important;
-  color: var(--c-ink) !important; font-size: 13px;
-}
-html .coach-h4.coach-h4 .steps-rail button span { width: 26px; height: 26px; background: var(--c-card) !important; color: var(--c-ink) !important; }
-html .coach-h4.coach-h4 .steps-rail button[aria-selected="true"] {
-  background: #FFE14D !important; border-color: #FFE14D !important; color: #0E2418 !important;
-}
-html .coach-h4.coach-h4 .steps-rail button[aria-selected="true"] span { background: rgba(14,36,24,.10) !important; color: #0E2418 !important; }
-html[data-theme="light"] .coach-h4.coach-h4 .steps-rail button[aria-selected="true"] {
-  background: #0B6B2F !important; border-color: #0B6B2F !important; color: #fff !important;
-}
-html[data-theme="light"] .coach-h4.coach-h4 .steps-rail button[aria-selected="true"] span { background: rgba(255,255,255,.18) !important; color: #fff !important; }
-html .coach-h4.coach-h4 #tip { margin: 0; padding: 14px; background: var(--c-card); border-radius: 0; border: 1px solid var(--c-line); border-top: 0; border-bottom: 0; }
-html .coach-h4.coach-h4 #tip .count { margin-left: auto; color: var(--c-sub); font-size: 12px; }
-html .coach-h4.coach-h4 #tip h3 { margin-top: 10px; font-size: 25px; font-stretch: 62%; }
-html .coach-h4.coach-h4 #tip p { color: var(--c-sub); }
-html .coach-h4.coach-h4 #steps .nav3 {
-  margin: 0; padding: 0 14px 14px; background: var(--c-card);
-  border: 1px solid var(--c-line); border-top: 0; border-radius: 0 0 18px 18px;
-}
-html .coach-h4.coach-h4 .sq { width: 44px; height: 44px; background: var(--c-inner); border: 1px solid var(--c-line); color: var(--c-ink); }
 
 /* Swing trace */
 html .coach-h4.coach-h4 .legend { color: var(--c-sub); font-size: 13px; margin-top: 10px; }

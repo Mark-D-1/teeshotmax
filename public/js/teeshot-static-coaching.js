@@ -416,7 +416,9 @@
     drop("#rail", !steps.length);
     drop("#steps .nav3", steps.length < 2);
     drop("#steps-vid", !model.videoUrl);
-    var waiting = noScore && !model.videoUrl && !model.hasTips;
+    // the phone page has no step-by-step block, so tips alone do not fill it
+    var hasStepBlock = Boolean($("rail"));
+    var waiting = noScore && !model.videoUrl && !(hasStepBlock && model.hasTips);
     drop("#steps", waiting || (!model.videoUrl && !steps.length));
     showWaiting(waiting, model);
     drop("#drills", !model.hasDrills);
@@ -440,6 +442,12 @@
     drop("#trace", !model.hasSwingTrace && !(saw && saw.textContent.trim()));
     drop("#trace .vid", !model.hasSwingTrace);
     drop("#trace .legend", !model.hasSwingTrace);
+
+    // phone: the advice card, a review, a trace or a drill is coaching too, so the page is not "waiting"
+    if (waiting && !hasStepBlock && document.querySelector(".blk:not([hidden]), #fix-first:not([hidden])")) {
+      waiting = false;
+      showWaiting(false, model);
+    }
 
     if (model.showPending && !waiting) {
       window.teeshotToast("AI coaching is still preparing for this swing.");
