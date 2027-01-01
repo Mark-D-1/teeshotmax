@@ -149,8 +149,27 @@
     if (meta) meta.textContent = sm.formatResultMeta(shot);
 
     var back = document.querySelector(".back");
+    var mobileCoaching = /^\/m(\/|$)/.test(location.pathname);
+    var route = mobileCoaching && location.pathname.match(/^\/m\/coaching\/([^/?#]+)/);
+    if (route) shotId = decodeURIComponent(route[1]);
     if (back && shotId) {
       back.href = sectionBase() + "/shot-result/" + encodeURIComponent(shotId);
+    }
+    var eyebrow = mobileCoaching && document.getElementById("coach-eyebrow");
+    if (eyebrow) {
+      var parts = [];
+      var course = shot.courseName || shot.clubName || shot.facilityName;
+      if (course) {
+        course = String(course);
+        parts.push(course.replace(/\s+(golf\s+club|golf\s+course|country\s+club|golf\s+links|golf)\s*$/i, "").trim() || course);
+      }
+      if (shot.holeNumber != null) parts.push("Hole " + shot.holeNumber);
+      var when = shot.createdAt || shot.processedAt;
+      if (when) {
+        var date = new Date(when);
+        if (!isNaN(date.getTime())) parts.push(date.toLocaleDateString("en-US", { month: "short", day: "numeric" }));
+      }
+      eyebrow.textContent = parts.join(" · ");
     }
 
     if (window.teeshotCoachingUI && window.teeshotCoachingUI.hydrate) {

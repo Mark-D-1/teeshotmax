@@ -4,7 +4,7 @@
 import React from "react";
 import { MobileNav } from "@/components/mobile/mobile-nav";
 
-export default function MCoachingContent() {
+export default function MCoachingContent({ shotId }: { shotId?: string } = {}) {
   return (
     <>
       <div>
@@ -16,17 +16,18 @@ export default function MCoachingContent() {
           <symbol id="i-tri" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor" /></symbol>
           <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></symbol>
         </svg>
-        <div className="app">
-          <header className="head">
-            <a href="/m/" aria-label="TeeShot.ai home"><img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} /><img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} /></a>
-            <MobileNav />
-          </header>
+        <div className="app coach-h4">
+          <header className="head" hidden />
           <main>
             <div className="topbar">
-              <a className="back" href="/m/shot-result"><svg aria-hidden="true"><use href="#i-left" /></svg>Back to shot result</a>
-              <span className="eyebrow-pill" id="coach-pill"><i className="dot" aria-hidden="true" /><span id="coach-pill-text">AI Coach</span></span>
+              <a className="back" href={shotId ? "/m/shot-result/" + encodeURIComponent(shotId) : "/m/shot-result"}><span className="coach-back-icon"><svg aria-hidden="true"><use href="#i-left" /></svg></span>Back to shot result</a>
+              <span className="eyebrow-pill" id="coach-pill" hidden><i className="dot" aria-hidden="true" /><span id="coach-pill-text">AI Coach</span></span>
+              <MobileNav />
             </div>
-            <h1 className="display">AI <span className="red-word">coaching</span></h1>
+            <div className="coach-heading">
+              <p className="coach-eyebrow" id="coach-eyebrow" />
+              <h1 className="display">AI <span className="red-word">coaching</span></h1>
+            </div>
             <div id="coach-skel" className="ts-skel-page ts-skel-v3" role="status" aria-label="Loading your coaching">
               <div className="ts-skel-bleed ts-skel-bleed--coach">
                 <div className="ts-skel-status">
@@ -46,11 +47,13 @@ export default function MCoachingContent() {
               {/* full-bleed coaching video */}
               <div className="coach-vid-wrap" id="steps-vid">
                 <video id="sv" muted loop playsInline preload="metadata" aria-label="AI coaching video of your swing" />
-                <div className="vbar">
-                  <button className="vbtn" type="button" id="sv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
-                  <div className="segs" id="segs" />
-                  <button className="vbtn" type="button" id="sv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
+                <div className="vbar coach-controls">
+                  <button className="vbtn coach-play" type="button" id="sv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
+                  <span className="coach-time" aria-hidden="true">0:00</span>
+                  <input className="coach-seek" type="range" min={0} max={1000} step={1} defaultValue={0} aria-label="Coaching video progress" />
+                  <button className="vbtn coach-full" type="button" id="sv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
                 </div>
+                <div id="segs" hidden />
               </div>
               {/* compact swing score */}
               <section className="score compact" aria-label="Swing score">
@@ -110,11 +113,13 @@ export default function MCoachingContent() {
                 <p className="sub">Your club path traced through the swing, with what our AI coach saw in it.</p>
                 <div className="vid">
                   <video id="tv" muted loop playsInline preload="metadata" aria-label="Swing trace video: your club path drawn through the swing" />
-                  <div className="vbar">
-                    <button className="vbtn" type="button" id="tv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
-                    <div className="track"><i id="tv-bar" /></div>
-                    <button className="vbtn" type="button" id="tv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
+                  <div className="vbar coach-controls">
+                    <button className="vbtn coach-play" type="button" id="tv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
+                    <span className="coach-time" aria-hidden="true">0:00</span>
+                    <input className="coach-seek" type="range" min={0} max={1000} step={1} defaultValue={0} aria-label="Swing trace video progress" />
+                    <button className="vbtn coach-full" type="button" id="tv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full" /></svg></button>
                   </div>
+                  <div id="tv-bar" hidden />
                 </div>
                 <div className="legend" aria-hidden="true"><span><i style={{background: '#F5E04A'}} />Going back</span><span><i style={{background: '#E8452F'}} />Coming down</span></div>
                 <div className="saw">

@@ -203,18 +203,19 @@ h1.display{margin:4px 0 0;font-size:32px;line-height:1.04}
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="app">
-<header class="head">
-  <a href="/m/" aria-label="TeeShot.ai home"><img class="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width="119" height="22"><img class="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width="119" height="22"></a>
-  <div data-ts-mobile-nav></div>
-</header>
+<div class="app coach-h4">
+<header class="head" hidden></header>
 
 <main>
   <div class="topbar">
-    <a class="back" href="/m/shot-result.html"><svg aria-hidden="true"><use href="#i-left"/></svg>Back to shot result</a>
-    <span class="eyebrow-pill" id="coach-pill"><i class="dot" aria-hidden="true"></i><span id="coach-pill-text">AI Coach</span></span>
+    <a class="back" href="/m/shot-result"><span class="coach-back-icon"><svg aria-hidden="true"><use href="#i-left"/></svg></span>Back to shot result</a>
+    <span class="eyebrow-pill" id="coach-pill" hidden><i class="dot" aria-hidden="true"></i><span id="coach-pill-text">AI Coach</span></span>
+    <div data-ts-mobile-nav></div>
   </div>
-  <h1 class="display">AI <span class="red-word">coaching</span></h1>
+  <div class="coach-heading">
+    <p class="coach-eyebrow" id="coach-eyebrow"></p>
+    <h1 class="display">AI <span class="red-word">coaching</span></h1>
+  </div>
 
   <div id="coach-skel" class="ts-skel-page ts-skel-v3" role="status" aria-label="Loading your coaching">
     <div class="ts-skel-bleed ts-skel-bleed--coach">
@@ -238,11 +239,13 @@ h1.display{margin:4px 0 0;font-size:32px;line-height:1.04}
     <!-- full-bleed coaching video -->
     <div class="coach-vid-wrap" id="steps-vid">
       <video id="sv" muted loop playsinline preload="metadata" aria-label="AI coaching video of your swing"></video>
-      <div class="vbar">
-        <button class="vbtn" type="button" id="sv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
-        <div class="segs" id="segs"></div>
-        <button class="vbtn" type="button" id="sv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
-      </div>
+      <div class="vbar coach-controls">
+          <button class="vbtn coach-play" type="button" id="sv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
+          <span class="coach-time" aria-hidden="true">0:00</span>
+          <input class="coach-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Coaching video progress">
+          <button class="vbtn coach-full" type="button" id="sv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+        </div>
+        <div id="segs" hidden></div>
     </div>
 
     <!-- compact swing score -->
@@ -307,11 +310,13 @@ h1.display{margin:4px 0 0;font-size:32px;line-height:1.04}
       <p class="sub">Your club path traced through the swing, with what our AI coach saw in it.</p>
       <div class="vid">
         <video id="tv" muted loop playsinline preload="metadata" aria-label="Swing trace video: your club path drawn through the swing"></video>
-        <div class="vbar">
-          <button class="vbtn" type="button" id="tv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
-          <div class="track"><i id="tv-bar"></i></div>
-          <button class="vbtn" type="button" id="tv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
+        <div class="vbar coach-controls">
+          <button class="vbtn coach-play" type="button" id="tv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri"/></svg></button>
+          <span class="coach-time" aria-hidden="true">0:00</span>
+          <input class="coach-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Swing trace video progress">
+          <button class="vbtn coach-full" type="button" id="tv-full" aria-label="Full screen"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
         </div>
+      <div id="tv-bar" hidden></div>
       </div>
       <div class="legend" aria-hidden="true"><span><i style="background:#F5E04A"></i>Going back</span><span><i style="background:#E8452F"></i>Coming down</span></div>
       <div class="saw">

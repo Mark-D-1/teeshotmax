@@ -9,7 +9,7 @@ import * as mPage from "@/generated/content/m/coaching/page-data";
 
 export function LegacyCoachingPage({
   variant,
-  shotId: _shotId,
+  shotId,
 }: {
   variant: Section;
   shotId: string;
@@ -28,7 +28,7 @@ export function LegacyCoachingPage({
         section={page.section}
         page={page.pageId}
       />
-      <Content />
+      {variant === "m" ? <MContent shotId={shotId} /> : <WebContent />}
       <TeeshotPageScripts
         pageId={page.pageId}
         inlineBlocks={page.inlineScripts}

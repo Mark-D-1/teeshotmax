@@ -1,3 +1,4 @@
+import { CoachingLoadingBack } from "@/components/mobile/coaching-loading-back";
 /** Route-level loading state for the shot and coaching pages: real header shape, full-bleed video skeleton, no sample data. */
 export function DetailSkeleton({
   label,
@@ -44,19 +45,10 @@ export function DetailSkeleton({
     );
   }
   return (
-    <main className="ts-detail-loading">
-      <header>
-        <img className="ts-logo logo-dark" src="/media/logo-original-dark.png" alt="TeeShot.ai" width={119} height={22} />
-        <img className="ts-logo logo-light" src="/media/logo-original-light.png" alt="TeeShot.ai" width={119} height={22} />
-      </header>
+    <main className="ts-detail-loading ts-detail-loading--coach">
+      <CoachingLoadingBack />
+      <h1 className="coach-loading-title">AI <span>coaching</span></h1>
       <div className="ts-skel-page ts-skel-v3" id="route-skel" role="status" aria-label={label}>
-        <div className="ts-skel-toprow">
-          <span className="ts-shimmer" style={{ height: 18, width: 132 }} />
-          <span className="ts-shimmer ts-shimmer-pill" style={{ height: 26, width: 116 }} />
-        </div>
-        <div className="ts-skel-titlerow">
-          <span className="ts-shimmer" style={{ height: 34, width: 186 }} />
-        </div>
         <div className="ts-skel-bleed ts-skel-bleed--coach">
           <div className="ts-skel-status">
             <span className="ts-skel-spin" aria-hidden="true" />

@@ -200,12 +200,19 @@ function writePageBundle(section, slug, data) {
     imports = '\nimport { MobileNav } from "@/components/mobile/mobile-nav";';
   }
 
+  const mobileCoaching = section === "m" && slug === "coaching.html";
+  if (mobileCoaching) {
+    const back = '<a className="back" href="/m/shot-result">';
+    if (!jsx.includes(back)) throw new Error("Mobile coaching back link not found");
+    jsx = jsx.replace(back, '<a className="back" href={shotId ? "/m/shot-result/" + encodeURIComponent(shotId) : "/m/shot-result"}>');
+  }
+
   const contentTsx = `// @ts-nocheck
 /* eslint-disable */
 /* Auto-generated from content/${section}/${slug === "index" ? "index.html" : slug}. Do not edit by hand; run npm run generate. */
 import React from "react";${imports}
 
-export default function ${data.componentName}() {
+export default function ${data.componentName}(${mobileCoaching ? "{ shotId }: { shotId?: string } = {}" : ""}) {
   return (
     <>
 ${jsx

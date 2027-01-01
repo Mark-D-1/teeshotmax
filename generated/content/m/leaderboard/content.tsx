@@ -43,15 +43,14 @@ export default function MLeaderboardContent() {
             <section id="p-ctp" role="tabpanel" aria-labelledby="t-ctp">
               <div className="course">
                 <span className="course-pin" aria-hidden="true"><svg><use href="#i-flag-w" /></svg></span>
-                <div className="course-txt"><b>Glen Eagle Golf Club</b><small>Bolton, Ontario</small></div>
+                <div className="course-txt"><b>Glen Eagle Golf Club</b><small>Loading…</small></div>
                 <button className="change" type="button" id="open-course" aria-haspopup="dialog">Change</button>
               </div>
-              <p className="for">Results for <b id="day-cap">Thu, Dec 3, 2026</b></p>
+              <p className="for">Results for <b id="day-cap">—</b></p>
               <div className="dayrow">
                 <div className="days" id="days" role="group" aria-label="Contest days" />
                 <button className="bymonth" type="button" id="open-month" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cal" /></svg>By<br />month</button>
               </div>
-              <p className="played"><i aria-hidden="true" />Days you played</p>
               <button className="lead" type="button" id="lead" />
               <div className="rhead"><b>Full ranking</b><small id="rank-cap" /></div>
               <ol className="rank" id="rank" />
@@ -122,8 +121,7 @@ export default function MLeaderboardContent() {
           <div className="panel">
             <div className="grab" aria-hidden="true" />
             <h2 className="display" id="course-title">Choose your course</h2>
-            <button className="opt" type="button" data-close=""><span><b>Glen Eagle Golf Club</b><small>Bolton, Ontario</small></span><span className="def">Default</span></button>
-            <p className="soon">Others coming soon</p>
+            <div id="course-list" className="course-list" />
             <button className="btn-quiet" type="button" data-close="">Close</button>
           </div>
         </div>

@@ -33,6 +33,7 @@ const PAGE_SCRIPTS: Record<string, readonly string[]> = {
     "/js/fairway-shot-media.js",
     "/js/teeshot-swing-sections.js",
     "/js/teeshot-static-coaching.js",
+    "/js/teeshot-mobile-coaching.js",
     "/js/teeshot-static-shot-detail.js",
     "/js/teeshot-static-profile.js",
   ],
