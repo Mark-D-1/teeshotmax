@@ -4,6 +4,7 @@ import { TeeshotPageScripts } from "@/components/teeshot/TeeshotPageScripts";
 import { ShotResultHydrator } from "@/components/screens/shot-result-hydrator";
 import { CF_DOMAIN } from "@/lib/shotsUi";
 import { mobileShotBootstrap } from "@/lib/mobile-shot-loader";
+import { shotPictureBootstrap } from "@/lib/shot-picture";
 import { ShotResultShareVideo } from "@/components/screens/shot-result-share-video";
 import type { Section } from "@/lib/section-paths";
 import WebContent from "@/generated/content/web/shot-result/content";
@@ -31,6 +32,7 @@ export function LegacyShotResultPage({ variant, shotId }: Props) {
         section={page.section}
         page={page.pageId}
       />
+      <script dangerouslySetInnerHTML={{ __html: shotPictureBootstrap(shotId) }} />
       {variant === "m" && (
         <>
           <link rel="preconnect" href={"https://" + CF_DOMAIN} />

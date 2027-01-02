@@ -1,9 +1,9 @@
-import { TeeshotLoader } from "@/components/ui/teeshot-loader";
+import { ShotOpening } from "@/components/ui/shot-opening";
 
 export default function Loading() {
   return (
     <div className="wrap" style={{ padding: 24 }}>
-      <TeeshotLoader label="Loading AI coaching…" />
+      <ShotOpening label="Loading your coaching" />
     </div>
   );
 }

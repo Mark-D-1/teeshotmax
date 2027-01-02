@@ -34,10 +34,7 @@ export default function MShotResultContent() {
               <div className="hyb-hero">
                 <div className="optb-skel-video">
                   <div className="ts-skel-bleed" aria-hidden="true" />
-                  <div className="ts-skel-status">
-                    <span className="ts-skel-spin" aria-hidden="true" />
-                    <div><b>Loading your shot…</b><small>Fetching the video and shot data</small></div>
-                  </div>
+                  <span className="ts-skel-spin" aria-hidden="true" />
                 </div>
                 <div className="hyb-peek" aria-hidden="true"><span className="hyb-handle"><span /></span><span className="hyb-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6" /></svg><span>Scroll to see shot details</span></span></div>
               </div>
@@ -50,7 +47,7 @@ export default function MShotResultContent() {
                   <button className="hyb-railbtn" type="button" id="share" aria-label="Share this shot"><svg aria-hidden="true"><use href="#i-share" /></svg></button>
                 </div>
                 <div className="vbar ctrls hyb-slim">
-                    <button className="hyb-rbtn play main-play" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
+                  <button className="hyb-rbtn play main-play" type="button" id="rv-play" aria-label="Play video"><svg aria-hidden="true"><use href="#i-tri" /></svg></button>
                   <div className="seek">
                     <span className="vtime" id="rv-cur">0:00</span>
                     <div className="track" id="rv-track" role="slider" tabIndex={0} aria-label="Seek" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}><span><i id="rv-bar" /></span><b className="thumb" id="rv-thumb" aria-hidden="true" /></div>

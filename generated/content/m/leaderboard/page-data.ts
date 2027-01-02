@@ -4,7 +4,7 @@ export const description = "";
 export const bodyClass = "";
 export const section = "mobile";
 export const pageId = "leaderboard";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14","/shared/teeshot-leaderboard.css?v=1"] as const;
 export const externalScripts = ["/shared/teeshot-theme.js?v=16"] as const;
 export const inlineStyles: string[] = [
   `
@@ -328,111 +328,15 @@ export const inlineScripts: string[] = [
   `
 (() => {
   const $ = id => document.getElementById(id);
-  const ORD = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
-  const ft1 = n => (Math.floor(n * 10 + 1e-6) / 10).toFixed(1);
-  const ico = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const money = n => { const r = Math.round(n * 100) / 100; const digits = Number.isInteger(r) ? 0 : 2; return '$' + r.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits}); };
+  const B = window.teeshotBoard;
+  const {ORD, ft1, ico, esc, money, dayKey, ftOf, nameOf, avatar, thumb, prizeOf, payoutOf, winnerText, loadMedia} = B;
   const TZ = 'America/Toronto';
-  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = B.calm;
 
-  /* Live leaderboard API (same-origin proxy to the TeeShot backend). */
-  const getJson = async path => {
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 15000);
-    try {
-      const res = await fetch(path, {signal: ctl.signal, cache: 'no-store', credentials: 'same-origin'});
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || data.error || ('Request failed (' + res.status + ')'));
-      return data;
-    } finally { clearTimeout(t); }
-  };
-  const qs = o => { const p = new URLSearchParams(); Object.entries(o).forEach(([k, v]) => { if (v != null && v !== '') p.set(k, String(v)); }); return p.toString(); };
-
-  async function allWinners() {
-    const rows = [];
-    for (let page = 1; page <= 20; page++) {
-      const d = await getJson('/api/leaderboard/winners?' + qs({page, limit: 100, includeCurrent: 'true'}));
-      rows.push(...(d.rows || []));
-      if (!d.pagination || !d.pagination.hasNextPage) break;
-    }
-    return rows;
-  }
-
-  const dayKey = iso => new Date(iso).toLocaleDateString('en-CA', {timeZone: TZ});
-  const ftOf = r => r.distanceFt != null ? r.distanceFt : (r.distanceToPin != null ? r.distanceToPin : null);
-  const nameOf = r => r.displayName || 'Golfer';
-  const iniOf = r => (r.initials || nameOf(r).replace(/\\./g, '').split(/\\s+/).map(w => w[0] || '').join('')).toUpperCase();
-  const amount = v => {
-    if (typeof v === 'string' && v.trim() !== '') v = Number(v);
-    return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
-  };
-  const poolOf = o => {
-    if (!o) return null;
-    for (const k of ['poolAmount', 'dailyPool', 'prizePool', 'totalPool']) { const v = amount(o[k]); if (v != null) return v; }
-    return null;
-  };
-  const prizeOf = r => {
-    for (const k of ['prizeWon', 'prizeAmount', 'winAmount', 'payoutAmount']) { const v = amount(r[k]); if (v != null && v > 0) return v; }
-    return null;
-  };
-  /* Closest to Pin: the daily winner receives 50% of that day's pool. Only the payout is displayed. */
-  const payoutOf = (r, d) => {
-    const direct = prizeOf(r);
-    if (direct != null) return direct;
-    if (r.rank !== 1 || !d) return null;
-    const day = state.days.find(x => x.key === d.key) || d;
-    let pool = poolOf(r);
-    if (pool == null) pool = amount(day.pool);
-    if (pool == null) for (const x of day.rows) { pool = poolOf(x); if (pool != null) break; }
-    return pool != null && pool > 0 ? pool * 0.5 : null;
-  };
-  const winnerText = (r, d) => {
-    const prize = payoutOf(r, d);
-    if (d && d.live) return prize != null ? 'Leading today · can win ' + money(prize) : 'Leading today\\'s contest';
-    if (prize != null) return 'Won ' + money(prize);
-    return r.rank === 1 ? 'Won the daily prize' : ORD(r.rank) + ' place';
-  };
-
-  function decorate(d) {
-    const dt = new Date(d.iso + 'T12:00:00Z');
-    const opt = o => dt.toLocaleDateString('en-US', Object.assign({timeZone: 'UTC'}, o));
-    d.label = opt({weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
-    d.short = opt({month: 'short', day: 'numeric'});
-    d.wk = opt({weekday: 'short'});
-    d.dnum = dt.getUTCDate();
-    d.mon = opt({month: 'short'});
-    d.mkey = d.iso.slice(0, 7);
-    d.mlabel = opt({month: 'long', year: 'numeric'});
-    d.rows.sort((a, b) => (a.rank - b.rank) || ((ftOf(a) ?? 1e9) - (ftOf(b) ?? 1e9)));
-    d.rows.forEach((r, i) => { r.pos = r.rank >= 1 ? r.rank : i + 1; });
-    return d;
-  }
-
-  /* Group API rows into contest days per course (a contest day ends at windowEnd, 6:30 PM Toronto). */
-  function buildDays(rows) {
-    const map = new Map();
-    rows.forEach(r => {
-      if (!r || !r.windowEnd || !r.courseName) return;
-      const iso = dayKey(r.windowEnd);
-      const key = r.courseName + '|' + iso;
-      let d = map.get(key);
-      if (!d) map.set(key, d = {key, course: r.courseName, iso, windowStart: r.windowStart, windowEnd: r.windowEnd, rows: [], live: false});
-      const existing = d.rows.find(x => x.id === r.id);
-      if (!existing) d.rows.push(Object.assign({}, r));
-      else ['poolAmount', 'dailyPool', 'prizePool', 'totalPool', 'prizeWon'].forEach(k => { if (existing[k] == null && r[k] != null) existing[k] = r[k]; });
-    });
-    return [...map.values()].map(decorate);
-  }
-
-  const state = {courses: [], course: null, days: [], sel: 0, expanded: false, live: null, loaded: false, error: null};
+  const state = {courses: [], course: null, days: [], sel: 0, expanded: false, loaded: false, error: null};
   const courseDays = () => state.days.filter(d => d.course === state.course).sort((a, b) => b.iso.localeCompare(a.iso));
 
   /* ---------- rendering ---------- */
-  const avatar = (r, cls) => r.faceImage
-    ? '<span class="av' + (cls || '') + '" aria-hidden="true" data-initials="' + esc(iniOf(r)) + '"><img src="' + esc(r.faceImage) + '" alt="" loading="lazy" onerror="this.parentElement.textContent=this.parentElement.dataset.initials"></span>'
-    : '<span class="av' + (cls || '') + '" aria-hidden="true">' + esc(iniOf(r)) + '</span>';
-
   const rowHtml = (row, max, sub) => {
     const ft = ftOf(row);
     const prize = row.rank === 1 ? payoutOf(row, state.days.find(x => x.course === row.courseName && row.windowEnd && x.iso === dayKey(row.windowEnd))) : null;
@@ -496,7 +400,7 @@ export const inlineScripts: string[] = [
     const w = d.rows.find(r => r.pos === 1) || d.rows[0];
     const ft = ftOf(w);
     const poster = w.thumbnailUrl || '';
-    const media = poster ? '<img class="lead-poster" src="' + esc(poster) + '" alt="' + esc(nameOf(w)) + '\\'s shot" onerror="this.remove()">' : '<span class="lb-nomedia">' + ico('i-video') + '</span>';
+    const media = poster ? '<img class="lead-poster" src="' + esc(thumb(poster, 640)) + '" data-full="' + esc(poster) + '" alt="' + esc(nameOf(w)) + '\\'s shot">' : '<span class="lb-nomedia">' + ico('i-video') + '</span>';
     const wonLine = winnerText(w, d);
     $('lead').disabled = false;
     const prize = payoutOf(w, d);
@@ -526,14 +430,14 @@ export const inlineScripts: string[] = [
       if (!slot || !m) return;
       if (m.video) {
         const v = document.createElement('video');
-        const previewPoster = m.poster || poster;
+        const previewPoster = thumb(m.poster || poster, 640);
         v.src = m.video; if (previewPoster) v.poster = previewPoster;
         if (previewPoster) {
           let still = slot.querySelector('img.lead-poster');
           if (!still) {
             slot.querySelectorAll('.lb-nomedia').forEach(x => x.remove());
             still = document.createElement('img'); still.className = 'lead-poster'; still.alt = nameOf(w) + "'s shot";
-            still.onerror = () => still.remove();
+            still.dataset.full = m.poster || poster;
             slot.prepend(still);
           }
           if (still.getAttribute('src') !== previewPoster) still.src = previewPoster;
@@ -549,7 +453,7 @@ export const inlineScripts: string[] = [
         if (!reduceMotion() && !$('p-ctp').hidden) v.play().catch(() => {});
         else v.addEventListener('loadeddata', reveal, {once: true});
       } else if (m.poster && !slot.querySelector('img.lead-poster')) {
-        const img = document.createElement('img'); img.className = 'lead-poster'; img.src = m.poster; img.alt = nameOf(w) + '\\'s shot';
+        const img = document.createElement('img'); img.className = 'lead-poster'; img.src = thumb(m.poster, 640); img.dataset.full = m.poster; img.alt = nameOf(w) + '\\'s shot';
         slot.querySelectorAll('.lb-nomedia').forEach(x => x.remove()); slot.prepend(img);
       }
     });
@@ -567,59 +471,18 @@ export const inlineScripts: string[] = [
   $('days').addEventListener('click', e => { const b = e.target.closest('.day'); if (b) pick(+b.dataset.i); });
   $('more').addEventListener('click', () => { state.expanded = !state.expanded; render(); });
 
-  /* ---------- shot media ---------- */
-  const mediaCache = new Map();
-  function loadMedia(shotId) {
-    if (!mediaCache.has(shotId)) {
-      mediaCache.set(shotId, getJson('/api/leaderboard/shots/' + encodeURIComponent(shotId)).then(data => {
-        const s = data.shot || data;
-        const items = Array.isArray(s.mediaItems) ? s.mediaItems : [];
-        const find = k => items.find(m => m && m.mediaUrl && String(m.mediaKind || '').toLowerCase() === k);
-        const vid = find('shot_reel') || find('hole_feed_proxy') || find('hole_annotated') || find('launch_feed_proxy') || find('annotated');
-        const pos = find('shot_reel_thumbnail') || find('hole_thumbnail') || find('launch_thumbnail');
-        return {video: vid ? vid.mediaUrl : null, poster: pos ? pos.mediaUrl : null, hole: s.holeNumber ?? null, course: s.courseName || null};
-      }).catch(() => null));
-    }
-    return mediaCache.get(shotId);
-  }
-
   /* ---------- sheets ---------- */
   let lastFocus = null;
-  const open = sheet => { lastFocus = document.activeElement; sheet.classList.add('open'); document.body.style.overflow = 'hidden'; const f = sheet.querySelector('[data-close].icon-btn, .opt, .mbtn, .shot-close, .btn-wide'); if (f) f.focus(); };
+  const open = (sheet, first) => { lastFocus = document.activeElement; sheet.classList.add('open'); document.body.style.overflow = 'hidden'; const f = first || sheet.querySelector('[data-close].icon-btn, .opt, .mbtn, .shot-close, .btn-wide'); if (f) f.focus(); };
   const close = sheet => { sheet.classList.remove('open'); document.body.style.overflow = ''; sheet.querySelectorAll('video').forEach(v => v.pause()); if (sheet.id === 'drawer') $('open-menu') && $('open-menu').setAttribute('aria-expanded', 'false'); if (lastFocus) lastFocus.focus(); };
   const wire = s => s.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => close(s)));
   document.querySelectorAll('.sheet').forEach(wire);
   addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.sheet.open').forEach(close); });
 
+  const dialog = {open, wire};
   const showShot = (row, d) => {
     const ft = ftOf(row);
-    const prize = payoutOf(row, d);
-    const place = row.pos === 1 ? '1st · Winner' : ORD(row.pos) + ' of ' + d.rows.length;
-    const poster = row.thumbnailUrl || '';
-    $('shot-panel').innerHTML = '<div class="grab" aria-hidden="true"></div><div class="shot-media">' + (poster ? '<img src="' + esc(poster) + '" alt="" onerror="this.remove()">' : '<span class="lb-nomedia">' + ico('i-video') + '</span>') + '<span class="chyron"><span>' + (row.pos === 1 ? '1st' : ORD(row.pos)) + '</span><span>' + (row.pos === 1 ? 'Winner' : 'of ' + d.rows.length) + '</span></span></div>' +
-      '<div class="shot-top">' + avatar(row) + '<span class="who-l"><b id="shot-name">' + esc(nameOf(row)) + '</b><small>' + esc(row.pos === 1 ? winnerText(row, d) : place + ' ranked shots') + '</small></span></div>' +
-      '<div class="shot-ft"><b class="num">' + (ft != null ? ft1(ft) + ' ft' : '—') + '</b><span>from the pin</span></div>' +
-      '<p class="shot-meta"><b>' + esc(row.courseName || d.course) + '</b><span id="shot-hole"></span> · ' + esc(d.label) + '</p>' +
-      '<button class="btn-quiet shot-close" type="button" data-close>Close</button>';
-    wire($('shot-sheet'));
-    open($('shot-sheet'));
-    if (!row.shotId) return;
-    loadMedia(row.shotId).then(m => {
-      if (!m || !$('shot-sheet').classList.contains('open')) return;
-      const hole = $('shot-hole'); if (hole && m.hole != null) hole.textContent = ' · Hole ' + m.hole;
-      if (!m.video) return;
-      const box = $('shot-panel').querySelector('.shot-media');
-      const v = document.createElement('video');
-      v.src = m.video; if (m.poster || poster) v.poster = m.poster || poster;
-      v.playsInline = true; v.controls = true; v.muted = true; v.loop = true; v.preload = 'metadata'; v.setAttribute('playsinline', '');
-      v.style.opacity = '0';
-      box.appendChild(v);
-      const revealSheet = () => { if (!v.isConnected) return; v.style.opacity = '1'; box.querySelectorAll('img, .lb-nomedia').forEach(x => x.remove()); };
-      v.addEventListener('playing', revealSheet, {once: true});
-      v.addEventListener('loadeddata', revealSheet, {once: true});
-      v.addEventListener('error', () => v.remove(), {once: true});
-      if (!reduceMotion()) v.play().catch(() => {});
-    });
+    B.showShot({row, badge: row.pos === 1 ? (d.live ? 'Leader' : '1st · Winner') : ORD(row.pos) + ' of ' + d.rows.length, line: winnerText(row, d), day: d.label, stats: ft != null ? [{value: ft1(ft) + ' ft', label: 'from the pin'}] : []}, dialog);
   };
   const findRow = (d, id) => d && d.rows.find(r => r.id === id);
   $('lead').addEventListener('click', () => { const d = courseDays()[state.sel]; if (d && d.rows.length) showShot(d.rows.find(r => r.pos === 1) || d.rows[0], d); });
@@ -674,9 +537,11 @@ export const inlineScripts: string[] = [
 
   /* game tabs */
   const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const openGame = B.mountGames(dialog);
   const selectTab = t => {
     tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; });
-    $('fair').hidden = t.id === 't-putt';
+    t.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    openGame(t.id);
     const v = $('lead').querySelector('video'); if (v) { if (t.id === 't-ctp' && !reduceMotion()) v.play().catch(() => {}); else v.pause(); }
   };
   tabs.forEach((t, i) => {
@@ -686,49 +551,20 @@ export const inlineScripts: string[] = [
       const n = tabs[(i + k + tabs.length) % tabs.length]; selectTab(n); n.focus();
     });
   });
-  $('notify').addEventListener('click', () => { const b = $('notify'), on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = on ? "We'll let you know" : 'Notify me'; b.querySelector('use').setAttribute('href', on ? '#i-check' : '#i-bell'); });
 
   /* ---------- load ---------- */
   async function load() {
     state.loaded = false; state.error = null; render();
     try {
-      const [winners, live, inprogress, hio] = await Promise.all([
-        allWinners(),
-        getJson('/api/leaderboard/live?' + qs({page: 1, limit: 50})).catch(() => null),
-        getJson('/api/leaderboard/live?' + qs({page: 1, limit: 50, view: 'inprogress'})).catch(() => null),
-        getJson('/api/leaderboard/hio-winners').catch(() => null)
-      ]);
-      state.live = live;
-      let rows = winners.slice();
-      if (live && Array.isArray(live.rows)) rows = rows.concat(live.rows);
-      const days = buildDays(rows);
-      if (inprogress && Array.isArray(inprogress.rows) && inprogress.rows.length && inprogress.windowEnd) {
-        const liveDays = buildDays(inprogress.rows);
-        liveDays.forEach(ld => { ld.live = true; const i = days.findIndex(d => d.key === ld.key); if (i >= 0) days[i] = ld; else days.push(ld); });
-      }
-      /* /live poolAmount describes the featured window, or the current window when in progress. */
-      [inprogress, live].forEach(resp => {
-        if (!resp || !Array.isArray(resp.rows) || !resp.rows.length) return;
-        const pool = poolOf(resp);
-        if (pool == null) return;
-        const end = resp.displaySource === 'champions' ? resp.featuredWindowEnd : resp.windowEnd;
-        if (!end) return;
-        const iso = dayKey(end);
-        const respCourses = new Set(resp.rows.filter(r => r.windowEnd && dayKey(r.windowEnd) === iso).map(r => r.courseName));
-        days.forEach(d => { if (d.iso === iso && respCourses.has(d.course)) d.pool = pool; });
-      });
+      const {days, courses, hio} = await B.loadDays();
       state.days = days;
-      const courses = [];
-      const add = c => { if (c && !courses.includes(c)) courses.push(c); };
-      ((live && live.courses) || []).forEach(add);
-      days.slice().sort((a, b) => b.iso.localeCompare(a.iso)).forEach(d => add(d.course));
       state.courses = courses;
       const wanted = new URLSearchParams(location.search).get('course');
       state.course = (wanted && courses.includes(wanted)) ? wanted : courses[0] || null;
       const wantDate = new URLSearchParams(location.search).get('date');
       state.sel = 0;
       if (wantDate) { const i = courseDays().findIndex(d => d.iso === wantDate); if (i >= 0) state.sel = i; }
-      renderHio(hio && hio.rows);
+      renderHio(hio);
     } catch (e) {
       state.error = e;
       state.days = [];
@@ -737,7 +573,7 @@ export const inlineScripts: string[] = [
     render();
     renderCalls();
   }
-  renderCalls();
+  if (B.wantedTab()) selectTab(B.wantedTab());
   load();
 })();
 `,

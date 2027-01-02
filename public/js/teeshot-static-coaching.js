@@ -394,6 +394,7 @@
     if (sv && model.videoUrl) {
       sv.src = model.videoUrl;
       if (model.poster) sv.poster = model.poster;
+      sv.addEventListener("loadeddata", function () { document.documentElement.style.removeProperty("--shot-pic"); }, { once: true });
       sv.load();
     }
 

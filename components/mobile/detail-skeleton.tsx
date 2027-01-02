@@ -1,5 +1,7 @@
 import { CoachingLoadingBack } from "@/components/mobile/coaching-loading-back";
-/** Route-level loading state for the shot and coaching pages: real header shape, full-bleed video skeleton, no sample data. */
+import { OpeningShotPicture } from "@/components/ui/shot-picture";
+
+/** The shot and coaching pages while they open: the real header and the shot's own picture where its video will be. */
 export function DetailSkeleton({
   label,
   kind = "shot",
@@ -11,6 +13,7 @@ export function DetailSkeleton({
   if (!isCoach) {
     return (
       <main className="ts-detail-loading ts-detail-loading--optb" aria-label={label}>
+        <OpeningShotPicture />
         <div className="optb-skel" id="route-skel" role="status" aria-label={label}>
           <div className="optb-skel-video">
             <div className="ts-skel-bleed" aria-hidden="true" />
@@ -24,13 +27,7 @@ export function DetailSkeleton({
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </span>
-            <div className="ts-skel-status">
-              <span className="ts-skel-spin" aria-hidden="true" />
-              <div>
-                <b>Loading your shot…</b>
-                <small>Fetching the video and shot data</small>
-              </div>
-            </div>
+            <span className="ts-skel-spin" aria-hidden="true" />
           </div>
           <div className="sheet optb-skel-sheet">
             <span className="ts-shimmer ts-shimmer-pill" style={{ height: 26, width: 220 }} />
@@ -46,20 +43,12 @@ export function DetailSkeleton({
   }
   return (
     <main className="ts-detail-loading ts-detail-loading--coach">
+      <OpeningShotPicture />
       <CoachingLoadingBack />
       <h1 className="coach-loading-title">AI <span>coaching</span></h1>
       <div className="ts-skel-page ts-skel-v3" id="route-skel" role="status" aria-label={label}>
         <div className="ts-skel-bleed ts-skel-bleed--coach">
-          <div className="ts-skel-status">
-            <span className="ts-skel-spin" aria-hidden="true" />
-            <div>
-              <b>Analyzing your swing…</b>
-              <small>Scoring your swing</small>
-              <div className="ts-skel-prog5" aria-hidden="true">
-                <i className="on" /><i className="on" /><i /><i /><i />
-              </div>
-            </div>
-          </div>
+          <span className="ts-skel-spin" aria-hidden="true" />
         </div>
         <span className="ts-shimmer" style={{ height: 152, borderRadius: 16 }} />
       </div>

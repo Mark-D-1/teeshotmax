@@ -1,10 +1,10 @@
 "use client";
 
+import { ShotPicture } from "@/components/ui/shot-picture";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { MySwingsListSkeleton } from "@/components/screens/my-swings-skeleton";
+import { MySwingsListSkeleton, SwingRowGhosts } from "@/components/screens/my-swings-skeleton";
 import { TpPlayShell } from "@/components/tp-play/tp-play-shell";
-import { TeeshotLoader } from "@/components/ui/teeshot-loader";
 import { getSwings } from "@/lib/early-swings";
 import type { Section } from "@/lib/section-paths";
 import { basePath } from "@/lib/section-paths";
@@ -172,7 +172,7 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
 
       <div className="px mt4" hidden={variant === "m" && state.status === "loading"}>
         <div className="group">
-          {variant === "web" && state.status === "loading" ? <TeeshotLoader label="Loading your swings…" /> : null}
+          {variant === "web" && state.status === "loading" ? <SwingRowGhosts /> : null}
           {state.status === "error" ? (
             <p className="small muted">{state.message}</p>
           ) : null}
@@ -209,7 +209,7 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
                       ) : (
                         <div className="media th">
                           {row.poster ? (
-                            <img src={row.poster} alt="" loading="lazy" decoding="async" />
+                            <ShotPicture src={row.poster} width={192} />
                           ) : (
                             <div className="teeshot-skel" style={{ width: "100%", height: "100%" }} />
                           )}

@@ -251,7 +251,8 @@
 
   function wireImage(img, shotId, userId, key) {
     if (!img) return;
-    img.addEventListener("click", function () {
+    /* On the button, not the picture in it: a press from the keyboard only reaches the button. */
+    (img.closest("button") || img).addEventListener("click", function () {
       openFs(img.currentSrc || img.src, img.alt);
     });
     img.addEventListener("error", function onErr() {

@@ -228,7 +228,7 @@ html[data-theme="light"] body[data-page="coaching"] .kind {
   background: #ffe14d !important; color: #1a1600 !important;
 }
 
-/* ---------- loading skeletons (v3 full-bleed green shimmer + overlaid status) ---------- */
+/* ---------- while a page loads: the shot's own picture (--shot-pic, lib/shot-picture.ts) and a small spinner ---------- */
 .ts-skel-page { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
 .ts-skel-page[hidden] { display: none; }
 .ts-skel-toprow, .ts-skel-titlerow {
@@ -246,42 +246,21 @@ html[data-theme="light"] .ts-shimmer {
 .ts-skel-bleed {
   position: relative; margin: 4px -16px 0; width: calc(100% + 32px); height: 560px; max-height: 66svh;
   border-radius: 0; overflow: hidden;
-  background: linear-gradient(100deg, #0d2b19 30%, #174429 50%, #0d2b19 70%) 0 0 / 300% 100%;
-  animation: ts-shimmer 1.5s linear infinite;
+  background-color: #0b2416; background-image: var(--shot-pic, linear-gradient(#123a22, #071a0f));
+  background-position: center; background-size: cover; background-repeat: no-repeat;
 }
 .ts-skel-bleed--coach { height: 500px; max-height: 60svh; }
-html[data-theme="light"] .ts-skel-bleed {
-  background-image: linear-gradient(100deg, #dce8e0 30%, #edf5f0 50%, #dce8e0 70%);
-}
-.ts-skel-status {
-  position: absolute; left: 14px; right: 14px; top: 50%; transform: translateY(-50%);
-  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px;
-  background: #0c3320; border: 1px solid #1e4a30; color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-}
-html[data-theme="light"] .ts-skel-status {
-  background: #ffffff; border-color: #d4e1d8; color: #0e2418; box-shadow: 0 8px 24px rgba(6, 35, 20, 0.12);
-}
-.ts-skel-status b { display: block; font-size: 15px; font-weight: 800; line-height: 1.25; }
-.ts-skel-status small { display: block; font-size: 13px; opacity: 0.78; margin-top: 2px; }
 .ts-skel-spin {
-  width: 22px; height: 22px; border-radius: 50%; flex: none;
-  border: 3px solid rgba(255, 255, 255, 0.18); border-top-color: #f5d442;
+  position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.45); border-top-color: #ffe14d; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.5));
   animation: ts-spin 0.9s linear infinite;
 }
-html[data-theme="light"] .ts-skel-spin {
-  border-color: #dce6df; border-top-color: #0b6b2f;
-}
-.ts-skel-prog5 { display: flex; gap: 6px; margin-top: 10px; width: 180px; }
-.ts-skel-prog5 i { flex: 1; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.18); }
-.ts-skel-prog5 i.on { background: #f5d442; }
-html[data-theme="light"] .ts-skel-prog5 i { background: #dce6df; }
-html[data-theme="light"] .ts-skel-prog5 i.on { background: #0b6b2f; }
 .ts-skel-reel { aspect-ratio: 9 / 16; max-height: 62svh; width: 100%; }
 .ts-skel-rows { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
 .ts-skel-rows > .ts-shimmer { height: 74px; }
 @keyframes ts-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes ts-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .ts-shimmer, .ts-skel-bleed, .ts-skel-spin { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ts-shimmer, .ts-skel-spin { animation: none; } }
 
 /* ---------- My Swings filter rail ---------- */
 html .tp-play.swings-screen .chips { overflow-x: auto; padding: 0 16px; scroll-padding-inline: 16px; }
@@ -417,7 +396,7 @@ html body[data-page="shot-result"] .app.optb .hyb-slim .track span { background:
 html body[data-page="shot-result"] .app.optb .hyb-slim .track i { background: #FFE14D; }
 
 /* skeleton */
-html body[data-page="shot-result"] .hyb-skel .hyb-hero .optb-skel-video .ts-skel-bleed { position: absolute; inset: 0; }
+html body[data-page="shot-result"] .hyb-skel .hyb-hero .optb-skel-video .ts-skel-bleed { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; max-height: none; }
 
 /* Screen 2 */
 /* Keep the result directly below the peek bar; scrolling slides this sheet over it. */

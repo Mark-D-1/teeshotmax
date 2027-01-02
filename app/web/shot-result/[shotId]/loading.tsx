@@ -1,6 +1,6 @@
 import { TeeshotBodySetup } from "@/components/teeshot/TeeshotBodySetup";
 import { TeeshotPageHead } from "@/components/teeshot/TeeshotPageHead";
-import { TeeshotLoader } from "@/components/ui/teeshot-loader";
+import { ShotOpening } from "@/components/ui/shot-opening";
 import * as page from "@/generated/content/web/shot-result/page-data";
 
 export default function Loading() {
@@ -16,7 +16,7 @@ export default function Loading() {
         page={page.pageId}
       />
       <main className="sr" style={{ minHeight: "50vh", display: "grid", placeItems: "center" }}>
-        <TeeshotLoader label="Loading your shot…" />
+        <ShotOpening label="Loading your shot" />
       </main>
     </>
   );
