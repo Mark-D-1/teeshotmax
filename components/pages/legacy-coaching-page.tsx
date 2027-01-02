@@ -1,3 +1,4 @@
+import { InlineScript } from "@/components/teeshot/InlineScript";
 import { TeeshotBodySetup } from "@/components/teeshot/TeeshotBodySetup";
 import { TeeshotPageHead } from "@/components/teeshot/TeeshotPageHead";
 import { TeeshotPageScripts } from "@/components/teeshot/TeeshotPageScripts";
@@ -17,7 +18,6 @@ export function LegacyCoachingPage({
   shotId: string;
 }) {
   const page = variant === "m" ? mPage : webPage;
-  const Content = variant === "m" ? MContent : WebContent;
 
   return (
     <>
@@ -30,11 +30,8 @@ export function LegacyCoachingPage({
         section={page.section}
         page={page.pageId}
       />
-      <script dangerouslySetInnerHTML={{ __html: shotPictureBootstrap(shotId) }} />
-      <script
-        id="teeshot-early-shot"
-        dangerouslySetInnerHTML={{ __html: mobileShotBootstrap(shotId, { cinematic: false }) }}
-      />
+      <InlineScript id="teeshot-early-picture" code={shotPictureBootstrap(shotId)} />
+      <InlineScript id="teeshot-early-shot" code={mobileShotBootstrap(shotId, { cinematic: false })} />
       {variant === "m" ? <MContent shotId={shotId} /> : <WebContent />}
       <TeeshotPageScripts
         pageId={page.pageId}

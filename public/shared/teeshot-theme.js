@@ -149,7 +149,7 @@
   };
 
   if (mq.addEventListener) {
-    mq.addEventListener('change', (e) => {
+    mq.addEventListener('change', () => {
       try { if (localStorage.getItem(KEY)) return; } catch {}
       // No saved choice: stay on the Day default instead of following the OS.
       applyTheme('light', false);
@@ -195,7 +195,6 @@
     }).join('');
     const who = '<div class="guest"><span class="guest-badge" aria-hidden="true">G</span><div><strong>Guest</strong><span>Log in to play</span></div></div>';
     const cta = '<a class="btn btn-flag" href="' + base + 'login.html">Log in</a>';
-    const oldClose = panel.querySelector('[data-close]');
     panel.innerHTML =
       '<div class="drawer-top">' +
         '<a class="ts-drawer-logo" href="' + base + '" aria-label="TeeShot.ai home"><img class="logo-light" src="' + LOGO_LIGHT + '" alt="TeeShot.ai"><img class="logo-dark" src="' + LOGO_DARK + '" alt="" aria-hidden="true"></a>' +

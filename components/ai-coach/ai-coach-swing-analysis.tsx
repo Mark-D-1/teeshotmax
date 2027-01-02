@@ -70,9 +70,13 @@ const AiCoachSwingAnalysis = ({
     refetchTried.current = false
   }, [videoUrl])
 
-  useEffect(() => {
+  // Another video, or other tips, start at the first tip.
+  const tipsKey = `${videoUrl}|${tips.length}`
+  const [tipsOf, setTipsOf] = useState(tipsKey)
+  if (tipsOf !== tipsKey) {
+    setTipsOf(tipsKey)
     setTipIndex(0)
-  }, [videoUrl, tips.length])
+  }
 
   const safeTipIndex = tips.length ? Math.min(tipIndex, tips.length - 1) : 0
   const multiTips = tips.length > 1

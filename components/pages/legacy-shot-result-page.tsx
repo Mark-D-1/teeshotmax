@@ -1,3 +1,4 @@
+import { InlineScript } from "@/components/teeshot/InlineScript";
 import { TeeshotBodySetup } from "@/components/teeshot/TeeshotBodySetup";
 import { TeeshotPageHead } from "@/components/teeshot/TeeshotPageHead";
 import { TeeshotPageScripts } from "@/components/teeshot/TeeshotPageScripts";
@@ -32,15 +33,12 @@ export function LegacyShotResultPage({ variant, shotId }: Props) {
         section={page.section}
         page={page.pageId}
       />
-      <script dangerouslySetInnerHTML={{ __html: shotPictureBootstrap(shotId) }} />
+      <InlineScript id="teeshot-early-picture" code={shotPictureBootstrap(shotId)} />
       {variant === "m" && (
         <>
           <link rel="preconnect" href={"https://" + CF_DOMAIN} />
           <link rel="dns-prefetch" href={"https://" + CF_DOMAIN} />
-          <script
-            id="teeshot-early-shot"
-            dangerouslySetInnerHTML={{ __html: mobileShotBootstrap(shotId) }}
-          />
+          <InlineScript id="teeshot-early-shot" code={mobileShotBootstrap(shotId)} />
         </>
       )}
       <Content />

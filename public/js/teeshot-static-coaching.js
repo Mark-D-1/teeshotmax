@@ -347,7 +347,6 @@
   }
 
   function applyTrace(model, shot) {
-    var sm = window.teeshotShotMedia;
     var tv = $("tv");
     var traceSec = document.getElementById("trace");
     if (model.hasSwingTrace && tv && model.swingTraceUrl) {

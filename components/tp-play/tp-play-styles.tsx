@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-css-tags -- the same files the pages made from content/ load, so they are fetched once */
 /** Shared play / my-swings stylesheets (static design tokens). */
 export function TpPlayStyles() {
   return (

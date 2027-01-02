@@ -83,14 +83,6 @@
     return "";
   }
 
-  function pickFirstItem(shot, kinds) {
-    for (var i = 0; i < kinds.length; i++) {
-      var item = findItem(shot, kinds[i]);
-      if (item && item.mediaUrl) return item;
-    }
-    return null;
-  }
-
   /** Unique playable URLs in preference order (for 403 fallback). */
   function collectPlayableUrls(shot, kinds) {
     var out = [];

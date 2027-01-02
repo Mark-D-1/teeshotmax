@@ -376,7 +376,7 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
   };
   v.addEventListener('play', sync); v.addEventListener('pause', sync);
   v.addEventListener('timeupdate', () => {
-    if (!v.duration) return;
+    if (!v.duration || !v.isConnected) return;
     const p = (v.currentTime / v.duration) * 100;
     $('r3-cur').textContent = fmt(v.currentTime); $('r3-dur').textContent = fmt(v.duration);
     bar.style.width = p + '%'; thumb.style.left = p + '%';

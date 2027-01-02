@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MySwingsScreen } from "@/components/screens/my-swings-screen";
+import { InlineScript } from "@/components/teeshot/InlineScript";
 import { EARLY_SWINGS_SCRIPT } from "@/lib/early-swings";
 import { TpPlayStyles } from "@/components/tp-play/tp-play-styles";
 
@@ -12,7 +13,7 @@ export default function Page() {
   return (
     <>
       <TpPlayStyles />
-      <script id="teeshot-early-swings" dangerouslySetInnerHTML={{ __html: EARLY_SWINGS_SCRIPT }} />
+      <InlineScript id="teeshot-early-swings" code={EARLY_SWINGS_SCRIPT} />
       <MySwingsScreen variant="m" />
     </>
   );

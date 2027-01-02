@@ -25,7 +25,6 @@ export function SharePageFrame({ children }: { children: ReactNode }) {
           {/* "/" picks the phone or desktop site, so it needs a full page load */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a className="brand" href="/" aria-label="TeeShot.ai home">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/media/logo-original-dark.png" alt="TeeShot.ai" width={640} height={118} />
           </a>
         </div>

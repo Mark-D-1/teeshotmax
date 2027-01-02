@@ -75,7 +75,7 @@ export function MySwingsScreen({ variant }: { variant: Section }) {
       window.location.assign(`${b}/login?next=${next}`);
       return;
     }
-    void load();
+    queueMicrotask(() => void load());
   }, [load, b]);
 
   const subtitle = useMemo(() => {

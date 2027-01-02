@@ -20,7 +20,7 @@ function isPrivate(path: string) {
   return PRIVATE.some((p) => path === p || path.startsWith(p + "/"));
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
   if (!isPrivate(path)) return NextResponse.next();
   if (req.cookies.get("teeshot_authed")?.value === "1") {
