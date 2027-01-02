@@ -44,7 +44,7 @@ export function CoachingScreen({
   }, [shotId]);
 
   useEffect(() => {
-    void load();
+    queueMicrotask(() => void load());
   }, [load]);
 
   return (

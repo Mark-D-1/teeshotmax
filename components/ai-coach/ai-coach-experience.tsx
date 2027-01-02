@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import AiCoachCompare from "@/components/ai-coach/ai-coach-compare"
 import AiCoachDrills from "@/components/ai-coach/ai-coach-drills"
 import AiCoachSwingAnalysis from "@/components/ai-coach/ai-coach-swing-analysis"
@@ -41,10 +41,13 @@ const AiCoachExperience = ({ shot, onRefetchShot }: AiCoachExperienceProps) => {
   const showSwingTrace = isSwingTraceReady(shot)
   const swingTrace = shot.aiCoach?.swingTrace
 
-  useEffect(() => {
+  // Another shot starts at its first slide.
+  const [slidesOf, setSlidesOf] = useState(shot.shotId)
+  if (slidesOf !== shot.shotId) {
+    setSlidesOf(shot.shotId)
     setHeroIndex(0)
     setCompareIndex(0)
-  }, [shot.shotId])
+  }
 
   if (!hasCoachVideoReady(shot) && !heroSlides.length && !showCompare && !showDrills) {
     return (

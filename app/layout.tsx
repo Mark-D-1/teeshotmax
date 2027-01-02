@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning data-teeshot-next="1">
+    <html lang="en" suppressHydrationWarning data-teeshot-next="1" data-scroll-behavior="smooth">
       <head>
         <TeeshotThemeInit />
         <TeeshotStripeKey />

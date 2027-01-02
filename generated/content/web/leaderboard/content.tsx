@@ -76,7 +76,8 @@ export default function WebLeaderboardContent() {
               <div className="games" role="tablist" aria-label="Game">
                 <button type="button" role="tab" id="t-hio" aria-controls="p-hio" aria-selected="false" tabIndex={-1}><b>Hole-in-One</b><small>All courses</small></button>
                 <button type="button" role="tab" id="t-ctp" aria-controls="p-ctp" aria-selected="true"><b>Closest to Pin</b><small>Daily · by course</small></button>
-                <button type="button" role="tab" id="t-putt" aria-controls="p-putt" aria-selected="false" tabIndex={-1}><b>Longest Putt</b><small>Coming soon</small></button>
+                <button type="button" role="tab" id="t-putt" aria-controls="p-putt" aria-selected="false" tabIndex={-1}><b>Longest Putt</b><small>Daily · by course</small></button>
+                <button type="button" role="tab" id="t-target" aria-controls="p-target" aria-selected="false" tabIndex={-1}><b>Target</b><small>Hit the box</small></button>
               </div>
             </div>
           </section>
@@ -86,20 +87,19 @@ export default function WebLeaderboardContent() {
               <div className="filters">
                 <div className="course">
                   <span className="course-pin" aria-hidden="true"><svg><use href="#i-flag-w" /></svg></span>
-                  <div className="course-txt"><b>Glen Eagle Golf Club</b><small>Bolton, Ontario</small></div>
+                  <div className="course-txt"><b>Closest to Pin</b><small>Loading results</small></div>
                   <button className="change" type="button" id="open-course" aria-haspopup="dialog">Change</button>
                 </div>
                 <div className="days" id="days" role="group" aria-label="Contest days" />
                 <button className="bymonth" type="button" id="open-month" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-cal" /></svg>By<br />month</button>
               </div>
               <div className="for-row">
-                <p className="for">Results for <b id="day-cap">Thu, Dec 3, 2026</b></p>
-                <p className="played"><i aria-hidden="true" />Days you played</p>
+                <p className="for">Results for <b id="day-cap">—</b></p>
               </div>
               <div className="podium">
-                <button className="win" type="button" id="win" />
-                <button className="ru p2" type="button" id="ru2" />
-                <button className="ru p3" type="button" id="ru3" />
+                <button className="win gx-ghost" type="button" id="win" />
+                <button className="ru p2 gx-ghost" type="button" id="ru2" />
+                <button className="ru p3 gx-ghost" type="button" id="ru3" />
               </div>
               <div className="rhead"><h2 id="rank-title">Full ranking</h2><small id="rank-cap" /></div>
               <div className="tbl">
@@ -139,19 +139,9 @@ export default function WebLeaderboardContent() {
                 </table>
               </div>
             </section>
-            {/* Longest Putt */}
-            <section id="p-putt" role="tabpanel" aria-labelledby="t-putt" hidden>
-              <div className="putt">
-                <img src="/media/game-longest-putt.jpg" alt="Ball rolling toward the cup" width={240} height={240} />
-                <div>
-                  <span className="kick">Daily · by course</span>
-                  <h2 className="display">Longest <span className="red-word">Putt</span></h2>
-                  <p>Drain the long one. A new game is on the way. We'll tell you when it opens.</p>
-                  <button className="notify" type="button" id="notify" aria-pressed="false"><svg aria-hidden="true"><use href="#i-bell" /></svg><span>Notify me</span></button>
-                </div>
-              </div>
-              <p className="soon-note">More games coming soon.</p>
-            </section>
+            {/* Longest Putt and Target: drawn by /js/teeshot-leaderboard.js */}
+            <section id="p-putt" role="tabpanel" aria-labelledby="t-putt" hidden />
+            <section id="p-target" role="tabpanel" aria-labelledby="t-target" hidden />
             <div className="closer">
               <p className="fair" id="fair"><svg aria-hidden="true"><use href="#i-shield" /></svg><span><b>Fair play.</b> Every shot is filmed and measured by TeeShot AI from where the ball stops to the cup. Flagged shots are reviewed by staff. Daily winners are announced at the end of the day, 11:30 PM Eastern. Ties are shared by the winners.</span></p>
               <a className="btn btn-red" href="/web/play">Play <svg className="i" aria-hidden="true"><use href="#i-arrow" /></svg></a>
@@ -209,8 +199,7 @@ export default function WebLeaderboardContent() {
             <div className="grab" aria-hidden="true" />
             <button className="round x" type="button" aria-label="Close" data-close=""><svg aria-hidden="true"><use href="#i-x" /></svg></button>
             <h2 className="display" id="course-title">Choose your course</h2>
-            <button className="opt" type="button" data-close=""><span><b>Glen Eagle Golf Club</b><small>Bolton, Ontario</small></span><span className="def">Default</span></button>
-            <p className="soon">Others coming soon</p>
+            <div id="course-list" style={{display: 'grid', gap: 8}} />
             <div className="dlg-act"><button className="quiet" type="button" data-close="">Close</button></div>
           </div>
         </div>

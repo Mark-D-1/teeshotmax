@@ -128,8 +128,6 @@ const AiCoachHero = ({
     [timelineEnd, syncProgressUi]
   )
 
-  if (!videoSrc) return null
-
   const togglePlay = () => {
     const el = videoRef.current
     if (!el) return
@@ -197,6 +195,8 @@ const AiCoachHero = ({
       window.removeEventListener("keydown", onKey)
     }
   }, [immersive, exitImmersive])
+
+  if (!videoSrc) return null
 
   return (
     <section
@@ -355,6 +355,7 @@ const AiCoachHero = ({
                   <button
                     key={slide.id}
                     type="button"
+                    role="tab"
                     className={i === safeIndex ? "on" : undefined}
                     aria-label={`Step ${i + 1}`}
                     aria-selected={i === safeIndex}

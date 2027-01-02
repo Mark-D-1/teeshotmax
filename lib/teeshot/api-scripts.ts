@@ -37,7 +37,7 @@ const PAGE_SCRIPTS: Record<string, readonly string[]> = {
     "/js/teeshot-static-shot-detail.js",
     "/js/teeshot-static-profile.js",
   ],
-  leaderboard: ["/js/teeshot-static-leaderboard.js", "/js/teeshot-static-profile.js"],
+  leaderboard: ["/js/teeshot-thumb.js", "/js/teeshot-leaderboard.js", "/js/teeshot-static-profile.js"],
   "find-course": ["/js/teeshot-static-find-course.js"],
   support: ["/js/teeshot-static-support.js"],
   home: ["/js/teeshot-static-home.js"],

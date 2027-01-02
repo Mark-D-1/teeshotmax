@@ -30,14 +30,7 @@ export default function MCoachingContent({ shotId }: { shotId?: string } = {}) {
             </div>
             <div id="coach-skel" className="ts-skel-page ts-skel-v3" role="status" aria-label="Loading your coaching">
               <div className="ts-skel-bleed ts-skel-bleed--coach">
-                <div className="ts-skel-status">
-                  <span className="ts-skel-spin" aria-hidden="true" />
-                  <div>
-                    <b>Analyzing your swing…</b>
-                    <small>Scoring your swing</small>
-                    <div className="ts-skel-prog5" aria-hidden="true"><i className="on" /><i className="on" /><i /><i /><i /></div>
-                  </div>
-                </div>
+                <span className="ts-skel-spin" aria-hidden="true" />
               </div>
               <div className="ts-shimmer" style={{height: 152, borderRadius: 16}} />
             </div>

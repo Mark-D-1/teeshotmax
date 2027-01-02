@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import type { FixItDrillRecord } from "@/lib/aiCoachUi"
 
 type AiCoachDrillsProps = {
@@ -43,7 +43,7 @@ const AiCoachDrills = ({ drills }: AiCoachDrillsProps) => {
   const [canNext, setCanNext] = useState(true)
   const [expandedId, setExpandedId] = useState<string | null>(null)
 
-  const updateNav = () => {
+  const updateNav = useCallback(() => {
     const rail = railRef.current
     if (!rail) return
     const card = rail.querySelector<HTMLElement>(".ac-drill-card")
@@ -53,7 +53,7 @@ const AiCoachDrills = ({ drills }: AiCoachDrillsProps) => {
     setActive(Math.max(0, Math.min(drillItems.length - 1, index)))
     setCanPrev(rail.scrollLeft > 4)
     setCanNext(rail.scrollLeft < max - 4)
-  }
+  }, [drillItems.length])
 
   useEffect(() => {
     const rail = railRef.current
@@ -65,7 +65,7 @@ const AiCoachDrills = ({ drills }: AiCoachDrillsProps) => {
       rail.removeEventListener("scroll", updateNav)
       window.removeEventListener("resize", updateNav)
     }
-  }, [drillItems.length])
+  }, [updateNav])
 
   const scrollByCard = (direction: -1 | 1) => {
     const rail = railRef.current

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import {
   downloadVideoFile,
   SHARE_VIDEO_FILE_NAME,
@@ -32,12 +32,15 @@ async function downloadWithRefetch(
   }
 }
 
+const neverChanges = () => () => {};
+
 export function ShareVideo({
   videoUrl,
   onRefetchUrl,
   className = "",
 }: Props) {
-  const [canShare, setCanShare] = useState<boolean | null>(null);
+  // null until the browser is known: the server cannot tell.
+  const canShare = useSyncExternalStore<boolean | null>(neverChanges, supportsVideoFileShare, () => null);
   const [file, setFile] = useState<File | null>(null);
   const [percent, setPercent] = useState<number | null>(null);
   /** Set only when something the player tapped went wrong. */
@@ -46,15 +49,18 @@ export function ShareVideo({
   const [preloadFailed, setPreloadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
-  useEffect(() => {
-    setCanShare(supportsVideoFileShare());
-  }, []);
-
-  useEffect(() => {
+  // Another video, or another try, starts from nothing.
+  const job = `${videoUrl}|${canShare}|${attempt}`;
+  const [jobOf, setJobOf] = useState(job);
+  if (jobOf !== job) {
+    setJobOf(job);
     setFile(null);
     setPercent(null);
     setFailed(false);
     setPreloadFailed(false);
+  }
+
+  useEffect(() => {
     if (!videoUrl || !canShare) return;
     const controller = new AbortController();
     void downloadWithRefetch(

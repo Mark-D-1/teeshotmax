@@ -458,7 +458,7 @@ body.signed-in .login{display:none}
   $('rv-full').addEventListener('click', () => { const f = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen; if (f) f.call(v); });
   /* progress + seek */
   const track = $('rv-track');
-  v.addEventListener('timeupdate', () => { if (!v.duration) return; const p = v.currentTime / v.duration * 100; $('rv-bar').style.width = p + '%'; track.setAttribute('aria-valuenow', Math.round(p)); });
+  v.addEventListener('timeupdate', () => { if (!v.duration || !v.isConnected) return; const p = v.currentTime / v.duration * 100; $('rv-bar').style.width = p + '%'; track.setAttribute('aria-valuenow', Math.round(p)); });
   const seekTo = x => { const r = track.getBoundingClientRect(); if (v.duration) v.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * v.duration; };
   track.addEventListener('click', e => seekTo(e.clientX));
   track.addEventListener('keydown', e => { if (!v.duration) return; const d = e.key === 'ArrowRight' ? 2 : e.key === 'ArrowLeft' ? -2 : 0; if (d) { v.currentTime = Math.min(Math.max(v.currentTime + d, 0), v.duration); e.preventDefault(); } });

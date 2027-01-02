@@ -20,6 +20,23 @@ export function MySwingsListSkeleton() {
   );
 }
 
+/** Rows shaped like the swings list, for the desktop page while it loads. */
+export function SwingRowGhosts() {
+  return (
+    <>
+      {[1, 2, 3].map((i) => (
+        <div key={i} className="item sw" style={{ pointerEvents: "none" }}>
+          <div className="teeshot-skel th" style={{ width: 72, height: 72, flexShrink: 0 }} />
+          <div className="grow" style={{ flex: 1 }}>
+            <div className="teeshot-skel" style={{ height: 14, width: "55%", marginBottom: 8 }} />
+            <div className="teeshot-skel" style={{ height: 12, width: "80%" }} />
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
+
 export function MySwingsSkeleton({ variant }: { variant: Section }) {
   const b = basePath(variant);
   if (variant === "m") {
@@ -50,15 +67,7 @@ export function MySwingsSkeleton({ variant }: { variant: Section }) {
       </div>
       <div className="px mt4">
         <div className="group">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="item sw" style={{ pointerEvents: "none" }}>
-              <div className="teeshot-skel th" style={{ width: 72, height: 72, flexShrink: 0 }} />
-              <div className="grow" style={{ flex: 1 }}>
-                <div className="teeshot-skel" style={{ height: 14, width: "55%", marginBottom: 8 }} />
-                <div className="teeshot-skel" style={{ height: 12, width: "80%" }} />
-              </div>
-            </div>
-          ))}
+          <SwingRowGhosts />
         </div>
       </div>
       <p className="small muted" style={{ textAlign: "center", padding: 8 }}>

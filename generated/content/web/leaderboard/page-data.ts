@@ -4,7 +4,7 @@ export const description = "Winners & leaders verified by AI.";
 export const bodyClass = "signed-in";
 export const section = "web";
 export const pageId = "leaderboard";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13","/shared/teeshot-leaderboard.css?v=3"] as const;
 export const externalScripts = ["/shared/teeshot-theme.js?v=13"] as const;
 export const inlineStyles: string[] = [
   `
@@ -483,115 +483,75 @@ export const inlineScripts: string[] = [
 
 (() => {
   const $ = id => document.getElementById(id);
-  const F = '/media/';
-  const ME = 'Alex M.';
-  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ORD = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
-  const ft1 = n => (Math.floor(n * 10 + 1e-6) / 10).toFixed(1);
-  const ico = id => \`<svg aria-hidden="true"><use href="#\${id}"/></svg>\`;
-  const ini = n => n.replace('.', '').split(' ').map(w => w[0]).join('');
-  const CLIPS = ['e', 'c', 'a', 'd', 'f'];
-
-  /* sample contest days (newest first). you = the signed-in golfer's result that day */
-  const DAYS = [
-    {iso: '2026-12-03', n: 14, w: 11.2, img: 'shot-dec3.jpg'},
-    {iso: '2026-11-22', n: 23, w: 4.9, you: {rank: 6, ft: 14.2, clip: 'a'}},
-    {iso: '2026-11-21', n: 31, w: 3.6, you: {rank: 1, ft: 3.6, clip: 'c'}},
-    {iso: '2026-11-20', n: 27, w: 7.5, you: {rank: 9, ft: 22.8, clip: 'd'}},
-    {iso: '2026-11-18', n: 12, w: 9.3},
-    {iso: '2026-11-17', n: 10, w: 15.6},
-    {iso: '2026-11-06', n: 18, w: 8.1},
-    {iso: '2026-10-18', n: 16, w: 6.2, you: {rank: 4, ft: 18.4, clip: 'f'}},
-    {iso: '2026-09-04', n: 20, w: 5.4},
-    {iso: '2026-09-02', n: 11, w: 12.7},
-    {iso: '2026-07-08', n: 15, w: 10.0}
-  ];
-  const NAMES = ['Jordan P.', 'Sam R.', 'Priya K.', 'Marcus T.', 'Olivia B.', 'Dev S.', 'Chris W.', 'Taylor N.', 'Ben H.', 'Maya L.', 'Ryan G.', 'Noah F.', 'Emma D.', 'Liam C.', 'Ava J.', 'Ethan M.', 'Zoe K.', 'Owen R.', 'Leah S.', 'Jack V.', 'Nina A.', 'Cole B.', 'Ella W.', 'Max P.', 'Grace H.', 'Luke D.', 'Ivy T.', 'Sean O.', 'Kate M.', 'Adam Z.', 'Ruby F.', 'Theo G.'];
-  const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  DAYS.forEach((d, di) => {
-    const r = rng(di * 7919 + 17), names = NAMES.slice();
-    for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
-    const fts = [], others = d.n - (d.you ? 1 : 0);
-    if (d.you && d.you.rank > 1) {
-      fts.push(d.w);
-      for (let i = 1; i < d.you.rank - 1; i++) fts.push(d.w + 0.2 + r() * (d.you.ft - d.w - 0.6));
-      while (fts.length < others) fts.push(d.you.ft + 0.4 + r() * 58);
-    } else if (d.you) {
-      while (fts.length < others) fts.push(d.you.ft + 0.4 + r() * 58);
-    } else {
-      fts.push(d.w);
-      while (fts.length < others) fts.push(d.w + 0.3 + r() * 62);
-    }
-    let rows = fts.map((ft, i) => ({name: names[i], ft: Math.floor(ft * 10) / 10}));
-    if (d.you) rows.push({name: ME, ft: d.you.ft, you: true, clip: d.you.clip});
-    rows.sort((a, b) => a.ft - b.ft || (a.you ? -1 : 1));
-    for (let i = 1; i < rows.length; i++) if (rows[i].ft <= rows[i - 1].ft && !rows[i].you) rows[i].ft = Math.round((rows[i - 1].ft + 0.1) * 10) / 10;
-    rows.forEach((row, i) => { row.pos = i + 1; row.clip = row.clip || CLIPS[(di + i) % CLIPS.length]; });
-    d.rows = rows;
-    const dt = new Date(d.iso + 'T12:00:00');
-    d.label = dt.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
-    d.short = dt.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
-    d.wk = dt.toLocaleDateString('en-US', {weekday: 'short'});
-    d.dnum = dt.getDate(); d.mon = dt.toLocaleDateString('en-US', {month: 'short'});
-    d.mkey = d.iso.slice(0, 7); d.mlabel = dt.toLocaleDateString('en-US', {month: 'long', year: 'numeric'});
-  });
-
-  let sel = 0, expanded = false;
-  const you = row => row.you ? ' <span class="youtag">You</span>' : '';
+  const B = window.teeshotBoard;
+  const {ORD, ft1, ico, esc, money, ftOf, nameOf, avatar, picture, prizeOf, payoutOf, winnerText, calm} = B;
+  const state = {days: [], courses: [], course: null, sel: 0, expanded: false, loaded: false, error: false};
+  const courseDays = () => state.days.filter(d => d.course === state.course);
+  const LIMIT = 10;
 
   /* day pills */
-  const pill = (d, i) => \`<button class="day\${i === 0 ? ' latest' : ''}" type="button" data-i="\${i}" aria-pressed="\${i === sel}" aria-label="\${i === 0 ? 'Latest, ' : ''}\${d.label}\${d.you ? ', you played' : ''}"><small>\${i === 0 ? 'Latest' : d.wk}</small><b class="num">\${d.dnum}</b><small class="mo">\${d.mon}</small>\${d.you ? '<span class="dot" aria-hidden="true"></span>' : ''}</button>\`;
-  $('days').innerHTML = DAYS.map(pill).join('');
+  const pill = (d, i) => \`<button class="day\${i === 0 ? ' latest' : ''}" type="button" data-i="\${i}" aria-pressed="\${i === state.sel}" aria-label="\${i === 0 ? 'Latest, ' : ''}\${esc(d.label)}\${d.live ? ', in progress' : ''}"><small>\${d.live ? 'Today' : i === 0 ? 'Latest' : d.wk}</small><b class="num">\${d.dnum}</b><small class="mo">\${d.mon}</small></button>\`;
   $('days').addEventListener('click', e => { const b = e.target.closest('.day'); if (b) pick(+b.dataset.i); });
   const fade = () => $('days').classList.toggle('ovf', $('days').scrollWidth > $('days').clientWidth + 2);
   addEventListener('resize', fade);
 
   /* table row: pos · player · distance (or course + day) · feet · watch */
   const rowHtml = (row, max, sub) => {
-    const bar = \`<span class="track" aria-hidden="true"><i style="width:\${Math.max(4, row.ft / max * 100).toFixed(1)}%"></i></span>\`;
-    return \`<tr class="\${row.pos <= 3 ? 'p' + row.pos : ''}\${row.you ? ' you' : ''}" data-pos="\${row.pos}">
+    const ft = ftOf(row), text = ft != null ? ft1(ft) : '—';
+    const bar = \`<span class="track" aria-hidden="true"><i style="width:\${ft != null && max ? Math.max(4, ft / max * 100).toFixed(1) : 4}%"></i></span>\`;
+    return \`<tr class="\${row.pos <= 3 ? 'p' + row.pos : ''}" data-pos="\${row.pos}">
       <td class="c-pos"><span class="pos">\${row.pos}</span></td>
-      <td class="c-pl"><span class="plr"><span class="pav\${row.you ? ' you' : ''}" aria-hidden="true">\${ini(row.name)}</span><span class="plr-t"><b>\${row.name}\${you(row)}</b>\${sub ? \`<small>\${sub}</small>\` : bar}</span></span></td>
-      <td class="c-mid">\${sub ? \`<span class="where">\${sub}</span>\` : bar}</td>
-      <td class="c-ft"><span class="ftv"><b class="num">\${ft1(row.ft)}</b><small>ft</small></span></td>
-      <td class="c-go"><button class="go" type="button" aria-label="Watch \${row.name}\${row.you ? ' (you)' : ''}, \${ft1(row.ft)} feet">\${ico('i-tri')}</button></td></tr>\`;
+      <td class="c-pl"><span class="plr">\${avatar(row)}<span class="plr-t"><b>\${esc(nameOf(row))}</b>\${sub ? \`<small>\${esc(sub)}</small>\` : bar}</span></span></td>
+      <td class="c-mid">\${sub ? \`<span class="where">\${esc(sub)}</span>\` : bar}</td>
+      <td class="c-ft"><span class="ftv"><b class="num">\${text}</b><small>ft</small></span></td>
+      <td class="c-go"><button class="go" type="button" aria-label="Watch \${esc(nameOf(row))}, \${text} feet">\${ico('i-tri')}</button></td></tr>\`;
   };
+  const feet = row => ftOf(row) != null ? \`<b class="num">\${ft1(ftOf(row))}<small>ft</small></b><em>from the pin</em>\` : '';
+  const ruHtml = (row, d) => \`<span class="media">\${picture(row.thumbnailUrl, 640)}<span class="chy"><span>\${ORD(row.pos)}</span><span>of \${d.rows.length}</span></span><span class="pl" aria-hidden="true">\${ico('i-tri')}</span></span>
+      <span class="ru-info"><span class="ru-who">\${avatar(row)}<b><span class="nmx">\${esc(nameOf(row))}</span></b></span><span class="ru-ft">\${feet(row)}</span></span>\`;
 
-  const ruHtml = (row, d) => \`<span class="media"><img src="\${F}swing-\${row.clip}.jpg" alt="" loading="lazy"><span class="chy"><span>\${ORD(row.pos)}</span><span>of \${d.n}</span></span><span class="pl" aria-hidden="true">\${ico('i-tri')}</span></span>
-      <span class="ru-info"><span class="ru-who"><span class="pav\${row.you ? ' you' : ''}" aria-hidden="true">\${ini(row.name)}</span><b><span class="nmx">\${row.name}</span>\${you(row)}</b></span>
-      <span class="ru-ft"><b class="num">\${ft1(row.ft)}<small>ft</small></b><em>from the pin</em></span></span>\`;
+  const message = (title, text, retry) => {
+    document.querySelector('.podium').innerHTML = \`<div class="gx-empty"><b>\${esc(title)}</b><small>\${esc(text)}</small>\${retry ? '<button class="gx-more" type="button">Try again</button>' : ''}</div>\`;
+    if (retry) document.querySelector('.podium button').addEventListener('click', load);
+    $('days').innerHTML = ''; $('day-cap').textContent = '—'; $('rank-cap').textContent = '';
+    $('rank').closest('.tbl').hidden = $('rank-title').parentElement.hidden = true;
+  };
 
   const render = () => {
-    const d = DAYS[sel], w = d.rows[0];
-    document.querySelectorAll('#days .day').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === sel));
-    $('day-cap').textContent = d.label;
-    const media = d.img ? \`<img src="\${F}\${d.img}" alt="\${w.name}'s shot">\` : \`<video src="\${F}swing-\${w.clip}.mp4" poster="\${F}swing-\${w.clip}.jpg" playsinline muted loop autoplay preload="metadata" aria-label="\${w.name}'s shot"></video>\`;
-    $('win').innerHTML = \`<span class="media">\${media}<span class="chy"><span>1st</span><span>Winner</span></span>\${d.img ? '' : \`<span class="pl" aria-hidden="true">\${ico('i-tri')}</span>\`}</span>
-      <span class="win-info"><span class="pav" aria-hidden="true">\${ini(w.name)}</span><span class="who-l"><b>\${w.name}\${you(w)}</b><small>Won the daily prize pool</small></span>
-      <span class="ft-big"><b class="num">\${ft1(w.ft)}<small>ft</small></b><em>from the pin</em></span></span>\`;
-    $('win').setAttribute('aria-label', \`Winner: \${w.name}, \${ft1(w.ft)} feet from the pin. Watch the shot\`);
-    if (!d.img && calm()) { const v = $('win').querySelector('video'); v.removeAttribute('autoplay'); v.pause(); }
-    [2, 3].forEach(p => { const row = d.rows[p - 1], b = $('ru' + p); b.innerHTML = ruHtml(row, d); b.setAttribute('aria-label', \`\${ORD(p)} of \${d.n}: \${row.name}\${row.you ? ' (you)' : ''}, \${ft1(row.ft)} feet from the pin. Watch the shot\`); });
-    $('rank-cap').textContent = \`\${d.label} · final results · \${d.n} players\`;
-    const max = d.rows[d.rows.length - 1].ft, LIMIT = 10;
-    let html;
-    if (expanded || d.rows.length <= LIMIT) html = d.rows.map(r => rowHtml(r, max)).join('');
-    else {
-      html = d.rows.slice(0, LIMIT).map(r => rowHtml(r, max)).join('');
-      const me = d.rows.find(r => r.you);
-      if (me && me.pos > LIMIT) html += \`<tr class="gap" aria-hidden="true"><td colspan="5">···</td></tr>\` + rowHtml(me, max);
-    }
-    $('rank').innerHTML = html;
-    $('more').hidden = d.rows.length <= LIMIT;
-    $('more').setAttribute('aria-expanded', expanded);
-    $('more').innerHTML = (expanded ? 'Show top 10' : \`Show all \${d.n} players\`) + ' ' + ico('i-chev-d');
+    const days = courseDays();
+    const box = document.querySelector('#p-ctp .course-txt');
+    box.querySelector('b').textContent = state.course || 'Closest to Pin';
+    box.querySelector('small').textContent = state.loaded ? \`\${days.length} contest day\${days.length === 1 ? '' : 's'} on record\` : 'Loading results';
+    $('open-course').hidden = state.courses.length < 2;
+    $('open-month').disabled = !days.length;
+    if (!state.loaded) return;
+    if (state.error) return message('Leaderboard unavailable', "We couldn't load the results. Please try again.", true);
+    if (!days.length) return message('No results yet', 'The first Closest to Pin results go here.');
+    if (!$('win')) document.querySelector('.podium').innerHTML = '<button class="win" type="button" id="win"></button><button class="ru p2" type="button" id="ru2"></button><button class="ru p3" type="button" id="ru3"></button>';
+    const d = days[state.sel], n = d.rows.length;
+    $('rank').closest('.tbl').hidden = $('rank-title').parentElement.hidden = false;
+    $('days').innerHTML = days.map(pill).join('');
+    fade();
+    $('day-cap').textContent = d.label + (d.live ? ' · in progress' : '');
+    [['win', 0], ['ru2', 1], ['ru3', 2]].forEach(([id, i]) => {
+      const row = d.rows[i], b = $(id);
+      b.hidden = !row;
+      b.classList.remove('gx-ghost');
+      if (!row) return;
+      b.dataset.pos = row.pos;
+      b.innerHTML = i ? ruHtml(row, d) : \`<span class="media">\${picture(row.thumbnailUrl, 640)}<span class="chy"><span>\${ORD(row.pos)}</span><span>\${d.live ? 'Leader' : 'Winner'}</span></span><span class="pl" aria-hidden="true">\${ico('i-tri')}</span></span>
+      <span class="win-info">\${avatar(row)}<span class="who-l"><b>\${esc(nameOf(row))}</b><small>\${esc(winnerText(row, d))}</small></span><span class="ft-big">\${feet(row)}</span></span>\`;
+      b.setAttribute('aria-label', \`\${ORD(row.pos)} of \${n}: \${nameOf(row)}\${ftOf(row) != null ? \`, \${ft1(ftOf(row))} feet from the pin\` : ''}. Watch the shot\`);
+    });
+    $('rank-cap').textContent = \`\${d.label} · \${d.live ? 'in progress' : 'final results'} · \${n} shot\${n === 1 ? '' : 's'}\`;
+    const max = Math.max(0, ...d.rows.map(ftOf).filter(x => x != null));
+    $('rank').innerHTML = (state.expanded ? d.rows : d.rows.slice(0, LIMIT)).map(r => rowHtml(r, max)).join('');
+    $('more').hidden = n <= LIMIT;
+    $('more').setAttribute('aria-expanded', state.expanded);
+    $('more').innerHTML = (state.expanded ? 'Show top 10' : \`Show all \${n} shots\`) + ' ' + ico('i-chev-d');
   };
-  const pick = i => { sel = i; expanded = false; render(); const b = $('days').querySelector(\`[data-i="\${i}"]\`); b && b.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: calm() ? 'auto' : 'smooth'}); };
-  $('more').addEventListener('click', () => { expanded = !expanded; render(); });
-
-  /* closest calls: best tee shots on record across all days */
-  const calls = DAYS.flatMap(d => d.rows.map(r => ({...r, day: d}))).sort((a, b) => a.ft - b.ft).slice(0, 8);
-  $('calls').innerHTML = calls.map((c, i) => rowHtml({...c, pos: i + 1}, 0, \`Glen Eagle Golf Club · \${c.day.short}\`)).join('');
+  const pick = i => { state.sel = i; state.expanded = false; render(); const b = $('days').querySelector(\`[data-i="\${i}"]\`); b && b.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: calm() ? 'auto' : 'smooth'}); };
+  $('more').addEventListener('click', () => { state.expanded = !state.expanded; render(); });
 
   /* dialogs */
   let lastFocus = null;
@@ -611,38 +571,39 @@ export const inlineScripts: string[] = [
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
+  const dialog = {open, wire};
 
-  const showShot = (row, d) => {
-    const media = d.img && row.pos === 1 ? \`<img src="\${F}\${d.img}" alt="">\` : \`<video src="\${F}swing-\${row.clip}.mp4" poster="\${F}swing-\${row.clip}.jpg" playsinline muted loop controls preload="metadata"></video>\`;
-    const place = row.pos === 1 ? '1st · Winner' : \`\${ORD(row.pos)} of \${d.n}\`;
-    $('shot-panel').innerHTML = \`<div class="grab" aria-hidden="true"></div><button class="round x" type="button" aria-label="Close" data-close>\${ico('i-x')}</button>
-      <div class="shot-media">\${media}<span class="chy"><span>\${place.split(' · ')[0].split(' of ')[0]}</span><span>\${row.pos === 1 ? 'Winner' : 'of ' + d.n}</span></span></div>
-      <div class="shot-body">
-        <div class="shot-top"><span class="pav\${row.you ? ' you' : ''}" aria-hidden="true">\${ini(row.name)}</span><span class="who-l"><b id="shot-name">\${row.name}\${you(row)}</b><small>\${row.pos === 1 ? 'Won the daily prize pool' : place + ' players'}</small></span>
-          <span class="shot-ft"><b class="num">\${ft1(row.ft)} ft</b><span>from the pin</span></span></div>
-        <p class="shot-meta"><b>Glen Eagle Golf Club</b> · Hole 7 · \${d.label}</p>
-        <div class="shot-act">\${row.you ? \`<a class="btn btn-red" href="/web/my-swings.html">See it in My Swings \${ico('i-arrow').replace('<svg', '<svg class="i"')}</a>\` : ''}<button class="quiet" type="button" data-close>Close</button></div>
-      </div>\`;
-    wire($('shot-sheet'));
-    open($('shot-sheet'), $('shot-panel').querySelector('.x'));
-    const v = $('shot-panel').querySelector('video');
-    if (v && !calm()) v.play().catch(() => {});
+  const showShot = (row, d) => B.showShot({
+    row, day: d.label, line: winnerText(row, d), badge: row.pos === 1 ? (d.live ? 'Leader' : '1st · Winner') : \`\${ORD(row.pos)} of \${d.rows.length}\`,
+    stats: ftOf(row) != null ? [{value: ft1(ftOf(row)) + ' ft', label: 'from the pin'}] : []
+  }, dialog);
+  $('p-ctp').addEventListener('click', e => {
+    const at = e.target.closest('.podium [data-pos], tr[data-pos]'), d = courseDays()[state.sel];
+    const row = at && d && d.rows.find(r => r.pos === +at.dataset.pos);
+    if (row) showShot(row, d);
+  });
+
+  /* Hole-in-One: the latest verified ace, and the best tee shots on record across all days */
+  let calls = [];
+  const renderHio = aces => {
+    if (aces.length) {
+      const w = aces[0], won = prizeOf(w);
+      document.querySelector('#p-hio .noace').innerHTML = \`\${avatar(w)}<span><b>\${esc(nameOf(w))}</b><small>Hole-in-one · \${esc(w.courseName || '')}\${won != null ? ' · Won ' + money(won) : ''}</small></span>\`;
+    }
+    calls = state.days.flatMap(d => d.rows.filter(r => ftOf(r) != null).map(r => ({r, d}))).sort((a, b) => ftOf(a.r) - ftOf(b.r)).slice(0, 8);
+    $('calls').innerHTML = calls.map((c, i) => rowHtml({...c.r, pos: i + 1}, 0, \`\${c.d.course} · \${c.d.short}\`)).join('') || '<tr><td colspan="5">No recorded shots yet.</td></tr>';
   };
-  $('win').addEventListener('click', () => showShot(DAYS[sel].rows[0], DAYS[sel]));
-  $('ru2').addEventListener('click', () => showShot(DAYS[sel].rows[1], DAYS[sel]));
-  $('ru3').addEventListener('click', () => showShot(DAYS[sel].rows[2], DAYS[sel]));
-  $('rank').addEventListener('click', e => { const tr = e.target.closest('tr[data-pos]'); if (tr) showShot(DAYS[sel].rows[+tr.dataset.pos - 1], DAYS[sel]); });
-  $('calls').addEventListener('click', e => { const tr = e.target.closest('tr[data-pos]'); if (!tr) return; const c = calls[+tr.dataset.pos - 1]; showShot(c.day.rows[c.pos - 1], c.day); });
+  $('calls').addEventListener('click', e => { const tr = e.target.closest('tr[data-pos]'); const c = tr && calls[+tr.dataset.pos - 1]; if (c) showShot(c.r, c.d); });
 
   /* month picker */
-  const months = [];
-  DAYS.forEach((d, i) => { let m = months.find(x => x.key === d.mkey); if (!m) months.push(m = {key: d.mkey, label: d.mlabel, days: []}); m.days.push(i); });
   const showMonths = () => {
-    $('month-body').innerHTML = \`<h2 class="display" id="month-title">Pick a month</h2><div class="mlist">\${months.map(m => \`<button class="mbtn" type="button" data-m="\${m.key}"\${m.days.includes(sel) ? ' aria-current="true"' : ''}><span><b>\${m.label}</b><small>\${m.days.length} contest day\${m.days.length === 1 ? '' : 's'}</small></span>\${ico('i-chev-r')}</button>\`).join('')}</div>\`;
+    const months = [];
+    courseDays().forEach((d, i) => { let m = months.find(x => x.key === d.mkey); if (!m) months.push(m = {key: d.mkey, label: d.mlabel, days: []}); m.days.push(i); });
+    $('month-body').innerHTML = \`<h2 class="display" id="month-title">Pick a month</h2><div class="mlist">\${months.map(m => \`<button class="mbtn" type="button" data-m="\${m.key}"\${m.days.includes(state.sel) ? ' aria-current="true"' : ''}><span><b>\${m.label}</b><small>\${m.days.length} contest day\${m.days.length === 1 ? '' : 's'}</small></span>\${ico('i-chev-r')}</button>\`).join('')}</div>\`;
   };
   const showMonthDays = key => {
-    const m = months.find(x => x.key === key);
-    $('month-body').innerHTML = \`<button class="mback" type="button" id="mback">\${ico('i-chev-l')}Months</button><h2 class="display" id="month-title">\${m.label}</h2><div class="dgrid">\${m.days.map(i => pill(DAYS[i], i)).join('')}</div>\`;
+    const days = courseDays(), at = days.map((d, i) => i).filter(i => days[i].mkey === key);
+    $('month-body').innerHTML = \`<button class="mback" type="button" id="mback">\${ico('i-chev-l')}Months</button><h2 class="display" id="month-title">\${days[at[0]].mlabel}</h2><div class="dgrid">\${at.map(i => pill(days[i], i)).join('')}</div>\`;
     $('mback').focus();
   };
   $('month-body').addEventListener('click', e => {
@@ -652,14 +613,23 @@ export const inlineScripts: string[] = [
   });
   $('open-month').addEventListener('click', () => { showMonths(); open($('month-sheet'), $('month-body').querySelector('.mbtn')); });
   $('latest-btn').addEventListener('click', () => { close($('month-sheet')); pick(0); });
-  $('open-course').addEventListener('click', () => open($('course-sheet')));
+  $('open-course').addEventListener('click', () => {
+    $('course-list').innerHTML = state.courses.map(c => \`<button class="opt" type="button" data-course="\${esc(c)}"><span><b>\${esc(c)}</b><small>\${state.days.filter(d => d.course === c).length} contest days</small></span>\${c === state.course ? '<span class="def">Selected</span>' : ''}</button>\`).join('');
+    open($('course-sheet'));
+  });
+  $('course-list').addEventListener('click', e => {
+    const b = e.target.closest('[data-course]'); if (!b) return;
+    Object.assign(state, {course: b.dataset.course, sel: 0, expanded: false});
+    close($('course-sheet')); render();
+  });
 
   /* game tabs */
   const tabs = [...document.querySelectorAll('.games [role="tab"]')];
+  const openGame = B.mountGames(dialog);
   const selectTab = t => {
     tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; });
-    $('fair').hidden = t.id === 't-putt';
-    const v = $('win').querySelector('video'); if (v) { if (t.id === 't-ctp' && !calm()) v.play().catch(() => {}); else v.pause(); }
+    t.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    openGame(t.id);
     if (t.id === 't-ctp') fade();
   };
   tabs.forEach((t, i) => {
@@ -669,9 +639,21 @@ export const inlineScripts: string[] = [
       const n = tabs[(i + k + tabs.length) % tabs.length]; selectTab(n); n.focus();
     });
   });
-  $('notify').addEventListener('click', () => { const b = $('notify'), on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.querySelector('span').textContent = on ? "We'll let you know" : 'Notify me'; b.querySelector('use').setAttribute('href', on ? '#i-tick' : '#i-bell'); });
 
-  render(); fade();
+  async function load() {
+    Object.assign(state, {loaded: false, error: false}); render();
+    try {
+      const {days, courses, hio} = await B.loadDays();
+      const wanted = new URLSearchParams(location.search);
+      Object.assign(state, {days, courses, course: courses.includes(wanted.get('course')) ? wanted.get('course') : courses[0] || null});
+      state.sel = Math.max(0, courseDays().findIndex(d => d.iso === wanted.get('date')));
+      renderHio(hio);
+    } catch { state.error = true; }
+    state.loaded = true;
+    render();
+  }
+  if (B.wantedTab()) selectTab(B.wantedTab());
+  load();
 })();
 `,
 ];

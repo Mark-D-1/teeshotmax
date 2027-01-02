@@ -1,5 +1,5 @@
 import type { AiCoachSummary, Shot, ShotMedia } from "@/lib/api"
-import { findShotMedia, findShotMediaUrl, normalizeValue, toVideoUrl } from "@/lib/shotsUi"
+import { findShotMedia, findShotMediaUrl, normalizeValue } from "@/lib/shotsUi"
 
 export const COACH_MEDIA_KINDS = new Set([
   "coach_overlay",

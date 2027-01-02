@@ -1,0 +1,77 @@
+/* Leaderboard: Longest Putt, Target and the shot window. Colours come from the page's own theme variables. */
+.gx-ghost{background:var(--pine-3)!important;opacity:.55;pointer-events:none}
+.gx-head{display:flex;align-items:center;gap:14px;margin:20px 0 6px}
+.gx-head>img{flex:none;width:72px;height:72px;border-radius:14px;object-fit:cover}
+.gx-head h2{font-size:2.25rem}
+.gx-head p{margin:6px 0 0;color:var(--sage);font-size:.9375rem;line-height:1.4}
+.gx-days{display:grid;gap:8px;padding-top:10px}
+.gx-day{margin-top:10px}
+.gx-day h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0 0 8px;font:800 1rem/1.3 var(--body)}
+.gx-day h3 small{color:var(--sage);font-size:.8125rem;font-weight:500}
+.gx-day ol{list-style:none;margin:0;padding:0;border-radius:16px;background:var(--pine-2);border:1px solid var(--line);overflow:hidden}
+.gx-day li+li{border-top:1px solid var(--line)}
+.gx-row{display:grid;grid-template-columns:32px 52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:84px;padding:8px 14px 8px 12px;text-align:left;border-radius:0}
+.gx-row.gx-ghost{border-radius:16px}
+.gx-pos{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--pine-3);color:var(--sage);font:italic 900 1.125rem/1 var(--display);font-stretch:62%}
+.gx-row.p1 .gx-pos{background:#FFE14D;color:#0B2416}
+.gx-pic{position:relative;display:grid;place-items:center;width:52px;height:68px;border-radius:8px;overflow:hidden;background:var(--pine-3);color:#fff}
+.gx-pic>*{grid-area:1/1}
+.gx-pic img{width:100%;height:100%;object-fit:cover}
+.gx-pic svg{z-index:1;width:16px;height:16px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.gx-txt{min-width:0}
+.gx-txt b{display:block;font-size:1rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-txt small{display:block;margin-top:3px;color:var(--sage);font-size:.8125rem;line-height:1.35}
+.gx-val{text-align:right;white-space:nowrap}
+.gx-val b{font-size:1.75rem}
+.gx-val small{margin-left:3px;color:var(--sage);font-size:.75rem;font-weight:700}
+.gx-more{display:block;width:100%;min-height:48px;margin-top:14px;border-radius:12px;border:1.5px solid var(--line);color:var(--white);font-weight:800;font-size:.9375rem}
+.gx-more:disabled{opacity:.6}
+.gx-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:36px 20px;border-radius:16px;border:1.5px dashed var(--line);text-align:center}
+.gx-empty small{color:var(--sage);font-size:.875rem}
+.gx-empty .gx-more{width:auto;padding:0 20px}
+
+/* shot window */
+.gx-video{position:relative;height:min(56svh,600px);overflow:hidden;border-radius:14px;background:#04130B}
+.gx-video img,.gx-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.gx-video video{opacity:0;transition:opacity .2s}
+.gx-video video.on{opacity:1;background:#04130B}
+.gx-badge{position:absolute;z-index:2;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:#FFE14D;color:#0B2416;font-weight:800;font-size:.8125rem;line-height:1.2}
+.gx-none{position:absolute;inset:auto 0 0;padding:12px;background:rgba(4,19,11,.8);color:#fff;text-align:center;font-size:.875rem}
+.gx-who{display:flex;align-items:center;gap:12px;margin-top:14px}
+.gx-who b{display:block;font-size:1.125rem;line-height:1.25}
+.gx-who small{color:var(--sage);font-size:.875rem}
+.gx-stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.gx-stats b{display:block;font-size:2.25rem}
+.gx-stats small{color:var(--sage);font-size:.8125rem}
+.gx-meta{margin:14px 0 6px;color:var(--sage);font-size:.875rem}
+.gx-meta b{color:var(--white)}
+
+/* four games in the phone's tab row: on a narrow phone it slides sideways */
+body[data-section="mobile"] .games{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+body[data-section="mobile"] .games::-webkit-scrollbar{display:none}
+body[data-section="mobile"] .games button{flex:1 0 auto;min-width:0;padding-inline:3px;white-space:nowrap}
+body[data-section="mobile"] .games button b{font-size:.8125rem;letter-spacing:-.02em}
+body[data-section="mobile"] .games button small{font-size:.6875rem}
+
+body[data-section="web"] .games{grid-template-columns:repeat(4,minmax(0,1fr));width:min(680px,100%)}
+body[data-section="web"] .pav{overflow:hidden}
+body[data-section="web"] .pav img{width:100%;height:100%;object-fit:cover}
+body[data-section="web"] .gx-body{padding:4px 28px 24px}
+body[data-section="web"] .gx-video{border-radius:0}
+body[data-section="web"] .gx-days{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));align-items:start;gap:12px 24px}
+body[data-section="web"] .gx-days>.gx-more{grid-column:1/-1}
+body[data-section="web"] .gx-more{width:auto;min-width:240px;margin-inline:auto;padding:0 24px}
+body[data-section="web"] :is(.gx-row,.gx-more){transition:filter .15s}
+body[data-section="web"] :is(.gx-row,.gx-more):hover{filter:brightness(1.06)}
+@media (max-width:900px){
+  body[data-section="web"] .games{display:flex;overflow-x:auto;width:100%}
+  body[data-section="web"] .games button{flex:0 0 auto;min-width:128px}
+}
+body[data-section="web"] .podium:has(.gx-empty){display:block}
+body[data-section="web"] .win.gx-ghost{min-height:480px}
+body[data-section="web"] :is(.win,.ru) .media{background:var(--pine-3)}
+#shot-panel .x{background:rgba(4,19,11,.7);color:#fff;border-color:rgba(255,255,255,.5)}
+body[data-section="web"] :is(.win,.ru) .pl{color:#fff}
+#shot-panel .x svg{color:#fff}
+html[data-theme="light"] body[data-page="leaderboard"] .jack .jack-body{margin-top:18px}
+html[data-theme="light"] body[data-page="leaderboard"] .jack .banner::after{background:none}

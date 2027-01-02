@@ -97,7 +97,7 @@
         if (global.teeshotStorage.setProfile) {
           global.teeshotStorage.setProfile(profile);
         }
-        global.teeshotApplyProfileToDom && global.teeshotApplyProfileToDom(profile);
+        if (global.teeshotApplyProfileToDom) global.teeshotApplyProfileToDom(profile);
         return profile;
       })
       .catch(function () {

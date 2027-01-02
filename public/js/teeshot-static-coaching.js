@@ -347,7 +347,6 @@
   }
 
   function applyTrace(model, shot) {
-    var sm = window.teeshotShotMedia;
     var tv = $("tv");
     var traceSec = document.getElementById("trace");
     if (model.hasSwingTrace && tv && model.swingTraceUrl) {
@@ -394,6 +393,7 @@
     if (sv && model.videoUrl) {
       sv.src = model.videoUrl;
       if (model.poster) sv.poster = model.poster;
+      sv.addEventListener("loadeddata", function () { document.documentElement.style.removeProperty("--shot-pic"); }, { once: true });
       sv.load();
     }
 

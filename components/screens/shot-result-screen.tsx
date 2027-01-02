@@ -29,16 +29,11 @@ export function ShotResultScreen({
   shotId?: string;
 }) {
   const b = basePath(variant);
-  const [shotId, setShotId] = useState(() => shotIdProp || "");
   const [state, setState] = useState<State>({ status: "loading" });
-
-  useEffect(() => {
-    setShotId(shotIdProp || resolveShotId());
-  }, [shotIdProp]);
 
   const load = useCallback(async () => {
     const uid = getUserId();
-    const id = shotIdProp || shotId;
+    const id = resolveShotId(shotIdProp);
     if (!uid || !id) {
       setState({
         status: "error",
@@ -61,10 +56,10 @@ export function ShotResultScreen({
         message: e instanceof Error ? e.message : "Could not load swing",
       });
     }
-  }, [shotId, shotIdProp]);
+  }, [shotIdProp]);
 
   useEffect(() => {
-    void load();
+    queueMicrotask(() => void load());
   }, [load]);
 
   const reel = state.status === "ready" ? getShotReel(state.shot) : null;

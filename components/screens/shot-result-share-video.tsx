@@ -63,14 +63,12 @@ export function ShotResultShareVideo({
   }, [shotId, variant]);
 
   useEffect(() => {
-    if (variant === "web") {
-      setHost(ensureWebActionsHost());
-    }
+    if (variant === "web") queueMicrotask(() => setHost(ensureWebActionsHost()));
   }, [variant]);
 
   useEffect(() => {
     let cancelled = false;
-    void loadReelUrl().catch(() => {
+    void Promise.resolve().then(() => loadReelUrl()).catch(() => {
       if (!cancelled) setVideoUrl(undefined);
     });
     return () => {

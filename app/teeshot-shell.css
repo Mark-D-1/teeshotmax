@@ -207,3 +207,22 @@ html.teeshot-shot-pending main > .stats {
   background: rgba(0, 0, 0, 0.6);
   color: #fff;
 }
+
+/* The opening shot's own picture (--shot-pic, lib/shot-picture.ts) where its video will be. */
+.shot-opening {
+  position: relative; width: min(420px, 100%); aspect-ratio: 9 / 16; max-height: 76vh; margin: 0 auto; border-radius: 18px;
+  background-color: #0b2416; background-image: var(--shot-pic, linear-gradient(#123a22, #071a0f));
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+.shot-opening__spin {
+  position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.45); border-top-color: #ffe14d; animation: shot-opening-spin 0.9s linear infinite;
+}
+@keyframes shot-opening-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .shot-opening__spin { animation: none; } }
+html body[data-page="coaching"] #steps-vid video#sv {
+  background-image: var(--shot-pic, none) !important; background-position: center !important;
+  background-size: cover !important; background-repeat: no-repeat !important;
+}
+/* A list picture that is still on its way: a quiet green, not a black box. */
+.item.sw .media.th { background: #1b4a2d; }

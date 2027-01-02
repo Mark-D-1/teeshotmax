@@ -14,11 +14,9 @@
     verified: ["All set", "You're verified", 4],
   };
   var LABELS = ["Mobile", "Code", "Name", "Face"];
-  var screen = "mobile";
   var country = "US";
 
   function show(name) {
-    screen = name;
     var c = COPY[name];
     document.querySelectorAll("[data-screen]").forEach(function (s) {
       s.hidden = s.dataset.screen !== name;
@@ -304,7 +302,7 @@
   if ($("to-face")) {
     $("to-face").addEventListener("click", function () {
       if (!$("pname") || !$("pname").value.trim()) {
-        $("pname") && $("pname").focus();
+        if ($("pname")) $("pname").focus();
         return;
       }
       show("face");

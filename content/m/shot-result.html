@@ -224,10 +224,7 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
     <div class="hyb-hero">
       <div class="optb-skel-video">
         <div class="ts-skel-bleed" aria-hidden="true"></div>
-        <div class="ts-skel-status">
-          <span class="ts-skel-spin" aria-hidden="true"></span>
-          <div><b>Loading your shot…</b><small>Fetching the video and shot data</small></div>
-        </div>
+        <span class="ts-skel-spin" aria-hidden="true"></span>
       </div>
       <div class="hyb-peek" aria-hidden="true"><span class="hyb-handle"><span></span></span><span class="hyb-cue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg><span>Scroll to see shot details</span></span></div>
     </div>
@@ -379,7 +376,7 @@ html[data-theme="light"] .app.optb{background:#F4F7F5}
   };
   v.addEventListener('play', sync); v.addEventListener('pause', sync);
   v.addEventListener('timeupdate', () => {
-    if (!v.duration) return;
+    if (!v.duration || !v.isConnected) return;
     const p = (v.currentTime / v.duration) * 100;
     $('r3-cur').textContent = fmt(v.currentTime); $('r3-dur').textContent = fmt(v.duration);
     bar.style.width = p + '%'; thumb.style.left = p + '%';
