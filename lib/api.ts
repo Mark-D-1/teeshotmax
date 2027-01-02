@@ -1,3 +1,5 @@
+import { loginAgain } from "@/lib/login-again"
+
 export type CountryCode = "US" | "IN"
 
 export type AuthMe = {
@@ -247,6 +249,7 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
   const data = await response.json().catch(() => ({}))
 
   if (!response.ok) {
+    loginAgain(data.code)
     const message = data.message || data.error || `Request failed (${response.status})`
     const error = new Error(message) as Error & { status?: number; code?: string }
     error.status = response.status

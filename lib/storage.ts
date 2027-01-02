@@ -64,6 +64,8 @@ export const clearUserId = () => {
 
 export const clearSession = () => {
   clearUserId()
+  // The login cookie cannot be removed from here; if this fails it only lasts until the next login.
+  void fetch("/api/auth/logout", { method: "POST", keepalive: true }).catch(() => {})
   window.localStorage.removeItem("teeshot_profile")
   document.cookie = "teeshot_authed=; path=/; max-age=0"
   clearEntry()
