@@ -35,11 +35,10 @@ export default function MLeaderboardContent() {
             <h1 className="display">Leader<span className="red-word">board</span></h1>
             <p className="sub">Winners &amp; leaders verified by AI.</p>
             <div className="games" role="tablist" aria-label="Game">
-              <button type="button" role="tab" id="t-ctp" aria-controls="p-ctp" aria-selected="true"><b>Closest to Pin</b><small>Daily · by course</small></button>
-              <button type="button" role="tab" id="t-putt" aria-controls="p-putt" aria-selected="false" tabIndex={-1}><b>Longest Putt</b><small>Daily · by course</small></button>
-              <button type="button" role="tab" id="t-target" aria-controls="p-target" aria-selected="false" tabIndex={-1}><b>Target</b><small>Hit the box</small></button>
-              <button type="button" role="tab" id="t-all" aria-controls="p-all" aria-selected="false" tabIndex={-1}><b>All shots</b><small>Newest first</small></button>
               <button type="button" role="tab" id="t-hio" aria-controls="p-hio" aria-selected="false" tabIndex={-1}><b>Hole-in-One</b><small>All courses</small></button>
+              <button type="button" role="tab" id="t-ctp" aria-controls="p-ctp" aria-selected="true"><b>Closest to Pin</b><small>Daily</small></button>
+              <button type="button" role="tab" id="t-putt" aria-controls="p-putt" aria-selected="false" tabIndex={-1}><b>Longest Putt</b><small>Daily</small></button>
+              <button type="button" role="tab" id="t-target" aria-controls="p-target" aria-selected="false" tabIndex={-1}><b>Target</b><small>Hit the box</small></button>
             </div>
             {/* Closest to Pin */}
             <section id="p-ctp" role="tabpanel" aria-labelledby="t-ctp">
@@ -80,10 +79,9 @@ export default function MLeaderboardContent() {
               <div className="rhead"><b>Closest calls</b><small>Best tee shots on record</small></div>
               <ol className="rank calls" id="calls" />
             </section>
-            {/* Longest Putt, Target and All shots: drawn by /js/teeshot-leaderboard.js */}
+            {/* Longest Putt and Target: drawn by /js/teeshot-leaderboard.js */}
             <section id="p-putt" role="tabpanel" aria-labelledby="t-putt" hidden />
             <section id="p-target" role="tabpanel" aria-labelledby="t-target" hidden />
-            <section id="p-all" role="tabpanel" aria-labelledby="t-all" hidden />
             <p className="fair" id="fair"><svg aria-hidden="true"><use href="#i-shield" /></svg><span><b>Fair play.</b> Every shot is filmed and measured by TeeShot AI from where the ball stops to the cup. Flagged shots are reviewed by staff. Daily winners are announced at the end of the day, 11:30 PM Eastern. Ties are shared by the winners.</span></p>
             <a className="btn-wide" href="/m/play">Play <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
           </main>

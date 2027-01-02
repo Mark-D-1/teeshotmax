@@ -1,9 +1,7 @@
-/* Leaderboard: Longest Putt, Target, All shots and the shot window. Colours come from the page's own theme variables. */
+/* Leaderboard: Longest Putt, Target and the shot window. Colours come from the page's own theme variables. */
 .gx-ghost{background:var(--pine-3)!important;opacity:.55;pointer-events:none}
 .gx-head{display:flex;align-items:center;gap:14px;margin:20px 0 6px}
-.gx-head>img,.gx-head-i{flex:none;width:72px;height:72px;border-radius:14px;object-fit:cover}
-.gx-head-i{display:grid;place-items:center;background:var(--fairway);color:#fff}
-.gx-head-i svg{width:32px;height:32px}
+.gx-head>img{flex:none;width:72px;height:72px;border-radius:14px;object-fit:cover}
 .gx-head h2{font-size:2.25rem}
 .gx-head p{margin:6px 0 0;color:var(--sage);font-size:.9375rem;line-height:1.4}
 .gx-days{display:grid;gap:8px;padding-top:10px}
@@ -26,15 +24,6 @@
 .gx-val{text-align:right;white-space:nowrap}
 .gx-val b{font-size:1.75rem}
 .gx-val small{margin-left:3px;color:var(--sage);font-size:.75rem;font-weight:700}
-.gx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
-.gx-card{position:relative;display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#12351F;color:#fff;text-align:left}
-.gx-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gx-play{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(7,26,15,.62)}
-.gx-play svg{width:12px;height:12px;margin-left:2px}
-.gx-over{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;gap:3px;padding:44px 12px 12px;background:linear-gradient(transparent,rgba(5,20,11,.9) 62%);color:#fff}
-.gx-over b{font-size:.9375rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gx-over em{color:#FFE14D;font-style:normal;font-weight:700;font-size:.8125rem;line-height:1.3}
-.gx-over small{color:#E3ECE6;font-size:.75rem;line-height:1.35}
 .gx-more{display:block;width:100%;min-height:48px;margin-top:14px;border-radius:12px;border:1.5px solid var(--line);color:var(--white);font-weight:800;font-size:.9375rem}
 .gx-more:disabled{opacity:.6}
 .gx-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:36px 20px;border-radius:16px;border:1.5px dashed var(--line);text-align:center}
@@ -57,22 +46,23 @@
 .gx-meta{margin:14px 0 6px;color:var(--sage);font-size:.875rem}
 .gx-meta b{color:var(--white)}
 
-/* five games in the phone's tab row: it slides sideways */
-body[data-section="mobile"] .games{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+/* four games in the phone's tab row: on a narrow phone it slides sideways */
+body[data-section="mobile"] .games{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 body[data-section="mobile"] .games::-webkit-scrollbar{display:none}
-body[data-section="mobile"] .games button{flex:1 0 auto;min-width:80px;padding-inline:8px;white-space:nowrap}
+body[data-section="mobile"] .games button{flex:1 0 auto;min-width:0;padding-inline:3px;white-space:nowrap}
+body[data-section="mobile"] .games button b{font-size:.8125rem;letter-spacing:-.02em}
+body[data-section="mobile"] .games button small{font-size:.6875rem}
 
-body[data-section="web"] .games{grid-template-columns:repeat(5,minmax(0,1fr));width:min(820px,100%)}
+body[data-section="web"] .games{grid-template-columns:repeat(4,minmax(0,1fr));width:min(680px,100%)}
 body[data-section="web"] .pav{overflow:hidden}
 body[data-section="web"] .pav img{width:100%;height:100%;object-fit:cover}
 body[data-section="web"] .gx-body{padding:4px 28px 24px}
 body[data-section="web"] .gx-video{border-radius:0}
-body[data-section="web"] .gx-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 body[data-section="web"] .gx-days{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));align-items:start;gap:12px 24px}
 body[data-section="web"] .gx-days>.gx-more{grid-column:1/-1}
 body[data-section="web"] .gx-more{width:auto;min-width:240px;margin-inline:auto;padding:0 24px}
-body[data-section="web"] :is(.gx-row,.gx-card,.gx-more){transition:filter .15s}
-body[data-section="web"] :is(.gx-row,.gx-card,.gx-more):hover{filter:brightness(1.06)}
+body[data-section="web"] :is(.gx-row,.gx-more){transition:filter .15s}
+body[data-section="web"] :is(.gx-row,.gx-more):hover{filter:brightness(1.06)}
 @media (max-width:900px){
   body[data-section="web"] .games{display:flex;overflow-x:auto;width:100%}
   body[data-section="web"] .games button{flex:0 0 auto;min-width:128px}

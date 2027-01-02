@@ -4,7 +4,7 @@ export const description = "Winners & leaders verified by AI.";
 export const bodyClass = "signed-in";
 export const section = "web";
 export const pageId = "leaderboard";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13","/shared/teeshot-leaderboard.css?v=1"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=13","/shared/teeshot-leaderboard.css?v=3"] as const;
 export const externalScripts = ["/shared/teeshot-theme.js?v=13"] as const;
 export const inlineStyles: string[] = [
   `

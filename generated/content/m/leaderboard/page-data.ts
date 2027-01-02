@@ -4,7 +4,7 @@ export const description = "";
 export const bodyClass = "";
 export const section = "mobile";
 export const pageId = "leaderboard";
-export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14","/shared/teeshot-leaderboard.css?v=1"] as const;
+export const stylesheetHrefs = ["/shared/teeshot-theme.css?v=14","/shared/teeshot-leaderboard.css?v=3"] as const;
 export const externalScripts = ["/shared/teeshot-theme.js?v=16"] as const;
 export const inlineStyles: string[] = [
   `
