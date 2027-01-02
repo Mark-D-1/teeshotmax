@@ -448,7 +448,9 @@ export const inlineScripts: string[] = [
         v.style.opacity = '0';
         slot.appendChild(v);
         const reveal = () => { if (!v.isConnected) return; v.style.opacity = '1'; slot.querySelectorAll('img.lead-poster, .lb-nomedia').forEach(x => x.remove()); };
-        v.addEventListener('playing', reveal, {once: true});
+        // 'playing' is too early: the film itself fades in from black.
+        const shown = () => { if (v.currentTime > 0.6) { v.removeEventListener('timeupdate', shown); reveal(); } };
+        v.addEventListener('timeupdate', shown);
         v.addEventListener('error', () => v.remove(), {once: true});
         if (!reduceMotion() && !$('p-ctp').hidden) v.play().catch(() => {});
         else v.addEventListener('loadeddata', reveal, {once: true});
