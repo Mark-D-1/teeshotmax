@@ -242,6 +242,84 @@ li.you{background:linear-gradient(90deg,rgba(255,225,77,.18),transparent 70%);bo
 .lb-nomedia svg{width:36px;height:36px}
 .lead:disabled{cursor:default}
 .day.live small:first-child{color:var(--turf)}
+
+/* Closest to Pin portrait winner spotlight */
+html[data-theme] body[data-page="leaderboard"] .app #lead.lead-spotlight{
+  padding:0;border:1px solid #436B50;border-radius:20px;overflow:hidden;background:#071A0F !important;color:#fff !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.32),0 0 0 1px rgba(255,216,77,.12) !important;
+}
+html[data-theme="light"] body[data-page="leaderboard"] .app #lead.lead-spotlight{
+  border-color:#BFD4C5;box-shadow:0 2px 4px rgba(14,36,24,.05),0 12px 30px rgba(14,36,24,.14) !important;
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead.lead-spotlight .lead-media{
+  display:block;position:relative;width:100%;aspect-ratio:9/14;border-radius:19px;overflow:hidden;background:#071A0F;isolation:isolate;
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead.lead-spotlight :is(.lead-poster,.lead-media video){
+  position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 70%;
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead.lead-spotlight .lead-scrim{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,20,11,.28) 0%,rgba(5,20,11,0) 16%,rgba(5,20,11,0) 48%,rgba(5,20,11,.48) 65%,rgba(5,20,11,.84) 80%,rgba(5,20,11,.96) 100%);
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-top{
+  position:absolute;z-index:3;top:16px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;pointer-events:none;
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-badge{
+  display:inline-flex;align-items:center;gap:5px;min-width:0;min-height:28px;max-width:100%;padding:5px 10px;border-radius:999px;
+  background:#FFD84D !important;color:#0B2416 !important;font:800 10px/1.1 var(--body);letter-spacing:.055em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-badge svg{width:14px;height:14px;flex:none;color:#0B2416}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-distance{
+  display:inline-flex;align-items:center;flex:0 0 auto;min-height:28px;margin-left:auto;padding:4px 10px;border-radius:999px;
+  background:rgba(7,26,15,.76);border:1px solid rgba(255,255,255,.28);color:#fff !important;font:600 11px/1 var(--body);white-space:nowrap;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-bottom{
+  position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:0 16px 18px;
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead.lead-spotlight .lead-media .pl{
+  position:relative;inset:auto;align-self:flex-end;flex:none;width:48px;height:48px;aspect-ratio:1/1;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.95);color:#0B2416 !important;
+  box-shadow:0 5px 20px rgba(0,0,0,.28),0 0 0 4px rgba(255,255,255,.18);
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead.lead-spotlight .lead-media .pl svg{width:18px;height:18px;margin-left:2px}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-person{display:flex;align-items:center;gap:9px;flex:1 1 0;min-width:0}
+html[data-theme] body[data-page="leaderboard"] .app #lead.lead-spotlight .lead-person .av{
+  --av-size:44px;box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;min-width:44px;max-width:44px;min-height:44px;max-height:44px;
+  flex:0 0 44px;flex-shrink:0;aspect-ratio:1/1;border-radius:50%;overflow:hidden;padding:0;
+  border:2px solid #fff !important;background:#17402A !important;color:#fff !important;
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead.lead-spotlight .lead-person .av>img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center 50%;border-radius:50%;
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-name{display:flex;flex-direction:column;gap:4px;min-width:0}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-name b{
+  display:block;color:#fff !important;font:700 17px/1.15 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.65);
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-name small{
+  display:block;color:#F1F5F2 !important;font:500 11px/1.3 var(--body);overflow-wrap:anywhere;text-shadow:0 1px 4px rgba(0,0,0,.8);
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-prize{
+  display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;max-width:48%;text-align:right;padding-right:3px;
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead :is(.lead-prize-label,.lead-prize-value){
+  display:block;font-family:var(--display);font-style:italic;font-weight:900;font-stretch:62%;font-variant-numeric:tabular-nums;text-transform:uppercase;
+  color:#FFD84D !important;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.7);
+}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-prize-label{font-size:25px;line-height:1;letter-spacing:.06em;color:#FFF7D6 !important}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-prize-value{font-size:76px;line-height:.95;padding:0 2px;letter-spacing:-.005em}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-prize.is-medium .lead-prize-value{font-size:46px}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-prize.is-long .lead-prize-value{font-size:34px}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-prize.is-compact .lead-prize-value{font-size:43px;line-height:.95}
+html[data-theme] body[data-page="leaderboard"] .app #lead .lead-prize-sub{display:block;color:#FFD84D !important;font:800 11px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:359px){
+ html[data-theme] body[data-page="leaderboard"] .app #lead .lead-bottom{padding:0 12px 14px}
+ html[data-theme] body[data-page="leaderboard"] .app #lead .lead-prize-value{font-size:62px}
+ html[data-theme] body[data-page="leaderboard"] .app #lead .lead-person{gap:6px}
+}
+
 </style>
 <script>(function(){try{var s=localStorage.getItem('teeshot-theme');var t=(s==='light'||s==='dark')?s:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement('meta');m.setAttribute('name','theme-color');(document.head||document.documentElement).appendChild(m);}m.removeAttribute('media');m.setAttribute('content',t==='light'?'#F4F7F5':'#071A0F');}catch(e){}})();</script>
 <link rel="stylesheet" href="/shared/teeshot-theme.css?v=14">
@@ -514,6 +592,7 @@ li.you{background:linear-gradient(90deg,rgba(255,225,77,.18),transparent 70%);bo
   }
 
   function skeleton() {
+    $('lead').classList.remove('lead-spotlight');
     $('lead').innerHTML = '<span class="lead-media lb-skel"></span><span class="lead-info"><span class="av" aria-hidden="true"></span><span class="who-l"><b class="lb-skel lb-line"></b><small class="lb-skel lb-line short"></small></span></span>';
     $('lead').disabled = true;
     $('rank').innerHTML = [0, 1, 2, 3, 4].map(() => '<li><span class="row"><span class="pos"></span><span class="av lb-skel"></span><span class="nm"><b class="lb-skel lb-line"></b></span></span></li>').join('');
@@ -521,6 +600,7 @@ li.you{background:linear-gradient(90deg,rgba(255,225,77,.18),transparent 70%);bo
   }
 
   function emptyState(title, text, retry) {
+    $('lead').classList.remove('lead-spotlight');
     $('lead').disabled = true;
     $('lead').innerHTML = '<span class="lb-empty"><span class="flag" aria-hidden="true">' + ico('i-flag') + '</span><b>' + esc(title) + '</b><small>' + esc(text) + '</small>' + (retry ? '<button class="btn-quiet" type="button" id="lb-retry">Try again</button>' : '') + '</span>';
     $('rank').innerHTML = '<li class="lb-empty-row">' + esc(text) + '</li>';
@@ -547,32 +627,61 @@ li.you{background:linear-gradient(90deg,rgba(255,225,77,.18),transparent 70%);bo
     const w = d.rows.find(r => r.pos === 1) || d.rows[0];
     const ft = ftOf(w);
     const poster = w.thumbnailUrl || '';
-    const media = poster ? '<img src="' + esc(poster) + '" alt="' + esc(nameOf(w)) + '\'s shot" onerror="this.remove()">' : '<span class="lb-nomedia">' + ico('i-video') + '</span>';
+    const media = poster ? '<img class="lead-poster" src="' + esc(poster) + '" alt="' + esc(nameOf(w)) + '\'s shot" onerror="this.remove()">' : '<span class="lb-nomedia">' + ico('i-video') + '</span>';
     const wonLine = winnerText(w, d);
     $('lead').disabled = false;
-    $('lead').innerHTML = '<span class="lead-media" data-shot="' + esc(w.shotId || '') + '">' + media + '<span class="chyron"><span>' + (d.live ? 'Live' : ORD(w.pos)) + '</span><span>' + (d.live ? 'Leader' : 'Winner') + '</span></span><span class="pl" aria-hidden="true">' + ico('i-tri') + '</span></span>' +
-      '<span class="lead-info">' + avatar(w) + '<span class="who-l"><b>' + esc(nameOf(w)) + '</b><small>' + esc(wonLine) + '</small></span>' +
-      '<span class="lead-ft"><b class="num">' + (ft != null ? ft1(ft) : '—') + '<small>ft</small></b><em>from the pin</em></span></span>';
+    const prize = payoutOf(w, d);
+    const first = w.pos === 1;
+    const place = ORD(w.pos).toUpperCase();
+    const badge = d.live && first ? 'LIVE · LEADER' : first ? '1ST · WINNER' : place + ' PLACE';
+    const moneySize = v => { const n = money(v).length; return n <= 5 ? '' : n <= 7 ? ' is-medium' : ' is-long'; };
+    const value = (label, val, sub) => '<span class="lead-prize' + moneySize(val) + '"><span class="lead-prize-label">' + esc(label) + '</span>' +
+      (sub ? '<span class="lead-prize-sub">' + esc(sub) + '</span>' : '') + '<b class="lead-prize-value">' + esc(money(val)) + '</b></span>';
+    const compact = (label, val) => '<span class="lead-prize is-compact">' + (label ? '<span class="lead-prize-label">' + esc(label) + '</span>' : '') + '<b class="lead-prize-value">' + esc(val) + '</b></span>';
+    let prizeHtml;
+    if (!first) prizeHtml = compact(place, 'PLACE');
+    else if (d.live) prizeHtml = prize != null ? value('LEADING', prize, 'CAN WIN') : compact('', 'LEADING');
+    else prizeHtml = prize != null ? value('WON', prize) : compact('DAILY', 'WINNER');
+    const trophy = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3Z"/><path d="M8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v4m-4 4h8m-6-4h4"/></svg>';
+    $('lead').classList.add('lead-spotlight');
+    $('lead').innerHTML = '<span class="lead-media" data-shot="' + esc(w.shotId || '') + '">' + media +
+      '<span class="lead-scrim" aria-hidden="true"></span>' +
+      '<span class="lead-top"><span class="lead-badge">' + (first ? trophy : '') + '<span>' + esc(badge) + '</span></span>' +
+      (ft != null ? '<span class="lead-distance">' + esc(ft1(ft)) + ' ft</span>' : '') + '</span>' +
+      '<span class="lead-bottom"><span class="pl" aria-hidden="true">' + ico('i-tri') + '</span>' +
+      '<span class="lead-summary"><span class="lead-person">' + avatar(w) + '<span class="lead-name"><b>' + esc(nameOf(w)) + '</b>' +
+      (ft != null ? '<small>' + esc(ft1(ft)) + ' ft from the pin</small>' : '') + '</span></span>' + prizeHtml + '</span></span></span>';
     $('lead').setAttribute('aria-label', (d.live ? 'Leader: ' : 'Winner: ') + nameOf(w) + (ft != null ? ', ' + ft1(ft) + ' feet from the pin' : '') + '. Watch the shot');
     if (w.shotId) loadMedia(w.shotId).then(m => {
       const slot = $('lead').querySelector('.lead-media[data-shot="' + CSS.escape(w.shotId) + '"]');
       if (!slot || !m) return;
       if (m.video) {
         const v = document.createElement('video');
-        v.src = m.video; if (poster || m.poster) v.poster = poster || m.poster;
+        const previewPoster = m.poster || poster;
+        v.src = m.video; if (previewPoster) v.poster = previewPoster;
+        if (previewPoster) {
+          let still = slot.querySelector('img.lead-poster');
+          if (!still) {
+            slot.querySelectorAll('.lb-nomedia').forEach(x => x.remove());
+            still = document.createElement('img'); still.className = 'lead-poster'; still.alt = nameOf(w) + "'s shot";
+            still.onerror = () => still.remove();
+            slot.prepend(still);
+          }
+          if (still.getAttribute('src') !== previewPoster) still.src = previewPoster;
+        }
         v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.setAttribute('playsinline', '');
         v.setAttribute('aria-label', nameOf(w) + '\'s shot');
         // Keep the thumbnail showing until the video has a decoded frame (the cinematic opens on black while it buffers).
         v.style.opacity = '0';
         slot.appendChild(v);
-        const reveal = () => { if (!v.isConnected) return; v.style.opacity = '1'; slot.querySelectorAll('img, .lb-nomedia').forEach(x => x.remove()); };
+        const reveal = () => { if (!v.isConnected) return; v.style.opacity = '1'; slot.querySelectorAll('img.lead-poster, .lb-nomedia').forEach(x => x.remove()); };
         v.addEventListener('playing', reveal, {once: true});
         v.addEventListener('error', () => v.remove(), {once: true});
         if (!reduceMotion() && !$('p-ctp').hidden) v.play().catch(() => {});
         else v.addEventListener('loadeddata', reveal, {once: true});
-      } else if (m.poster && !slot.querySelector('img')) {
-        const img = document.createElement('img'); img.src = m.poster; img.alt = nameOf(w) + '\'s shot';
-        slot.querySelector('.lb-nomedia')?.replaceWith(img);
+      } else if (m.poster && !slot.querySelector('img.lead-poster')) {
+        const img = document.createElement('img'); img.className = 'lead-poster'; img.src = m.poster; img.alt = nameOf(w) + '\'s shot';
+        slot.querySelectorAll('.lb-nomedia').forEach(x => x.remove()); slot.prepend(img);
       }
     });
     const n = d.rows.length;

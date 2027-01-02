@@ -131,6 +131,7 @@
   document.addEventListener("click", function (e) {
     var box = e.target && e.target.closest ? e.target.closest(".drill-video") : null;
     if (!box) return;
+    if (e.target.closest(".coach-video-share")) return;
     var video = box.querySelector("video");
     if (!video) return;
     if (!video.paused) {

@@ -94,6 +94,7 @@
       if (video.id && original) original.click();
       else toggle();
     });
+    addShareButton(bar, video);
     bindProgress(video, bar);
     if (playing) video.play().catch(function () {});
     close.focus({ preventScroll: true });
@@ -221,6 +222,120 @@
     }
   }
 
+  function shareVideoLabel(video) {
+    if (video.id === "sv") return "Coaching video";
+    if (video.id === "tv") return "Swing Trace";
+    var label = (video.getAttribute("aria-label") || "Drill").replace(/^Play /, "").replace(/ video$/i, "").trim();
+    return label || "Drill";
+  }
+
+  function shareVideoUrl(video) {
+    var source = video.querySelector("source");
+    var raw = video.currentSrc || video.getAttribute("src") || video.getAttribute("data-lazy-src") || (source && source.getAttribute("src")) || "";
+    try {
+      if (raw) {
+        var url = new URL(raw, location.href);
+        if (url.protocol === "http:" || url.protocol === "https:") {
+          if (/^#t=/.test(url.hash)) url.hash = "";
+          return url.href;
+        }
+      }
+    } catch (e) {}
+    return location.href;
+  }
+
+  function shareToast(message) {
+    if (typeof window.teeshotToast === "function") {
+      window.teeshotToast(message);
+      return;
+    }
+    var toast = document.querySelector(".coach-share-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.className = "coach-share-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () { toast.hidden = true; }, 2400);
+  }
+
+  async function copyShareUrl(url, trigger) {
+    var copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      }
+    } catch (e) {}
+    if (!copied) {
+      var area = document.createElement("textarea");
+      try {
+        area.value = url;
+        area.setAttribute("readonly", "");
+        area.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;";
+        document.body.appendChild(area);
+        area.select();
+        copied = document.execCommand("copy");
+      } catch (e) {
+        copied = false;
+      } finally {
+        area.remove();
+        if (trigger && trigger.isConnected) trigger.focus({ preventScroll: true });
+      }
+    }
+    shareToast(copied ? "Link copied" : "Couldn't copy the link. Please try again.");
+  }
+
+  function createShareButton(video) {
+    var label = shareVideoLabel(video);
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "coach-video-share";
+    button.title = "Share " + label;
+    button.setAttribute("aria-label", "Share " + label);
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>';
+
+    ["pointerdown", "pointerup", "touchstart", "touchend", "dblclick", "keydown", "keyup"].forEach(function (name) {
+      button.addEventListener(name, function (e) {
+        if (name === "keydown" && e.key === "Escape") return;
+        if (name === "keydown" && e.key === "Tab") return;
+        e.stopPropagation();
+      });
+    });
+
+    button.addEventListener("click", function (e) {
+      e.stopPropagation();
+      e.preventDefault();
+      var url = shareVideoUrl(video);
+      var title = "TeeShot AI Coaching — " + shareVideoLabel(video);
+      var fallback = function (error) {
+        if (error && error.name === "AbortError") return;
+        return copyShareUrl(url, button);
+      };
+      if (typeof navigator.share === "function") {
+        try {
+          Promise.resolve(navigator.share({ title: title, url: url })).catch(fallback);
+        } catch (error) {
+          fallback(error);
+        }
+      } else {
+        copyShareUrl(url, button);
+      }
+    });
+    return button;
+  }
+
+  function addShareButton(bar, video) {
+    if (!bar) return;
+    if (bar.querySelector(".coach-video-share")) return;
+    var full = bar.querySelector(".coach-full");
+    bar.insertBefore(createShareButton(video), full || null);
+  }
+
   function bind(player) {
     if (player.dataset.coachPlayer) return;
     var video = player.querySelector("video");
@@ -273,6 +388,7 @@
     }
 
     var controls = player.querySelector(".coach-controls");
+    addShareButton(controls, video);
     var fullscreenButton = player.querySelector(".coach-full");
     if (fullscreenButton) {
       // Capture before the shared coaching handler attached directly to this button.
@@ -319,6 +435,19 @@
 
   function scan() {
     document.querySelectorAll(".coach-h4 .coach-vid-wrap, .coach-h4 #trace .vid, .coach-h4 .drill-video").forEach(bind);
+    document.querySelectorAll(".coach-h4 video").forEach(function (video) {
+      var player = video.parentElement;
+      if (!player || player.querySelector(".coach-video-share")) return;
+      var controls = player.querySelector(".coach-controls");
+      if (controls) {
+        addShareButton(controls, video);
+      } else {
+        controls = document.createElement("div");
+        controls.className = "vbar coach-controls coach-share-only";
+        player.appendChild(controls);
+        addShareButton(controls, video);
+      }
+    });
   }
   scan();
   var app = document.querySelector(".coach-h4");
