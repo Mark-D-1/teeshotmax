@@ -85,6 +85,8 @@ export function TpPlayShell({
               ? `${me.firstName} ${me.lastName}`
               : me.name || me.firstName || "Player";
           setDisplayName(name);
+        }).catch(() => {
+          // Only the name in the menu: it keeps its placeholder.
         }),
       );
     });

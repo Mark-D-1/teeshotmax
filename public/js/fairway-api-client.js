@@ -1,6 +1,16 @@
 (function (global) {
   var TIMEOUT_MS = 12000;
 
+  /** The server no longer accepts this player's login. Same rule as lib/login-again.ts. */
+  function loginAgain(code) {
+    if (code !== "LOGIN_REQUIRED" && code !== "WRONG_PLAYER") return;
+    // Several requests can be refused at once: forget the login only once.
+    if (global.teeshotStorage && global.teeshotStorage.getUserId()) global.teeshotStorage.clearSession();
+    var page = /^\/(m|web)\/(play|checkout|my-swings|my-wins|shot-result|coaching)(\/|\.|$)/.exec(location.pathname);
+    if (!page) return;
+    location.replace("/" + page[1] + "/login?next=" + encodeURIComponent(location.pathname + location.search));
+  }
+
   function request(path, init) {
     init = init || {};
     var controller = new AbortController();
@@ -24,6 +34,7 @@
           return {};
         }).then(function (data) {
           if (!response.ok) {
+            loginAgain(data.code);
             var message =
               data.message || data.error || "Request failed (" + response.status + ")";
             var err = new Error(message);

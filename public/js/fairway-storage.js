@@ -107,6 +107,8 @@
 
   function clearSession() {
     clearUserId();
+    // The login cookie cannot be removed from here; if this fails it only lasts until the next login.
+    fetch("/api/auth/logout", { method: "POST", keepalive: true }).catch(function () {});
     clearEntry();
     clearEnrollment();
     clearBetPaid();
